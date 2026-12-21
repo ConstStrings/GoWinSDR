@@ -10,6 +10,8 @@ GoWinSDRv2 is the second generation of GoWinSDR. It combines RF-transceiver cont
 
 **Language:** [中文说明](./README.MD)
 
+**OSHWHub:** [GoWinSDRv2 project page](https://oshwhub.com/eda_grnajpsfg/project_xhrftmbq)
+
 [Architecture](#architecture) · [Hardware and toolchain](#hardware-and-toolchain) · [Interfaces and indicators](#interfaces-and-indicators) · [Quick start](#quick-start) · [Implementation notes](#implementation-notes) · [Validation](#validation) · [Measurements and examples](#measurements-and-examples) · [Limitations](#current-limitations-and-future-work)
 
 ## Project overview
