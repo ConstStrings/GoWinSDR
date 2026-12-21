@@ -1,0 +1,142 @@
+{
+  "validated_at_utc": "2026-12-21T03:08:06.636007+00:00",
+  "rrc": true,
+  "costas": true,
+  "timing_tracking": true,
+  "rtl_runs_passed": 16,
+  "rtl_runs": [
+    {
+      "suite": "costas",
+      "variant": "run_default",
+      "log": "costas_run_default.log",
+      "result": [
+        "PASS Costas LUT, 49 detector corners, mixer, anti-windup, reset/valid and 21 carrier cases"
+      ]
+    },
+    {
+      "suite": "credit",
+      "variant": "run_default",
+      "log": "credit_run_default.log",
+      "result": [
+        "PASS CRED: capacity recovery, coherent snapshots and idle heartbeat"
+      ]
+    },
+    {
+      "suite": "ddr",
+      "variant": "run_default",
+      "log": "ddr_run_default.log",
+      "result": [
+        "PASS DDR queue: 20 frames, 10416 bytes, tails and backpressure"
+      ]
+    },
+    {
+      "suite": "ddr",
+      "variant": "run_pressure",
+      "log": "ddr_run_pressure.log",
+      "result": [
+        "PASS DDR queue: 20 frames, 10416 bytes, tails and backpressure"
+      ]
+    },
+    {
+      "suite": "differential",
+      "variant": "run_default",
+      "log": "differential_run_default.log",
+      "result": [
+        "PASS differential phase: 1152 rotations/amplitudes/dibits"
+      ]
+    },
+    {
+      "suite": "ethernet",
+      "variant": "run_default",
+      "log": "ethernet_run_default.log",
+      "result": [
+        "PASS Ethernet: 4 RX/TX lengths, 2 ARP replies, async peer mailboxes, IPv4 checksum, payload, padding, FCS and CRC decode hazards"
+      ]
+    },
+    {
+      "suite": "interpolate",
+      "variant": "run_default",
+      "log": "interpolate_run_default.log",
+      "result": [
+        "PASS interpolator: 295 random signed samples with varying mu"
+      ]
+    },
+    {
+      "suite": "loopback",
+      "variant": "run_continuous",
+      "log": "loopback_run_continuous.log",
+      "result": [
+        "PASS RF loopback: 3 frames / 3099 payload bytes phase=0"
+      ]
+    },
+    {
+      "suite": "loopback",
+      "variant": "run_default",
+      "log": "loopback_run_default.log",
+      "result": [
+        "PASS RF loopback: 3 frames / 3099 payload bytes phase=0"
+      ]
+    },
+    {
+      "suite": "loopback",
+      "variant": "run_phase1",
+      "log": "loopback_run_phase1.log",
+      "result": [
+        "PASS RF loopback: 3 frames / 3099 payload bytes phase=1"
+      ]
+    },
+    {
+      "suite": "loopback",
+      "variant": "run_phase2",
+      "log": "loopback_run_phase2.log",
+      "result": [
+        "PASS RF loopback: 3 frames / 3099 payload bytes phase=2"
+      ]
+    },
+    {
+      "suite": "loopback",
+      "variant": "run_phase3",
+      "log": "loopback_run_phase3.log",
+      "result": [
+        "PASS RF loopback: 3 frames / 3099 payload bytes phase=3"
+      ]
+    },
+    {
+      "suite": "rrc",
+      "variant": "run_default",
+      "log": "rrc_run_default.log",
+      "result": [
+        "PASS RRC: 3462 bit-exact samples, signed impulse/random/zero insertion/reset/tail, 202 saturations"
+      ]
+    },
+    {
+      "suite": "system",
+      "variant": "run_default",
+      "log": "system_run_default.log",
+      "result": [
+        "PASS system loopback: DDR stalls -> RF training -> Gardner -> 3195 payload bytes"
+      ]
+    },
+    {
+      "suite": "tx",
+      "variant": "run_default",
+      "log": "tx_run_default.log",
+      "result": [
+        "PASS TX stream: 64 bytes / 256 symbols, exact payload and valid alignment"
+      ]
+    },
+    {
+      "suite": "tx",
+      "variant": "run_stall",
+      "log": "tx_run_stall.log",
+      "result": [
+        "PASS TX stream: 64 bytes / 256 symbols, exact payload and valid alignment"
+      ]
+    }
+  ],
+  "channel_cases_passed": 9,
+  "channel_frames_per_case": 16,
+  "payload_bytes_per_frame": 1033,
+  "seed": 101,
+  "host_protocol_tests_passed": 9
+}

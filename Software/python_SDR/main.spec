@@ -1,9 +1,12 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+from pathlib import Path
+
+source_root = Path(SPECPATH)
 
 a = Analysis(
-    ['main.py'],
-    pathex=[],
+    [str(source_root / 'main.py')],
+    pathex=[str(source_root)],
     binaries=[],
     datas=[],
     hiddenimports=[],
@@ -22,7 +25,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='main',
+    name='GoWinSDR',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -35,5 +38,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['logo.ico'],
+    icon=[str(source_root / 'logo.ico')],
 )

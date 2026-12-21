@@ -1,462 +1,477 @@
-# GoWinSDRv2 Coming Soon, Currently Under Development
+# GoWinSDRv2
 
-**Main Improvements and Progress:**
+> An open software-defined radio (SDR) platform built around a Gowin FPGA and an ADI AD936x RF transceiver.
 
-| Name | Features or Improvements | Development Progress |
-| :--- | :----------------------- | :------------------- |
-| SDR Core Board | Optimized RF and Ethernet layout to enhance stability; optimized interface arrangement; reserved programmer interface; added 40-pin expansion interface; adopted TCXO (Temperature Compensated Crystal Oscillator); added status indicator lights | Hardware PCB fabrication completed, currently debugging |
-| On-board Programmer | Can be directly mounted on the SDR core board, single-cable programming | Development completed |
-| SDR Expansion Board | Integrated DAC analog output, audio output and audio amplifier, GPS clock calibration, serial display | PCB design in progress |
-| FPGA Firmware | Fixing known bugs | Under development |
+GoWinSDRv2 is the second generation of GoWinSDR. It combines RF-transceiver control, FPGA baseband processing, Gigabit-Ethernet data transport, DDR3 buffering, and a Python desktop application into one end-to-end experimental SDR platform.
 
-**Currently, the v2 version is not yet fully developed. Under normal circumstances, please DO NOT use this version!!! This page is for preview purposes only; please use the v1 version!!!**
-# GoWinSDR
+![GoWinSDRv2 hardware](./Image/struct_side.jpg)
 
-**Last edited by ConstString on 2026-03-16*
+![GoWinSDRv2 internal assembly and cooling fan](./Image/assembly_open.jpg)
 
-**Click to Read Chinese Version: https://github.com/ConstStrings/GoWinSDR/blob/master/README.MD**
+**Language:** [中文说明](./README.MD)
 
-## Project Overview
+[Architecture](#architecture) · [Hardware and toolchain](#hardware-and-toolchain) · [Interfaces and indicators](#interfaces-and-indicators) · [Quick start](#quick-start) · [Implementation notes](#implementation-notes) · [Validation](#validation) · [Measurements and examples](#measurements-and-examples) · [Limitations](#current-limitations-and-future-work)
 
-**This project is built around the Gowin GW5AT-LV60 FPGA and ADI AD9363/AD9361 RF transceiver, forming a flexible and reconfigurable Software Defined Radio (SDR) system. Through hardware-software co-design, high-speed baseband processing is deployed on the FPGA while the interactive application layer runs on a Python host application, communicating over Gigabit Ethernet to enable QPSK and other real-time communication modes alongside dynamic parameter configuration.**
+## Project overview
 
-The system connects to a PC via Gigabit Ethernet or USB 2.0 (under development). The accompanying graphical user interface (GUI host application) provides an intuitive display of communication parameters and data transfer status, supporting real-time parameter configuration and transmission monitoring, greatly enhancing the human-machine interaction experience. Real-world testing has demonstrated that this SDR wireless communication system can achieve genuine wireless communication between two devices at data rates up to **4 Mbps**.
+The FPGA handles Gigabit Ethernet, DDR3 buffering, and real-time baseband processing. STM32 initializes and configures the RF transceiver, while the PC provides parameter controls and application data. Hardware manufacturing files, FPGA and STM32 projects, GUI source, and enclosure models are included.
 
-The FPGA used in this project is PL-only, so the AD936X RF chip initialization code has been ported to an STM32 platform. Testing has confirmed stable operation and convenient usage. All logic beyond initialization is implemented in Verilog on the FPGA.
+In short-range, one-board over-the-air loopback with RRC, Costas, and Gardner enabled, a 40 MiB file transfer through the GUI takes approximately 24 s, delivering about 14 Mbit/s of useful throughput. The platform also supports live audio and camera-video loopback. See [measurements and examples](#measurements-and-examples) for test conditions and results.
 
-Compared to the many open-source SDR projects built on Xilinx ZYNQ platforms, this project does not rely on a heterogeneous FPGA — all core logic is implemented in Verilog. The data path is cleaner and the operational logic is more intuitive and closer to the hardware level, making it well-suited for radio enthusiasts, communications engineers, and students who wish to gain a deeper understanding of SDR fundamentals, or use it as a base platform for secondary development such as custom coding schemes.
+The system has three cooperating paths:
 
-![img](./Image/front.jpg)
+1. **Control path:** The PC sends commands to STM32 over serial; STM32 configures and initializes AD936x through SPI/GPIO. Users can manage TX/RX LO, sample rate, bandwidth, gain, attenuation, FIR/DDS, temperature, fan, and other board status without competing with payload traffic.
+2. **Transmit path:** The PC packages text, files, audio, or video into UDP traffic and sends it over Gigabit Ethernet. The FPGA parses and buffers the data, produces differential-QPSK I/Q baseband samples for the AD936x DAC, and AD936x performs conversion, upconversion, and RF transmission.
+3. **Receive path:** AD936x supplies I/Q samples to the FPGA for matched filtering, Costas carrier recovery, Gardner timing recovery, DQPSK differential detection, deframing, and clock-domain buffering. Complete packets return to the PC over UDP. Filtering and carrier recovery retain bypass parameters; both were enabled for complete-chain tests.
 
-## Project Structure
+Continuous file and video traffic can briefly arrive over Ethernet faster than the radio baseband consumes it. A DDR3 ring queue buffers each complete frame before releasing it to the modulator, preventing reads of partially written frames. The FPGA reports admission credit bounded by ingress FIFO space, DDR capacity, and descriptor availability. The host reserves credit before sending and separately maintains its reliable-transfer window. This coordinates bursty network input with continuous baseband transmission.
 
+The GUI provides serial logs, AD936x parameters, Ethernet configuration, buffer-credit status, file transfer, text/recording, live audio/video, network-video monitoring, a 433 MHz IoT status demo, and temperature/fan control. File transfer uses CRC, acknowledgements, and retransmission; real-time media prioritizes latency. These applications exercise the same radio link with different reliability, throughput, and latency requirements.
+
+The project supports study and modification of AD936x CMOS I/Q interfaces, DQPSK modulation and synchronization, custom framing, reliable-transfer protocols, and wireless telemetry. Channel coding, higher-order QAM, and peripherals are possible extensions. Performance depends on the board, clocks, RF calibration, channel, and FPGA configuration.
+
+## Highlights
+
+- **Hardware/software co-design:** GW5AT-LV60 FPGA for high-speed baseband and networking; STM32F411 for AD936x initialization, runtime configuration, and board control; Python/PyQt6 for host interaction.
+- **Radio data path:** DQPSK encoding and TX RRC shaping feed the DAC; matched filtering, Costas recovery, Gardner recovery, differential detection, and deframing recover received payloads. The complete chain has passed RTL regressions and on-board file tests.
+- **Gigabit Ethernet:** RGMII Ethernet path with UDP payload handling and ARP reply support.
+- **DDR3 queue and credit control:** Ethernet-to-RF traffic is buffered in a DDR3 ring queue and released to TX only after a complete frame is written and its descriptor committed. The FPGA reports available packet credit so the GUI can throttle continuous traffic and reduce buffer overflow.
+- **Integrated GUI:** serial and AD936x configuration, UDP setup, file transfer, real-time audio/video, network-video monitor, an IoT demo, temperature monitoring, and fan control.
+- **Reproducible project files:** FPGA and STM32 projects, PCB Gerbers, Matlab filter scripts, GUI source/binary, and enclosure models are included.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    PC["PC GUI<br/>PyQt6"]
+    MCU["STM32F411<br/>AD936x control"]
+    ETH["Gigabit Ethernet<br/>UDP / ARP"]
+    FPGA["GW5AT-LV60 FPGA<br/>networking, DDR3 queue, baseband"]
+    DDR[DDR3 packet buffer]
+    RF[AD936x RF transceiver]
+    AIR((RF link))
+
+    PC <-- Serial --> MCU
+    MCU <-- SPI / GPIO --> RF
+    PC <-- UDP --> ETH <--> FPGA
+    FPGA <--> DDR
+    FPGA <-- CMOS I/Q --> RF
+    RF <--> AIR
 ```
-GoWinSDR/
-├── FPGA/
-│   ├── SDR_Final_CMOS/       # Full FPGA project based on the SDR Base board, implements all features
-│   ├── SDR_TANG_CMOS/        # AD9363 test project based on the AD9363_Debug test board and Sipeed Tang Mega dev board; single-tone TX/RX only
-│   └── Submodule/            # Submodules used during testing; not intended for general use
-├── Firmware/
-│   └── GoWinSDR_STM32/       # STM32 code for AD9363 initialization, ported from Xilinx, developed with HAL library
+
+The control plane and payload plane are separate: serial manages RF and board parameters, while user payloads use Ethernet and the FPGA radio path. This separation makes RF timing, network transport, and GUI debugging independently testable.
+
+## What changed in v2
+
+| Area | v2 change |
+| --- | --- |
+| Hardware | Improved RF/Ethernet layout, connector placement and status indication; provision for an on-board programmer, 40-pin expansion, temperature-compensated clocking, and enclosure files. |
+| Networking | ARP reply support, a DDR3 ring queue with frame descriptors, and packet-credit feedback to the host. |
+| Baseband | DQPSK modulation/demodulation, TX/RX RRC, Gardner timing recovery, and Costas carrier recovery with fixed-point pipelines and configurable bypasses. |
+| Desktop application | A unified GUI for text, recording, files, real-time audio/video, video monitor, IoT, and temperature/fan functions. |
+| Mechanical design and project organization | Added `Struct/` enclosure models; the FPGA project is named `GoWinSDRv2`, with programming artifacts and debug configurations retained in the repository. |
+
+## Repository layout
+
+```text
+GoWinSDRv2/
+├── FPGA/GoWinSDRv2/       # Gowin FPGA project, constraints, IP and implementation output
+│   ├── src/               # Ethernet, DDR3, AD936x CMOS and baseband Verilog
+│   ├── bitstream/         # Default complete-chain bitstream and manifest
+│   └── tests/             # RTL regressions, DDR checks and validation results
+├── Firmware/GoWinSDR_STM32/ # STM32F411 firmware and Keil project
 ├── Hardware/
-│   ├── Gerber/               # PCB fabrication files
-│   ├── ProPrj_AD9363_Debug/  # LCEDA project, AD9363 functional test board
-│   └── ProPrj_GoWinSDR_SMT/  # LCEDA project, complete project PCB
-├── Image/                    # Documentation images
-├── Matlab/                   # Used for generating filter coefficients
-├── Software/                 # PyQt-based host application
-└── README.MD
+│   ├── Gerber/            # SDR Base v2.0 and debugger manufacturing files
+│   └── *.epro             # JLC EDA PCB project
+├── Software/
+│   ├── exe/               # Windows GUI binary; features depend on its build
+│   └── python_SDR/        # PyQt6 GUI source and utilities
+├── Matlab/                # RRC coefficient generation scripts
+├── Struct/                # SolidWorks/STL enclosure models
+├── Image/                 # Documentation and test images
+├── docs/                  # Hardware validation and simulation reports
+├── README.MD              # Chinese documentation
+└── README_EN.MD           # This document
 ```
 
-## System Block Diagram
+## Hardware and toolchain
 
-![img](./Image/github.png)
+The PCB project contains three boards:
 
-## Quick Start
+| Board | Purpose |
+| --- | --- |
+| `SDR_Base` | The baseboard that implements SDR functionality. |
+| `Debugger` | A JTAG debugger that can be soldered onto the baseboard for FPGA programming and debugging through a single USB cable. |
+| `Extend_DACBase` | An analog expansion board. **Unverified; do not use.** |
 
-1. **Fabricate the PCB using project ProPrj_GoWinSDR_SMT, solder the components, and verify that all power rails are functioning correctly.**
-2. **Open project GoWinSDR_STM32 and flash the STM32 firmware via the onboard SWD interface.**
-3. **Open project SDR_Final_CMOS and download/program the bitstream to the FPGA.**
-4. **Run the host application using PyCharm or another IDE, and verify that parameters can be configured and signals can be transmitted and received.**
-5. **If any subsystem behaves abnormally, use the serial port and the Gowin FPGA's built-in logic analyzer to diagnose the issue.**
+| Item | Project reference |
+| --- | --- |
+| FPGA | Gowin GW5AT-60B; exact part in `FPGA/GoWinSDRv2/GoWinSDRv2.gprj`: `GW5AT-LV60PG484AC1/I0`. |
+| RF front end | ADI AD936x family. The FPGA uses a CMOS I/Q interface; STM32 uses SPI/GPIO for initialization and configuration. |
+| MCU | STM32F411; Keil project: `Firmware/GoWinSDR_STM32/MDK-ARM/GoWinSDR.uvprojx`. |
+| Validated core board | Tang Mega 60K with GW5AT-LV60, RTL8211F-CG PHY, and x16 DDR3. |
+| Networking/buffer | RGMII Gigabit Ethernet; 128-bit DDR3 user interface, 200 MHz controller, 1:4 ratio. |
+| FPGA IDE | Gowin EDA; open `FPGA/GoWinSDRv2/GoWinSDRv2.gprj`. |
+| MCU IDE | Keil MDK-ARM; open `Firmware/GoWinSDR_STM32/MDK-ARM/GoWinSDR.uvprojx`. |
+| GUI dependencies | Python 3, PyQt6, NumPy, PySerial, SoundDevice, and OpenCV. |
 
-## Core Code Description
+## Interfaces and indicators
 
-**Core source files are located under \FPGA\SDR_Final_CMOS\src**
+![Interface-side layout](./Image/interfaces_side.png)
 
-### Top-Level Module
+Facing the interface panel, the four indicator windows between RJ45 and Type-C are POWER, STATUS, RX, and TX, with ventilation openings above. This is a functional side view, not a manufacturing drawing; the editable [SVG](./Image/interfaces_side.svg) is included.
 
-#### `top.v`
+| Interface | Function |
+| --- | --- |
+| RJ45 | Gigabit Ethernet payload path: UDP application traffic, ARP, and CRED reports. |
+| Type-C | One USB connection provides FPGA JTAG programming/debugging and STM32 UART configuration. Use Gowin Programmer for JTAG and 115200 bit/s, 8N1 for serial. High-rate payload traffic uses RJ45. |
+| Vents | Enclosure ventilation; keep the openings clear. |
 
-> Top-level module responsible for interconnecting all submodules.
+| Panel indicator | RTL / FPGA pin | Meaning |
+| --- | --- | --- |
+| POWER | `led[1]` / AA14 | On after FPGA logic reset is released; not a measurement of power-rail health. |
+| STATUS | `led[2]` / V14 | Regular heartbeat, approximately a 0.55 s period at 30.72 MHz. A long/short pattern indicates ingress cannot currently admit packets, for example during DDR initialization or insufficient headroom. It is not a synchronization-lock indicator. |
+| RX | `led[3]` / U15 | Radio deframer payload activity with a short visible hold; not an application CRC or file-hash result. |
+| TX | `led[4]` / W14 | Queued frame bytes delivered to the modulator, with visible hold and low PWM brightness; not a measurement of RF power. |
 
-------
+RTL also provides ACT on `led[0]` / AA18 for Ethernet activity; it is not one of these four panel windows. ARP and CRED traffic can activate it without radio payload traffic.
 
-### AD936X Interface
+## Quick start
 
-#### `ad9363_dev_cmos.v`
+### 1. Bring up the hardware
 
-> AD9363 CMOS interface driver. Uses IDDR primitives to simultaneously capture I/Q ADC data from the 12-bit parallel bus, and ODDR primitives to alternately output I/Q DAC data onto the transmit bus, implementing the AD9363 transceiver timing control.
+1. Manufacture the SDR baseboard from `Hardware/Gerber/SDRBasev20_2026-07-24.zip`; debugger files are in the same directory.
+2. **Populate and verify baseboard power first.** Check for shorts and correct rail voltages before installing RF and control components. The FPGA, DDR3, and Ethernet PHY are on the core board.
+3. **Remove the core board's local VDDIO ferrite beads before inserting it into the SDR baseboard.** These are FB14, FB15, and FB16 on the matching core board; see the VDDIO section below.
+4. Program STM32 over SWD and download/program the FPGA with the Gowin programmer.
 
-------
+### 2. Build firmware and FPGA image
 
-### Ethernet
+1. Open `Firmware/GoWinSDR_STM32/MDK-ARM/GoWinSDR.uvprojx` in Keil, build, and download over SWD.
+2. Open `FPGA/GoWinSDRv2/GoWinSDRv2.gprj` in Gowin EDA, run the implementation flow, and download/program the resulting bitstream.
+3. If the baseboard, RF connection, or SPI pins are changed, update the STM32 hardware interface and the FPGA constraint file `src/sdr_base.cst` together.
 
-#### `eth_transceiver.v`
+Source defaults enable TX/RX RRC, Costas, and Gardner. The [GoWinSDRv2.fs](./FPGA/GoWinSDRv2/bitstream/GoWinSDRv2.fs) bitstream and its [build manifest](./FPGA/GoWinSDRv2/bitstream/build_manifest.json) are included. To rebuild, run from `FPGA/GoWinSDRv2`:
 
-> Ethernet transceiver top-level module. Drives the Gigabit PHY via the RGMII interface, integrates an internal 125 MHz PLL and UDP/IP stack, and exposes a clean user-facing data send/receive interface with ARP response and UDP packet encapsulation/parsing support.
-
-#### `eth_frame_gene.v`
-
-> RF data frame packing module (`rf_data_processor`). Prepends a custom frame header (`0xEB90CAD3`) and appends a frame tail (`0x55AA5C4B`) to user data received from Ethernet, then passes the framed data through a clock-domain-crossing FIFO to the RF transmit side for wireless link frame synchronization.
-
-#### `eth_pack.v`
-
-> RF data frame unpacking module (`rf_data_framer`). Searches the RF demodulated bitstream for the frame header, extracts the payload, and passes it through a CDC FIFO to the Ethernet transmit side. Also supports swapped I/Q frame header detection and timeout-based frame error detection.
-
-#### `arp_responder.v`
-
-> ARP response module. Monitors the Ethernet input stream, identifies ARP request packets and extracts the sender's MAC/IP, then automatically constructs and transmits an ARP reply frame, enabling the PC to correctly resolve the FPGA's MAC address.
-
-#### `crc.v`
-
-> CRC verification module used for Ethernet frame data integrity checking.
-
-------
-
-### Modulation / Demodulation
-
-#### `qpsk_demod.v`
-
-> QPSK demodulation top-level module. Integrates sample clock generation, DDS carrier generation, frequency down-conversion mixing, low-pass filtering, Costas loop carrier synchronization, Gardner timing synchronization, and differential decoding to form a complete demodulation chain from IF-sampled data to baseband bitstream.
-
-#### `costas.v`
-
-> Costas loop carrier recovery module. Generates a local carrier using an on-chip DDS, performs quadrature mixing with the incoming I/Q signal, and uses the phase detector and loop filter to close the loop and control the DDS phase, eliminating carrier frequency and phase offset.
-
-#### `costas_flt_new.v`
-
-> Improved Costas loop filter (`costas_loop_filter_new`). Implements a PI (proportional-integral) controller with anti-windup integration saturation protection. KP/KI gains are configurable. Converts phase detector error into a DDS phase correction word to accelerate loop acquisition and improve stability.
-
-#### `costas_loop_filter.v`
-
-> Costas loop first-order IIR loop filter. Implements the difference equation for the transfer function `H(z) = c1 + c2·z⁻¹/(1−z⁻¹)`, using an adaptive dual-gain strategy (large coefficients for fast initial pull-in, small coefficients for steady-state tracking). Outputs a 24-bit phase control word.
-
-#### `phase_detector.v`
-
-> QPSK carrier synchronization phase detector. Uses the sign bits of the low-pass filtered I/Q signals to compute the phase error via a decision-directed method: `error = Q·sign(I) − I·sign(Q)`. Outputs a 58-bit signed phase error to the loop filter.
-
-#### `gardner_sync.v`
-
-> Gardner timing synchronization top-level module. Cascades the interpolation filter, Gardner TED error detector, and NCO to form a complete symbol timing recovery loop. Outputs I/Q decision data and a sync flag at the optimal sampling instant.
-
-#### `gardner_ted.v`
-
-> Gardner Timing Error Detector (TED). Computes symbol timing error using the Gardner algorithm `e(k) = I(k−1)·[I(k)−I(k−2)]`, passes it through a first-order IIR loop filter, and outputs a 16-bit error control word. Also outputs hard-decision I/Q data at the optimal sampling instant.
-
-#### `nco.v`
-
-> Numerically Controlled Oscillator (NCO) module. Accepts the frequency control word `w(n)` from the loop filter and decrements the internal register η each clock cycle. When η underflows (goes negative), a strobe overflow signal is generated and the fractional interval μk is output to the interpolation filter for symbol timing control.
-
-#### `interpolate_filter.v`
-
-> Farrow-structure interpolation filter. Uses the fractional interval μk from the NCO to perform piecewise polynomial interpolation on the I/Q sample sequence (`y(k) = f1·μk² + f2·μk + f3`), reconstructing the signal at arbitrary phase points to achieve non-integer sample rate conversion.
-
-------
-
-### RF Transceiver
-
-#### `rf_rxt.v`
-
-> RF transceiver processing top-level module. On the receive side, cascades the Costas loop, Gardner timing synchronization, and differential decoder to complete QPSK demodulation and output a bitstream. On the transmit side, applies differential encoding and QPSK constellation mapping to input byte data, driving the DAC to output I/Q baseband signals.
-
-#### `rf_diff_encode.v`
-
-> QPSK differential encoder (`qpsk_differential_encoder`). XORs the current 2-bit input with the previous I/Q state to implement Differential QPSK (DQPSK) encoding, eliminating phase ambiguity at the demodulator.
-
-#### `rf_diff_decode.v`
-
-> QPSK differential decoder (`qpsk_differential_decoder`). XORs the current I/Q decision bits with the previous symbol to recover the original 2-bit data, corresponding to the differential encoder and transparently resolving phase ambiguity.
-
-------
-
-### Miscellaneous
-
-#### `calibration.v`
-
-> Signal calibration module. Squares the ADC input data and applies FIR low-pass filtering to extract the signal envelope, then measures the current frequency using a sine wave frequency meter. The resulting 24-bit calibration frequency value is sent to the STM32 via `data_sender_24bit` for system calibration.
-
-#### `com_fpga.v`
-
-> FPGA-to-MCU communication module (`data_sender_24bit`). Uses a clock divided by 128 as the data clock. Upon receiving a request signal from the STM32, a state machine serially outputs 24-bit data byte by byte, implementing synchronous parallel data transfer from the FPGA to the STM32.
-
-#### `led_control.v`
-
-> 433 MHz OOK demodulation module (`demod_433`). Computes instantaneous power (I²+Q²) from the ADC I/Q input, applies 64-sample moving average filtering, and compares the result against a power threshold to output an OOK demodulated data bit. Can be used for LED status indication or low-speed remote control signal reception.
-
-------
-
-### Constraint Files
-
-#### `SDR_Test.cst`
-
-> Pin constraint file
-
-#### `timeconstrain.sdc`
-
-> Timing constraint file
-
-#### `SDR_Test.rao`
-
-> Logic analyzer configuration file
-
-## ARM Firmware Usage
-
-**Core source files are located under \Firmware\GoWinSDR_STM32\Hardware**
-
-The main program already implements serial command parsing and parameter configuration, so the firmware can be flashed directly without modification. You will need to update the SPI pin definitions in `\Firmware\GoWinSDR_STM32\Hardware\api\softspi.h` to match your actual hardware connections.
-
-For more detailed configuration, you may modify the initialization struct `AD9361_InitParam default_init_param` in `main.c`. The meaning of each parameter is explained in the comments.
-
-During initialization, a log is printed over the serial port. Upon successful initialization, the current status is printed:
-
-```
-Sampling Rate:
-  RX: 61440000 Hz (61.44 MSPS)
-  TX: 61440000 Hz (61.44 MSPS)
-ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
-ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
-
-LO Frequency:
-  RX: 2400000000 Hz (2.400 GHz)
-  TX: 2400000000 Hz (2.400 GHz)
-ad9361_set_tx_atten : attenuation 0 mdB tx1=1 tx2=0
-Rx gain can be set in MGC mode only
-ad9361_rf_port_setup : INPUT_SELECT 0x3
-
-=== Final Status ===
-ENSM (0x017): 0x1A (TX_ON=1)
-TX Ctrl (0x002): 0x58
-PLL Lock (0x247): 0x02 (TX_PLL=1)
+```powershell
+python tests/check_ddr_config.py
+python tests/check_implementation.py --gowin-shell "C:/path/to/gw_sh.exe"
 ```
 
-The following commands are supported and can be issued over the serial port. To view or modify the command handling logic, refer to `\Firmware\GoWinSDR_STM32\Hardware\ad9361\command.c`:
+Replace the example path with your installed Gowin EDA `gw_sh.exe`. The script prints a new output directory and leaves the original `impl` untouched. An SRAM download is lost on power-off; programming Flash is a separate operation.
 
-```
-help?  - Displays all available commands.
-register?  - Gets the specified register value.
-tx_lo_freq?  - Gets current TX LO frequency [MHz].
-tx_lo_freq=  - Sets the TX LO frequency [MHz].
-tx_samp_freq?  - Gets current TX sampling frequency [Hz].
-tx_samp_freq=  - Sets the TX sampling frequency [Hz].
-tx_rf_bandwidth?  - Gets current TX RF bandwidth [Hz].
-tx_rf_bandwidth=  - Sets the TX RF bandwidth [Hz].
-tx1_attenuation?  - Gets current TX1 attenuation [mdB].
-tx1_attenuation=  - Sets the TX1 attenuation [mdB].
-tx2_attenuation?  - Gets current TX2 attenuation [mdB].
-tx2_attenuation=  - Sets the TX2 attenuation [mdB].
-tx_fir_en?  - Gets current TX FIR state.
-tx_fir_en=  - Sets the TX FIR state.
-rx_lo_freq?  - Gets current RX LO frequency [MHz].
-rx_lo_freq=  - Sets the RX LO frequency [MHz].
-rx_samp_freq?  - Gets current RX sampling frequency [Hz].
-rx_samp_freq=  - Sets the RX sampling frequency [Hz].
-rx_rf_bandwidth?  - Gets current RX RF bandwidth [Hz].
-rx_rf_bandwidth=  - Sets the RX RF bandwidth [Hz].
-rx1_gc_mode?  - Gets current RX1 GC mode.
-rx1_gc_mode=  - Sets the RX1 GC mode.
-rx2_gc_mode?  - Gets current RX2 GC mode.
-rx2_gc_mode=  - Sets the RX2 GC mode.
-rx1_rf_gain?  - Gets current RX1 RF gain.
-rx1_rf_gain=  - Sets the RX1 RF gain.
-rx2_rf_gain?  - Gets current RX2 RF gain.
-rx2_rf_gain=  - Sets the RX2 RF gain.
-rx_fir_en?  - Gets current RX FIR state.
-rx_fir_en=  - Sets the RX FIR state.
-dds_tx1_tone1_freq?  - Gets current DDS TX1 Tone 1 frequency [Hz].
-dds_tx1_tone1_freq=  - Sets the DDS TX1 Tone 1 frequency [Hz].
-dds_tx1_tone2_freq?  - Gets current DDS TX1 Tone 2 frequency [Hz].
-dds_tx1_tone2_freq=  - Sets the DDS TX1 Tone 2 frequency [Hz].
-dds_tx1_tone1_phase?  - Gets current DDS TX1 Tone 1 phase [degrees].
-dds_tx1_tone1_phase=  - Sets the DDS TX1 Tone 1 phase [degrees].
-dds_tx1_tone2_phase?  - Gets current DDS TX1 Tone 2 phase [degrees].
-dds_tx1_tone2_phase=  - Sets the DDS TX1 Tone 2 phase [degrees].
-dds_tx1_tone1_scale?  - Gets current DDS TX1 Tone 1 scale.
-dds_tx1_tone1_scale=  - Sets the DDS TX1 Tone 1 scale.
-dds_tx1_tone2_scale?  - Gets current DDS TX1 Tone 2 scale.
-dds_tx1_tone2_scale=  - Sets the DDS TX1 Tone 2 scale.
-dds_tx2_tone1_freq?  - Gets current DDS TX2 Tone 1 frequency [Hz].
-dds_tx2_tone1_freq=  - Sets the DDS TX2 Tone 1 frequency [Hz].
-dds_tx2_tone2_freq?  - Gets current DDS TX2 Tone 2 frequency [Hz].
-dds_tx2_tone2_freq=  - Sets the DDS TX2 Tone 2 frequency [Hz].
-dds_tx2_tone1_phase?  - Gets current DDS TX2 Tone 1 phase [degrees].
-dds_tx2_tone1_phase=  - Sets the DDS TX2 Tone 1 phase [degrees].
-dds_tx2_tone2_phase?  - Gets current DDS TX2 Tone 2 phase [degrees].
-dds_tx2_tone2_phase=  - Sets the DDS TX2 Tone 2 phase [degrees].
-dds_tx2_tone1_scale?  - Gets current DDS TX2 Tone 1 scale.
-dds_tx2_tone1_scale=  - Sets the DDS TX2 Tone 1 scale.
-dds_tx2_tone2_scale?  - Gets current DDS TX2 Tone 2 scale.
-dds_tx2_tone2_scale=  - Sets the DDS TX2 Tone 2 scale.
-calibration?  - Get Lo Freq diff.
-calibration=  - Calibrate Lo Freq diff.
-rx_lo_up=  - Increase RX LO frequency.
-rx_lo_down=  - Decrease RX LO frequency.
-query_led_state?  - Decrease RX LO frequency.
-query_led_state=  - Decrease RX LO frequency.
+### 3. Start the GUI
+
+On Windows, run `Software/exe/GoWinSDR.exe` directly. This binary is built from the repository's GUI source; source hashes, dependency versions, and the EXE checksum are in the [build manifest](./Software/exe/build_manifest.json).
+
+For development, install dependencies and start the GUI from `Software/python_SDR/`:
+
+```bash
+pip install PyQt6 numpy pyserial sounddevice opencv-python
+python main.py
 ```
 
-## Host Application Overview
+To rebuild the executable, run from the same directory:
 
-The host application is developed with **Python + PyQt6**, using a multi-threaded architecture. It communicates with the FPGA over both serial and Ethernet channels, providing a graphical interface for parameter configuration, data transfer, and real-time monitoring.
+```powershell
+python -m pip install pyinstaller
+python -m PyInstaller --noconfirm --distpath ../exe --workpath build main.spec
+```
 
-------
+The output is `Software/exe/GoWinSDR.exe`. Rebuild after changing source files.
 
-### How to Launch
+Connect the STM32 serial interface, then configure the UDP listener and FPGA destination:
 
-After setting up the Python development environment, run `main.py` in PyCharm or any other IDE.
+| Interface | Configuration |
+| --- | --- |
+| STM32 UART | 115200 bit/s, 8 data bits, 1 stop bit, no parity; newline-terminated commands |
+| FPGA IPv4 / UDP | `192.168.3.2:32768` |
+| PC wired IPv4 / prefix | `192.168.3.3/24` (example) |
+| PC UDP listener | `32768`; decimal value of RTL port `16'h8000` |
+| Maximum UDP payload | 1472 bytes for IPv4/UDP with MTU 1500 |
 
-### Overall Architecture
+Place the PC wired adapter and FPGA in the same subnet. If several adapters share that subnet, verify the route to the FPGA uses Ethernet. Allow inbound UDP for the Python process in the Windows firewall. Wireshark is an optional packet-analysis tool.
 
-The main window (`main_window.py`) uses a left-right split layout: the left panel hosts configuration widgets, and the right panel contains a multi-tab functional area. Multiple independent QThread worker threads run in the background, handling serial communication, UDP network send/receive, audio stream capture/playback, and camera capture respectively. All inter-thread communication is handled safely via Qt signals and slots.
+The AD936x sample rate must match the FPGA sample-clock and symbol-rate configuration. Changing the rate over serial does not automatically reconfigure FPGA clocks or RRC coefficients.
 
-------
+### 4. Suggested validation order
 
-### Serial Communication
+1. Verify power, current, and clocks; confirm AD936x initialization output on the STM32 serial console.
+2. Read and change LO frequency, sample rate, bandwidth, and gain from the GUI.
+3. Validate ARP and UDP connectivity, then perform a short text loopback.
+4. Watch the DDR3 credit status before testing file transfer or a continuous stream.
+5. Perform RF tests only in a legal band, at a compliant power level, with a suitable antenna, attenuator, or dummy load.
 
-`serial_worker.py` implements the serial worker thread, supporting available port enumeration, configurable baud rates (up to 921600 bps), serial connect/disconnect, and full-duplex data transfer. Incoming data is parsed line by line: responses in `key=value` format are recognized as parameter callbacks and forwarded to the parameter panel, while all other content is displayed as log output.
+## Implementation notes
 
-`config_widget.py` provides the serial configuration UI, including port refresh, baud rate selection, and connection state management.
+### FPGA payload path
 
-------
+**Transmit:** PC UDP → FPGA Ethernet RX → `eth2rf_ddr_queue` → DQPSK encoder → optional RRC → AD936x DAC.
 
-### Ethernet Communication (UDP)
+`eth2rf_ddr_queue.v` stores ingress data through a 128-bit DDR3 interface. Frame descriptors are committed after the final write is accepted and the write-path guard interval has elapsed. `CRED` admission credit accounts for ingress FIFO headroom, DDR ring space, and descriptors; `ethernet_worker.py` reserves credit before sending so a large DDR capacity alone cannot admit an excessive burst into the smaller ingress FIFO.
 
-`ethernet_worker.py` implements a dual-mode UDP transmission protocol supporting both reliable and unreliable delivery:
+**Receive:** AD936x ADC → RX RRC → Costas recovery → Gardner recovery → DQPSK differential detection and deframing → `rf2eth_processor` → UDP Ethernet TX. The bridge buffers a complete packet before streaming its payload to the MAC.
 
-- **Text commands**: Uses Stop-and-Wait protocol with up to 128 retransmission attempts.
-- **File transfer**: Sends the file header (containing filename and size) using Stop-and-Wait, then sends file data using the **SR (Selective Repeat) sliding window protocol** (window size 4) with out-of-order retransmission; CRC32 checksums are applied throughout.
-- **Real-time video stream**: Uses a custom fragmentation protocol (frame header contains frame ID, fragment index, and total fragment count). Packet loss is tolerated; each frame is split into fragments of up to 1024 bytes and sent unreliably, with the receiver reassembling fragments by frame ID.
-- **Real-time audio stream**: PCM audio chunks are sent unreliably for minimal latency.
+### Baseband and RF interface
 
-`ethernet_widget.py` provides the UDP configuration UI, including FPGA target address (IP/port) and local listen address settings, along with start/stop listening buttons.
+- `phy_ad9361_cmos_dev.v` implements CMOS I/Q capture and DAC timing for the AD936x interface.
+- `rf_dqpsk_encoder.v` and `rf_dqpsk_decoder.v` implement differential QPSK.
+- `rf_costas_top.v`, `rf_gardner_sync.v`, `rf_gardner_ted.v`, and `rf_gradner_nco.v` implement carrier and timing recovery. Adaptive Gardner tracking is enabled by default; Costas is selected by a top-level parameter.
+- `rf_rrc_filter.v` implements a symmetric 25-tap fixed-point RRC: roll-off 0.25, span 6 symbols, 4 samples/symbol, 12-bit I/Q, and 16-bit Q1.15 coefficients. `Matlab/rrc_filter.m` generates coefficients.
+- The top-level defaults are **30.72 MSPS** and **7.68 Mbaud**.
 
-------
+Source defaults match the complete-chain hardware configuration. Bypasses remain available for isolated checks and controlled comparisons:
 
-### AD9363 Parameter Configuration
+| Parameter | Source default | Complete-chain test |
+| --- | --- | --- |
+| `RRC_BYPASS_ENABLE` | `0`, TX/RX RRC enabled | `0` |
+| `COSTAS_ENABLE` | `1`, carrier recovery enabled | `1` |
+| `TIMING_TRACK_ENABLE` | `1` | `1` |
+| `DIFFERENTIAL_IQ_ENABLE` | `1` | `1` |
 
-`params_widget.py` provides a parameter configuration panel for the AD9363 RF chip, organized into TX (transmit) and RX (receive) tabs. It covers LO frequency, sample rate, RF bandwidth, gain control, FIR enable, and DDS tone frequency — all readable and writable. Each parameter entry includes a text input and a Set button that sends a `key=value` command over the serial port. A "Query All Parameters" button is available for a one-click refresh, and all GET commands defined in `ad9363_config.py` are automatically queried in batch upon connection.
+The current RRC requires 4 samples/symbol. DQPSK carries 2 bits/symbol, giving a modulation bit rate of 15.36 Mbit/s at 7.68 Mbaud. Application throughput also includes training, framing, protocol, and retransmission overhead. Recheck clocks, loop parameters, and implementation timing after changing rates or coefficients.
 
-------
+### Source entry points
 
-### File Transfer, Text, and Audio Recording
+The main FPGA source is under `FPGA/GoWinSDRv2/src/`. These files are the main entry points for understanding the design and locating problems.
 
-`text_audio_widget.py` supports sending text messages over serial and triggering audio recording start/stop.
+| Area | Main files | Role |
+| --- | --- | --- |
+| Top level and constraints | `top_sdr.v`, `sdr_base.cst`, `sdr.sdc`, `ila_sdr.rao` | Connect clocks, AD936x, RGMII, DDR3, LEDs, and payload modules; define pins, timing constraints, and on-chip logic-analyzer configuration. |
+| AD936x interface | `phy_ad9361_cmos_dev.v`, `pll_init.v` | Capture and transmit 12-bit CMOS I/Q data and frame timing using IDDR/ODDR; generate and distribute clocks and interface control signals. |
+| Ethernet | `eth_transceiver.v`, `eth_arp.v`, `eth_crc.v` | RGMII, Ethernet frame handling, UDP payload interface, ARP replies, and CRC calculation. |
+| Ethernet → RF | `eth2rf_ddr_queue.v`, `eth_credit_status.v` | Build radio frames from UDP payloads, buffer complete frames in DDR3, and report available packet credit. |
+| RF → Ethernet | `rf2eth_process.v`, `eth_tx_arbiter.v` | Buffer complete received radio packets across clock domains and arbitrate between payload packets and credit reports at packet boundaries. |
+| TX baseband | `rf_process.v`, `rf_dqpsk_encoder.v`, `rf_rrc_filter.v` | Transfer data between byte, symbol, and sample clocks; perform DQPSK mapping, zero insertion, RRC shaping, and DAC FIFO control. |
+| RX baseband | `rf_process.v`, `rf_dqpsk_decoder.v`, `rf_gardner_*`, `rf_costas_*` | Perform RRC matched filtering, Costas carrier recovery, Gardner timing recovery, complex differential detection, and deframing. |
+| Debug and indication | `phy_led.v`, `ila_sdr.rao` | Drive status LEDs from payload activity and observe Ethernet, DDR3, baseband, and synchronization signals with the on-chip logic analyzer. |
 
-`file_send_widget.py` implements the file sending UI, including file browsing, file info preview (name, size, type, path), and a transfer status display with a real-time progress bar, transfer rate (Mbps), and estimated time remaining.
+#### Ethernet and DDR3 data protection
 
-`file_receive_widget.py` implements the file receiving UI, supporting enable/disable of file reception, real-time progress and rate display, and a table of received files that can be saved locally.
+`eth2rf_ddr_queue.v` packages Ethernet payloads into radio frames and writes them through the ingress FIFO to the 128-bit DDR3 user interface. A frame descriptor is committed only after the controller accepts the final word, including its byte mask, and the write-path guard interval has elapsed. Readers consume committed descriptors only, preventing access to incomplete packets.
 
-------
+Ring addresses and complete-frame descriptors preserve packet boundaries. The ingress FIFO is 2048 bytes; the current configuration grants credit for 0 or 1 maximum-length packet at a time. DDR reads and writes share one interface: when the RF read FIFO falls below its refill threshold, committed-frame reads take priority; otherwise ingress writes take priority. Credit changes and periodic heartbeats notify the host when it can resume sending.
 
-### Real-Time Voice Transmission
+The DDR IP uses **15 row-address bits, 10 column-address bits, x16, 200 MHz, and a 1:4 clock ratio**, with all 15 physical address lines connected. In the Gowin IPC, `COL_ADDR=0` means 10 column bits. The ring occupies 256 MiB; the 2048-byte descriptor FIFO stores 2-byte frame lengths, with admission limited by an almost-full threshold. A final user word shorter than 16 bytes uses byte-write masks. When changing the core board or regenerating the IP, check DDR geometry, address-bus width, and the A14 pin together. Run `tests/check_ddr_config.py` before building.
 
-`realtime_audio_widget.py` provides a real-time bidirectional voice transmission interface. The transmit side enumerates system audio input devices (including WASAPI loopback), starts microphone capture after device selection, and streams audio over UDP in real time. The receive side feeds incoming PCM data into an audio output queue for real-time playback. Both sides embed a live waveform display.
+#### Modulation, synchronization, and clock domains
 
-`audio_stream_worker.py` is built on the sounddevice library. `AudioInputWorker` continuously captures 44100 Hz / mono / float32 audio chunks from a specified device via callback. `AudioOutputWorker` drives the speaker output through a queue buffer, playing silence when the buffer runs dry to minimize noise.
+TX bytes move from the Ethernet clock domain into the byte clock domain, then pass through an asynchronous FIFO and byte-holding logic to the DQPSK encoder. Each byte produces four dibit symbols. A FIFO transfers symbol data to the sample domain and DAC interface; FIFO occupancy applies backpressure to the encoder. At burst start, `TX_TRAINING_SYMBOLS` defaults to 128. `IDLE_CARRIER_ENABLE` controls idle transmission. RRC mode uses PRBS training and idle symbols to excite the synchronization loops.
 
-------
+Costas recovery, the Gardner timing-error detector (TED), the numerically controlled oscillator (NCO), and the interpolator are connected in the RX path. Signed I/Q is retained after Gardner recovery, and complex differential detection between adjacent symbols recovers the data. The complete combination has passed noisy RTL loopback and one-board over-the-air tests. Independent TX/RX clocks, larger frequency offsets, multipath, and long-term drift still require separate validation.
 
-### Real-Time Video Transmission
+### Framing and credit protocol
 
-`realtime_video_widget.py` provides a real-time bidirectional video interface. The transmit side opens the local camera with live preview and encodes frames as WebP for UDP transmission. The receive side decodes incoming network video frames and renders them in real time.
+`eth2rf_ddr_queue.v` builds radio frames; `rf_dqpsk_decoder.v` finds the synchronization word with a sliding window and extracts the declared payload. Multibyte fields use big-endian byte order.
 
-`camera_worker.py` implements camera capture using OpenCV in a dedicated internal thread, grabbing frames at a configured rate limit, horizontally flipping them, and emitting two separate signals: a QImage for local preview and a WebP byte stream for network transmission.
+| Radio-frame field | Size | Definition |
+| --- | --- | --- |
+| Synchronization word | 4 bytes | `0xEB90CAD3` |
+| Payload length | 2 bytes | UDP payload size, maximum 1472 |
+| Payload | Variable | PC application packet |
+| Reserved check field | 4 bytes | Transmitted as zeros and skipped by RX; no radio-frame CRC check is performed |
 
-------
+Generic text, file, and audio packets contain a 1-byte type, 4-byte sequence number, data, and a 4-byte CRC32 covering type, sequence, and data. File chunks default to 1024 data bytes, producing a 1033-byte UDP payload. Selective repeat uses a 16-packet window and a 50 ms retransmission timeout. RX checks CRC32, reassembles chunks, and acknowledges them; completion state is retained so a retransmitted final packet can be acknowledged again. Application CRC32, Ethernet FCS, and the reserved radio check field are separate layers.
+
+Real-time video uses a separate format: four 1-byte fields (type, frame ID, fragment index, fragment count), a WebP fragment, and a 4-byte CRC32. RX decodes complete frames and discards incomplete frames after a timeout.
+
+Credit reports are bare 9-byte UDP payloads without the application header or CRC32:
+
+| Byte offset | Field | Meaning |
+| --- | --- | --- |
+| 0–3 | `CRED` | Report identifier |
+| 4 | Version | `1` |
+| 5–6 | Available credit | Number of admissible maximum-length packets |
+| 7–8 | Ingress count | Wrapping 16-bit UDP receive count, including packets rejected for lack of capacity |
 
-### Network Video Monitoring
+Credit controls FPGA admission; application ACKs confirm reception. The ingress count does not confirm DDR commit or RF delivery. Status changes trigger reports, with an idle refresh about every 1 ms. The host waits when credit is exhausted; after 200 ms it permits a rate-limited recovery probe and resynchronizes status. ACKs are sent directly by the receive thread to avoid blocking incoming status reports.
+
+### STM32 control firmware
 
-`video_widget.py` provides a dedicated UDP video monitoring tab used solely for receiving and displaying video streams from the FPGA or network, with auto-scaling support for the video display label.
+STM32 handles AD936x initialization and runtime control, while the FPGA handles the payload path. The firmware ports and wraps the AD936x driver with a serial command interface for TX/RX LO frequency, sample rate, RF bandwidth, gain control, attenuation, FIR, DDS, temperature query (`query_temp?`), and fan control (`fan_state_set=`).
 
-------
+The main project is under `Firmware/GoWinSDR_STM32/MDK-ARM/`; application and driver interfaces are under `Firmware/GoWinSDR_STM32/Hardware/`. Build for the matching board and pin configuration. If the baseboard or control pins change, check the SPI/GPIO mapping in `Hardware/api/softspi.h`. AD936x initialization defaults can be adjusted in the main program's `AD9361_InitParam default_init_param` structure.
 
-### Wireless IoT Control
+The GUI appends a newline to each command. Configure the line terminator yourself when using another serial terminal. The following list corresponds to the current command table in `Hardware/ad9361/command.c`: commands ending in `?` query a value, and those ending in `=` set it. Units are listed with each command.
 
-`iot_widget.py` implements a simple IoT device status monitoring demo page. Upon activation, it automatically sets the RX LO frequency to 434 MHz and polls `query_led_state?` every 500 ms. Based on the serial response ("1" or "0"), it drives a custom-drawn bulb widget to light up or turn off, visualizing the state of a 433 MHz wireless remote control device.
+```text
+help?                         List all commands
+register?                     Placeholder; register reads are not implemented
 
-------
+tx_lo_freq? / tx_lo_freq=     TX LO frequency (MHz)
+tx_samp_freq? / tx_samp_freq= TX sample rate (Hz)
+tx_rf_bandwidth? / tx_rf_bandwidth=  TX RF bandwidth (Hz)
+tx1_attenuation? / tx1_attenuation=  TX1 attenuation (mdB)
+tx2_attenuation? / tx2_attenuation=  TX2 attenuation (mdB)
+tx_fir_en? / tx_fir_en=       TX FIR enable
 
-### Waveform Display
+rx_lo_freq? / rx_lo_freq=     RX LO frequency (MHz)
+rx_samp_freq? / rx_samp_freq= RX sample rate (Hz)
+rx_rf_bandwidth? / rx_rf_bandwidth=  RX RF bandwidth (Hz)
+rx1_gc_mode? / rx1_gc_mode=   RX1 gain-control mode
+rx2_gc_mode? / rx2_gc_mode=   RX2 gain-control mode
+rx1_rf_gain? / rx1_rf_gain=   RX1 RF gain
+rx2_rf_gain? / rx2_rf_gain=   RX2 RF gain
+rx_fir_en? / rx_fir_en=       RX FIR enable
 
-`waveform_widget.py` is a custom audio waveform widget built on QPainter and NumPy. It uses off-screen Pixmap double-buffering for rendering, supports adjustable gain amplification (default 5×) with amplitude clipping, and adaptively samples or interpolates waveform data to fit the widget width.
+dds_tx1_tone1_freq? / dds_tx1_tone1_freq=    DDS TX1 tone1 frequency (Hz)
+dds_tx1_tone2_freq? / dds_tx1_tone2_freq=    DDS TX1 tone2 frequency (Hz)
+dds_tx1_tone1_phase? / dds_tx1_tone1_phase=  DDS TX1 tone1 phase (degrees)
+dds_tx1_tone2_phase? / dds_tx1_tone2_phase=  DDS TX1 tone2 phase (degrees)
+dds_tx1_tone1_scale? / dds_tx1_tone1_scale=  DDS TX1 tone1 amplitude
+dds_tx1_tone2_scale? / dds_tx1_tone2_scale=  DDS TX1 tone2 amplitude
+dds_tx2_tone1_freq? / dds_tx2_tone1_freq=    DDS TX2 tone1 frequency (Hz)
+dds_tx2_tone2_freq? / dds_tx2_tone2_freq=    DDS TX2 tone2 frequency (Hz)
+dds_tx2_tone1_phase? / dds_tx2_tone1_phase=  DDS TX2 tone1 phase (degrees)
+dds_tx2_tone2_phase? / dds_tx2_tone2_phase=  DDS TX2 tone2 phase (degrees)
+dds_tx2_tone1_scale? / dds_tx2_tone1_scale=  DDS TX2 tone1 amplitude
+dds_tx2_tone2_scale? / dds_tx2_tone2_scale=  DDS TX2 tone2 amplitude
 
-------
+calibration? / calibration=   Query/calibrate LO frequency offset
+rx_lo_up= / rx_lo_down=       Increase/decrease RX LO frequency
+query_led_state? / query_led_state=  Query/set IoT LED state
+query_temp?                    Query board temperatures
+fan_state_set=                 Set fan on/off state
+```
 
-## PCB Notes(Important: Read carefully)
+### Host application features
 
-1. Due to the presence of RF and high-speed signals, **impedance control is required** when ordering PCB fabrication. When ordering from JLCPCB, select the stackup **JLC06161H-3313** with ±20% impedance tolerance.
+| Module | Features |
+| --- | --- |
+| Serial and parameters | Port enumeration, connection management, logs, and batch AD936x parameter queries and settings. |
+| UDP and flow control | FPGA/local addresses, UDP TX/RX, available DDR3 packet-credit display, and send throttling. |
+| Files and text | Text, recordings, and file transfer; files use ACKs, CRC32, retransmission, and a selective-repeat window. |
+| Real-time media | Microphone/system-audio capture and playback, WebP-encoded camera transmission, network-video monitoring, and waveforms. |
+| IoT and board status | 433 MHz IoT status demo, temperature polling, and fan control. |
 
-2. If you are not confident in your soldering, **always solder the power section first, verify all power rail voltages are correct, and only then solder the remaining components** to avoid damaging chips.
+#### Host application modules
 
-3. Before powering on, **check that none of the power rails are shorted to ground** — shorts can occur even with SMT assembly.
+`main_window.py` uses a two-column layout with tabs. The left side contains serial, UDP, AD936x, temperature, and fan controls; the right side contains applications and logs. Serial, UDP, audio input/output, and camera capture use separate `QThread` instances or worker threads. Qt signals and slots carry data between modules to keep the interface responsive.
 
-4. The PCB has gone through multiple revision iterations and should not have any major issues. Please ensure soldering quality before troubleshooting.
+- `serial_worker.py` enumerates ports, manages connections, and performs asynchronous TX/RX. Serial responses such as `key=value` are parsed as parameter responses; other output goes to the log.
+- `ethernet_worker.py` implements the UDP application protocol. Short messages and file headers use acknowledgements and retries; file data uses CRC32 and selective repeat. Real-time video is fragmented and may drop frames; real-time audio sends PCM blocks to prioritize low latency. The worker also handles DDR3 credit reports and send-credit reservations.
+- `params_widget.py` groups TX/RX LO, sample rate, bandwidth, gain control, FIR, and DDS settings, with individual read/write and batch-query operations. The command set is defined in `ad9363_config.py`.
+- `file_send_widget.py` and `file_receive_widget.py` handle file selection, progress, speed, estimated time, received-file lists, and local saving. The protocol layer retries transmission failures or reports an error.
+- `realtime_audio_widget.py`, `audio_stream_worker.py`, and `waveform_widget.py` provide input-device selection, PCM capture/playback, and live waveforms. Inputs may include WASAPI loopback devices exposed by the system; availability depends on the operating system and audio driver.
+- `realtime_video_widget.py`, `camera_worker.py`, and `video_widget.py` provide bidirectional live video, camera capture/encoding, and one-way UDP video monitoring, respectively. Camera frames are encoded as WebP byte streams, decoded at RX, and rendered.
+- `iot_widget.py` implements the 433 MHz wireless-status demo. Starting it switches to the corresponding RX LO and polls `query_led_state?`; a lamp widget displays the state.
+- `temperature_fan_widget.py` queries `query_temp?` every second and controls the fan with `fan_state_set=1` or `fan_state_set=0`.
 
-5. **Important!! The core module supports configuring bank voltage via VDDIO, but if both the core module and the baseboard supply VDDIO simultaneously, a conflict will occur. Therefore, the VDDIO power supply on the core module must be removed before inserting it into the baseboard. The procedure is as follows:**
+## Validation
 
-   Refer to the core module schematic — the VDDIO supply is connected to the 3.3V rail through ferrite beads. You only need to remove the ferrite beads corresponding to the banks used by the project: **FB14, FB15, and FB16**.
+From `FPGA/GoWinSDRv2/`, run RTL checks with Python, NumPy, and Vivado XSim. Replace tool paths with your installation:
 
-      ![](./Image/som1.png)
+```powershell
+python tests/check_ddr_config.py
+python tests/run_regressions.py --vivado-bin "C:/path/to/Vivado/bin" --rrc --costas
+python tests/run_channel_tests.py --vivado-bin "C:/path/to/Vivado/bin" --rrc --costas --only clean,snr15,cfo10000_snr20 --strict
+```
 
-   The locations of these three ferrite beads on the back of the core module are shown below. Simply desolder and remove them with a soldering iron.
+The regressions cover RRC, Costas, Gardner interpolation, differential detection, framing, credit feedback, the DDR queue, and Ethernet TX. Channel tests place noise, phase/frequency offsets, and sample-rate offsets between actual TX/RX RTL I/Q samples. Some vendor FIFO, PLL, and DDR blocks use behavioral models; these tests do not replace hardware interface or timing validation.
 
-   ​        ![](./Image/som2.png)
+Run host protocol tests from `Software/python_SDR/`:
 
-   
+```powershell
+python -m unittest discover -s tests -v
+```
 
-## Test Results
+With RRC, Costas, and Gardner enabled together, 16 RTL runs and 9 channel scenarios pass. Each scenario sends 16 frames of 1033 payload bytes, covering no noise, 15 dB noise, a 45-degree phase offset, ±500 ppm sampling offsets, ±30 kHz carrier offsets, and noisy ±10 kHz offsets. All tested payloads match byte for byte. See the [joint baseband validation](./docs/baseband_validation.md) for conditions and results.
 
-### File Transfer Test
+See the [regression guide](./FPGA/GoWinSDRv2/tests/README.md) for parameters, primitives, and output files, and the [hardware validation record](./docs/hardware_validation_eth_rf.md) for measurement conditions and raw records.
 
-![img](./Image/filetrans.png)
+## PCB and RF safety
 
-### Logic Analyzer screenshot (QPSK was undergoing bug fixes at the time; BPSK was used temporarily as a workaround)
+1. The board carries RF, high-speed digital, and Gigabit-Ethernet signals. Use impedance-controlled fabrication. Earlier boards used the JLC `JLC06161H-3313` stack-up; validate the actual Gerber, stack-up, and impedance calculation before ordering.
+2. If BGA, DDR3, or RF assembly is new to you, use the debugger board to validate power, Ethernet, and AD936x blocks first.
+3. **The local VDDIO ferrite beads must be removed before the core board is inserted into the SDR baseboard.** Both boards must not supply the same bank's VDDIO simultaneously. Locate the beads using the core-board schematic.
+4. RF transmission must comply with local regulations. Do not transmit at unknown frequency or power; use an appropriate antenna, attenuator, or dummy load.
+5. Use cable-fed external antennas with adequate TX/RX separation to reduce close-range coupling between adjacent directly mounted antennas.
 
-#### Complete System Timing Diagram
+### Core-board VDDIO connections
 
-![](./Image/logic.png)
+The core board connects VDDIO to its local 3.3 V rail through ferrite beads, while the SDR baseboard also supplies the affected banks. **Remove FB14, FB15, and FB16 on the matching core board before connecting the two boards.** Verify the disconnected supply paths with a multimeter before powering the assembly. For another core-board model or revision, identify the equivalent connections from its schematic rather than reusing these component numbers.
 
-#### AD9363 individual test
+![VDDIO schematic](./Image/som1.png)
 
-The test was conducted for BPSK communication in the 2.4GHz frequency band. The top four lines respectively represent the receiving IQ path and the transmitting IQ path. The waveform is relatively complete and there is no obvious distortion.
+![Core-board ferrite bead locations](./Image/som2.png)
 
-![](./Image/logic3.png)
+## Measurements and examples
 
-![](./Image/logic4.png)
+### Host application
 
-In the 2.4GHz test, **without attaching an antenna**, observe the distortion of the sine monochromatic signal.
+These connected-device screenshots use one-board over-the-air TX/RX loopback. The file page shows a completed 40 MiB transfer; the video page shows camera capture and the received image. The audio page shows microphone capture, received waveforms, and playback enabled.
 
-![](./Image/logic2.png)
+![Completed 40 MiB loopback transfer](./Image/ui_files.png)
 
+![Camera video loopback](./Image/ui_video.png)
 
+![Microphone capture and received waveforms](./Image/ui_audio.png)
 
-### Upper computer video transmission
+### Complete-chain hardware validation
 
-By utilizing the video transmission function of the host computer, real-time video streams can be transmitted through the frequency band customized on the parameter setting page. The test was conducted using the self-receiving and self-transmitting method (which can be between boards) with the video source being a laptop camera. The left screen shows the captured image from the camera, while the right screen displays the image decoded from the radio frequency signal. Thanks to the strong real-time performance of the FPGA, there is almost no delay felt.
+The one-board over-the-air loopback used separate TX/RX antennas about 1 cm apart, 30.72 MSPS, 7.68 Mbaud, RRC/Gardner/Costas enabled, TX attenuation of 10 dB, and slow RX AGC. The main carrier was 2470 MHz. Current source defaults enable RRC, Gardner, and Costas; protocol-worker tests and EXE GUI tests are reported separately below.
 
-![](./Image/video.png)
+```mermaid
+flowchart LR
+    A[PC file chunks] --> B[UDP / RGMII]
+    B --> C[DDR complete-frame queue]
+    C --> D[DQPSK / TX RRC]
+    D --> E[AD936x TX]
+    E --> F[Over-the-air antenna loopback]
+    F --> G[AD936x RX]
+    G --> H[RX RRC / Costas / Gardner]
+    H --> I[Differential detection / deframing]
+    I --> J[Complete-packet buffer / UDP return]
+    J --> K[PC CRC / ACK / file hash]
+```
 
+| Test | Result |
+| --- | --- |
+| 1 MiB, protocol worker | 0.628 s, 13.37 Mbit/s, one retransmission, matching hash |
+| 40 MiB, protocol worker | 22.74 s, 14.75 Mbit/s, zero retransmissions and application CRC errors, matching hash, zero CRED timeouts |
+| 40 MiB, EXE GUI | 23.94 s, TX 14.02 Mbit/s, seven retransmissions, zero CRED timeouts; both sides completed, saved-file hash not separately checked |
+| Retune to 2410 / 2450 / 2470 MHz | No FPGA reload; all three 256 KiB tests passed with zero retransmissions and matching file hashes |
+| 65537 bytes, first final ACK deliberately dropped | Receiver re-acknowledged the completed file; sender finished successfully |
+| Ethernet-only bidirectional loopback | 30000 random packets matched byte for byte; zero timeouts and NIC errors |
+| Ethernet-only long packets, 30 s | 299985 packets; no sequence gaps, damaged payloads, or additional NIC errors |
 
+Throughput uses decimal Mbit/s and useful file bytes divided by end-to-end elapsed time, including waits and retries. GUI status/progress updates are coalesced to about 10 Hz; protocol credit and ACK handling remain per packet. TX and RX measure different time intervals, so their displayed rates can differ. Earlier long-file and final-ACK tests increased NIC error and discard counters by 55 each; the current screenshots also contain application CRC errors. Matching file hashes establish end-to-end integrity, not an error-free physical link. Near-field loopback on one board does not establish independent-device or range performance. One-hour operation, BER, EVM, and range have not been measured.
 
-### Ethernet data stream
+See the [current default-configuration record](./docs/default_configuration_validation.md) for GUI/worker comparisons and the [hardware validation record](./docs/hardware_validation_eth_rf.md) for Ethernet-specific and earlier results.
 
-Using the WireShark software, one can view the data streams transmitted in the Ethernet network. The Ethernet data streams during the file transmission process are as follows, divided into data frames and ACK frames.
+## Hardware and enclosure gallery
 
-![](./Image/wireshark.png)
+`Struct/` contains SolidWorks and STL files for the base, side panels, and other enclosure parts. These can be used as a starting point for fabrication or a modified enclosure design.
 
+![Hardware assembly 1](./Image/bare2.jpg)
 
+![Hardware assembly 2](./Image/bare.jpg)
 
-### Spectrum (Early Test Results)
+![Enclosure front](./Image/struct_front.jpg)
 
-![img](./Image/spec.jpg)
+![Enclosure view 4](./Image/shell2.jpg)
 
-## Product Showcase
+![Enclosure view 5](./Image/shell1.jpg)
 
-![img](./Image/show4.jpg)
+## Current limitations and future work
 
-![img](./Image/show1.jpg)
-
-![img](./Image/show2.jpg)
-
-![img](./Image/show3.jpg)
+- RRC, Gardner, and Costas have been jointly tested on hardware; independent clocks, larger offsets, multipath, temperature changes, and long-duration operation need further testing.
+- The radio payload path does not include Hamming or other forward-error-correction coding. Integrity checks and retransmission are implemented at the application layer; the 4-byte radio-frame trailer is reserved.
+- Long transfers still show occasional CRC errors, retransmissions, and NIC errors. Full board-level timing sign-off and instrument performance measurements remain pending.
+- See `todo.md`, commit history, and source comments for the latest development detail.
 
 ## Acknowledgements
 
-- The Costas loop and Gardner loop portions of this project were developed with reference to the open-source project: https://github.com/lauchinyuan/FPGA_QPSK-modem — many thanks to the author for sharing their work.
-- The Ethernet transceiver portion was adapted from Sipeed example code: https://github.com/sipeed/TangMega-138K-example. The initial verification version of this project was also based on the Sipeed TangMega-138K development board.
+- Costas and Gardner timing-recovery work references [FPGA_QPSK-modem](https://github.com/lauchinyuan/FPGA_QPSK-modem).
+- Early Ethernet work references the [Sipeed Tang Mega example](https://github.com/sipeed/TangMega-138K-example).
 
-## Remarks
+Thanks to everyone who contributed to hardware, FPGA, firmware, host-application testing, and validation.
 
-**This project has consumed a considerable amount of effort from myself and our team. Although the AD936X is a mature chip with substantial documentation, existing projects are almost entirely built on the ZYNQ series with tightly coupled code that is difficult to learn from. The hardware and software debugging process was painful, but we ultimately succeeded in bringing the entire system together, and went on to win an award in the FPGA track of the 2025 National Embedded Systems Competition finals. Due to various objective and subjective reasons, some design goals remain incomplete: ARP requests are not yet implemented and must be added manually (as of 2026-3-10), QPSK has known bugs (as of 2026-3-10), and the Gardner loop loses lock at high symbol rates (as of 2026-3-10). I will do my best to continue improving this project in the time I can spare from my studies, and I hope for your understanding.**
+## Reporting issues
 
-For any questions or to get in touch, feel free to reach me by email: 3207235590@qq.com conststrings@gmail.com
+Include the core-board model, source revision, FPGA top-level parameters, AD936x settings, network addresses, and reproduction steps. For transfer issues, attach host logs, packet/file sizes, throughput, and error counts. For RTL issues, attach simulation logs or ILA captures.
+
+## Contact
+
+- 3207235590@qq.com
+- conststrings@gmail.com

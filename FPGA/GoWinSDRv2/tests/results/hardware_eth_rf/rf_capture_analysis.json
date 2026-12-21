@@ -1,0 +1,202 @@
+[
+  {
+    "file": "work/board_capture_agc_file256k.json",
+    "capture_packets": 300,
+    "samples": 19200,
+    "hash_match": true,
+    "application_crc_errors": 150,
+    "retransmissions": 237,
+    "adc": {
+      "rms_lsb": 498.8879327856775,
+      "mean_i": -1.9722395833333333,
+      "mean_q": -5.198177083333333,
+      "max_abs_component": 1004.0,
+      "clip_fraction": 0.0
+    },
+    "dac": {
+      "rms_lsb": 1020.4067918911065,
+      "mean_i": -19.657291666666666,
+      "mean_q": -10.835,
+      "max_abs_component": 1243.0,
+      "clip_fraction": 0.0
+    },
+    "costas": {
+      "rms_lsb": 924.2621889129549,
+      "mean_i": 15.2778125,
+      "mean_q": 17.088958333333334,
+      "max_abs_component": 1481.0,
+      "clip_fraction": 0.0
+    },
+    "gardner": {
+      "rms_lsb": 995.0658221528195,
+      "mean_i": 15.038333333333334,
+      "mean_q": 22.6425,
+      "max_abs_component": 1137.0,
+      "clip_fraction": 0.0,
+      "decision_directed_evm_estimate": 0.16912464344800776
+    },
+    "differential_angle_rms_degrees": 8.756161800654146,
+    "differential_abs_angle_percentiles_degrees": [
+      3.7639240910895557,
+      14.745649121540982,
+      29.53160493579125,
+      41.43809641256537,
+      43.545928139514366
+    ],
+    "gardner_intervals": {
+      "4": 4500
+    },
+    "tx_underrun_sticky_fraction": 0.0,
+    "costas_phase_rate_hz_median": 48.586527506510414
+  },
+  {
+    "file": "work/board_capture_mgc30_file256k.json",
+    "capture_packets": 300,
+    "samples": 19200,
+    "hash_match": true,
+    "application_crc_errors": 153,
+    "retransmissions": 256,
+    "adc": {
+      "rms_lsb": 20.038509799882824,
+      "mean_i": 0.15171875,
+      "mean_q": 0.09609375,
+      "max_abs_component": 44.0,
+      "clip_fraction": 0.0
+    },
+    "dac": {
+      "rms_lsb": 1020.8842656511886,
+      "mean_i": -3.6748958333333333,
+      "mean_q": 8.184375,
+      "max_abs_component": 1243.0,
+      "clip_fraction": 0.0
+    },
+    "costas": {
+      "rms_lsb": 35.321937529435345,
+      "mean_i": -1.03796875,
+      "mean_q": -0.90796875,
+      "max_abs_component": 52.0,
+      "clip_fraction": 0.0
+    },
+    "gardner": {
+      "rms_lsb": 37.820805561665836,
+      "mean_i": -1.530625,
+      "mean_q": -1.2127083333333333,
+      "max_abs_component": 36.0,
+      "clip_fraction": 0.0,
+      "decision_directed_evm_estimate": 0.09889186353414109
+    },
+    "differential_angle_rms_degrees": 5.5004579927800314,
+    "differential_abs_angle_percentiles_degrees": [
+      3.343903271086165,
+      8.933611464596984,
+      15.537918872017269,
+      20.35215600662484,
+      22.09913314366271
+    ],
+    "gardner_intervals": {
+      "4": 4500
+    },
+    "tx_underrun_sticky_fraction": 0.0,
+    "costas_phase_rate_hz_median": 16.578492664155505
+  },
+  {
+    "file": "work/board_capture_mgc50_file256k.json",
+    "capture_packets": 300,
+    "samples": 19200,
+    "hash_match": true,
+    "application_crc_errors": 138,
+    "retransmissions": 224,
+    "adc": {
+      "rms_lsb": 216.99627180937156,
+      "mean_i": -2.9564583333333334,
+      "mean_q": -1.7402083333333334,
+      "max_abs_component": 393.0,
+      "clip_fraction": 0.0
+    },
+    "dac": {
+      "rms_lsb": 1020.6242645435195,
+      "mean_i": -0.8441145833333333,
+      "mean_q": 8.992552083333333,
+      "max_abs_component": 1243.0,
+      "clip_fraction": 0.0
+    },
+    "costas": {
+      "rms_lsb": 400.14981803694474,
+      "mean_i": -0.4584375,
+      "mean_q": 2.5075,
+      "max_abs_component": 569.0,
+      "clip_fraction": 0.0
+    },
+    "gardner": {
+      "rms_lsb": 430.76242098555133,
+      "mean_i": -0.2916666666666667,
+      "mean_q": 6.595,
+      "max_abs_component": 385.0,
+      "clip_fraction": 0.0,
+      "decision_directed_evm_estimate": 0.07270311507156588
+    },
+    "differential_angle_rms_degrees": 3.7600608397866626,
+    "differential_abs_angle_percentiles_degrees": [
+      2.20653094126894,
+      6.756991405974616,
+      9.775069241524099,
+      11.276622010580885,
+      13.325867074290992
+    ],
+    "gardner_intervals": {
+      "4": 4500
+    },
+    "tx_underrun_sticky_fraction": 0.0,
+    "costas_phase_rate_hz_median": 45.086542765299484
+  },
+  {
+    "file": "work/board_capture_mgc65_file256k.json",
+    "capture_packets": 300,
+    "samples": 19200,
+    "hash_match": true,
+    "application_crc_errors": 154,
+    "retransmissions": 257,
+    "adc": {
+      "rms_lsb": 1141.5344303055062,
+      "mean_i": 6.909375,
+      "mean_q": 9.229739583333334,
+      "max_abs_component": 2047.0,
+      "clip_fraction": 0.00020833333333333335
+    },
+    "dac": {
+      "rms_lsb": 1019.8277457186091,
+      "mean_i": -5.201614583333333,
+      "mean_q": 3.1596354166666667,
+      "max_abs_component": 1243.0,
+      "clip_fraction": 0.0
+    },
+    "costas": {
+      "rms_lsb": 1918.0665590097926,
+      "mean_i": 25.192083333333333,
+      "mean_q": -9.572083333333333,
+      "max_abs_component": 2048.0,
+      "clip_fraction": 0.06609375
+    },
+    "gardner": {
+      "rms_lsb": 2159.887030128351,
+      "mean_i": 29.43375,
+      "mean_q": -11.999583333333334,
+      "max_abs_component": 2047.0,
+      "clip_fraction": 0.00020833333333333335,
+      "decision_directed_evm_estimate": 0.08747545796272244
+    },
+    "differential_angle_rms_degrees": 4.462045160675018,
+    "differential_abs_angle_percentiles_degrees": [
+      2.617342091574532,
+      8.063703476829605,
+      10.861651166602417,
+      15.127500309034147,
+      18.35512896586245
+    ],
+    "gardner_intervals": {
+      "4": 4500
+    },
+    "tx_underrun_sticky_fraction": 0.0,
+    "costas_phase_rate_hz_median": -142.96713329496836
+  }
+]

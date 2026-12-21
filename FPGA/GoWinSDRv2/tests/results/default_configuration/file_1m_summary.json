@@ -1,0 +1,34 @@
+{
+  "bytes": 1048576,
+  "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+  "received": [
+    {
+      "t": 0.6212761999995564,
+      "name": "board_test_payload.bin",
+      "bytes": 1048576,
+      "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+    }
+  ],
+  "hash_match": true,
+  "timed_out": false,
+  "elapsed": 0.6275789000001168,
+  "end_to_end_mbit_s": 13.366618922335403,
+  "retransmissions": 1,
+  "credit_timeouts": 0,
+  "credits_received": 5602,
+  "application_crc_errors": 1,
+  "finished": [
+    {
+      "ok": true,
+      "message": "接收完成",
+      "t": 0.621070399999553
+    },
+    {
+      "ok": true,
+      "message": "发送完成",
+      "t": 0.6225907999996707
+    }
+  ],
+  "record_kind": "summary of captured protocol-worker run; detailed per-packet arrays omitted",
+  "original_record_sha256": "8085d4f152cb9dd38bc6b3d4dd8361bd9822fc7f26b9f274fb35ef00680bc466"
+}

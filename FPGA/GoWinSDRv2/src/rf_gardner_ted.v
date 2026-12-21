@@ -3,10 +3,11 @@
 module gardner_ted #(
     // Q1.15 NCO 标称步进。其值必须对应“每个码元两个 strobe”。
     parameter [15:0] WN_NOMINAL     = 16'h4000,
-    // 微分环路滤波器 c1=2^(-LOOP_GAIN_SHIFT)。
-    parameter integer LOOP_GAIN_SHIFT = 14,
-    // 0: 同源回环，固定标称符号率；1: 外部异步信号，允许 TED 跟踪频偏。
-    parameter         TIMING_TRACK_ENABLE = 1'b0
+    // PI loop gains for the existing sign-directed TED / 12-bit input scale.
+    parameter integer LOOP_GAIN_SHIFT = 8,
+    parameter integer LOOP_I_SHIFT = 18,
+    // 0: fixed-rate debug mode; 1: recover sampling phase and rate.
+    parameter         TIMING_TRACK_ENABLE = 1'b1
 )
 (
     input wire          clk             ,  //500kHz
@@ -17,13 +18,13 @@ module gardner_ted #(
     
     output reg          sync_out_I      ,  //判决后的I路数据
     output reg          sync_out_Q      ,  //判决后的Q路数据
+    output reg signed [19:0] sync_sample_I,
+    output reg signed [19:0] sync_sample_Q,
     output reg          sync_flag       ,  //同步标志，代表最佳判决点已到来,与输出的判决数据对齐
     output reg [15:0]   wn                 //通过环路滤波器后误差数据
 );
 
     reg signed [21:0]  error        ; //gardner算法计算出的时间误差
-    //用于误差数据缓存
-    reg signed [21:0]  error_d1     ;
     
     //寄存strobe_flag的次数
     reg [7:0]   strobe_cnt          ;
@@ -42,13 +43,17 @@ module gardner_ted #(
     localparam [15:0] WN_MIN = WN_NOMINAL - (WN_NOMINAL >> 3);
     localparam [15:0] WN_MAX = WN_NOMINAL + (WN_NOMINAL >> 3);
 
-    wire signed [22:0] error_delta;
+    reg signed [39:0] frequency_integral;
+    wire signed [39:0] integral_next = frequency_integral + error;
+    localparam signed [39:0] INTEGRAL_LIMIT =
+        (40'sd1 * (WN_NOMINAL >> 3)) <<< LOOP_I_SHIFT;
     wire signed [31:0] wn_candidate;
 
-    assign error_delta  = $signed({error[21], error}) -
-                          $signed({error_d1[21], error_d1});
-    assign wn_candidate = $signed({1'b0, wn}) +
-                          (error_delta >>> LOOP_GAIN_SHIFT);
+    // Never accumulate rounded (error-error_d1): arithmetic right shift
+    // rounds negative differences downward and causes an artificial drift.
+    assign wn_candidate = $signed({1'b0, WN_NOMINAL}) +
+                          (error >>> LOOP_GAIN_SHIFT) +
+                          (frequency_integral >>> LOOP_I_SHIFT);
 
     function [15:0] clamp_wn;
         input signed [31:0] candidate;
@@ -109,7 +114,9 @@ module gardner_ted #(
             //标称 wn 由 SAMPLE_RATE/SYMBOL_RATE 在上层自动计算。
             wn <= WN_NOMINAL;
             error <= 22'b0;
-            error_d1 <= 22'b0;
+            frequency_integral <= 0;
+            sync_sample_I <= 0;
+            sync_sample_Q <= 0;
 
         end else if(strobe_flag) begin
             //最佳判决时刻及判决时刻中间的时刻到来
@@ -173,16 +180,22 @@ module gardner_ted #(
             //输出判决数据,判决门限设为0,故判决符号位即可
                 sync_out_I <= ~interpolate_I[19];
                 sync_out_Q <= ~interpolate_Q[19];
-            //每个最佳判决时刻更新一次error数据
-                error_d1 <= error;
-                
-            // 同一 AD9361 的 TX/RX 使用同一采样基准，不存在符号率频偏。
-            // 固定 wn=wn_nominal 时，Fs=4Rs 会严格每四个 sample_clk 输出一个 flag。
-            // 外部异步源才启用微分频率跟踪。
-                if (TIMING_TRACK_ENABLE)
+                sync_sample_I <= interpolate_I;
+                sync_sample_Q <= interpolate_Q;
+            // A common TX/RX clock does not imply a known sampling phase.
+            // PI updates also acquire propagation/filter delay in loopback.
+                if (TIMING_TRACK_ENABLE) begin
                     wn <= clamp_wn(wn_candidate);
-                else
+                    if (integral_next > INTEGRAL_LIMIT)
+                        frequency_integral <= INTEGRAL_LIMIT;
+                    else if (integral_next < -INTEGRAL_LIMIT)
+                        frequency_integral <= -INTEGRAL_LIMIT;
+                    else
+                        frequency_integral <= integral_next;
+                end else begin
                     wn <= WN_NOMINAL;
+                    frequency_integral <= 0;
+                end
             end
             
         end else begin

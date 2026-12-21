@@ -20,6 +20,11 @@ set_input_delay -clock {RX_CLK_125M} -clock_fall -min 1.000 [get_ports {RGMII_RX
 
 create_clock -name rx_clk_in_p -period 32.552 -waveform {0 16.276} [get_ports {rx_clk_in_p}]
 
+# Default Fs/Rs=4. Update divide_by if top-level SYMBOL_RATE changes.
+create_generated_clock -name rf_sample_clk -source [get_ports {rx_clk_in_p}] -edges {1 2 3} -edge_shift {8.138 8.138 8.138} [get_pins {u_ad9361_cmos_dev/u_Gowin_PLL_rfclk/u_pll/PLLA_inst/CLKOUT0}]
+create_generated_clock -name bb_symbol_clk -source [get_pins {u_ad9361_cmos_dev/u_Gowin_PLL_rfclk/u_pll/PLLA_inst/CLKOUT0}] -divide_by 4 [get_nets {bb_symbol_clk}]
+create_generated_clock -name bb_byte_clk -source [get_nets {bb_symbol_clk}] -divide_by 4 [get_nets {bb_byte_clk_div[1]}]
+
 # RX_FRAME 输入延迟
 set_input_delay -clock rx_clk_in_p -max 4.8 [get_ports {rx_frame_in_p}]
 set_input_delay -clock rx_clk_in_p -min 1.0 [get_ports {rx_frame_in_p}]
@@ -56,34 +61,15 @@ set_input_delay -clock rx_clk_in_p -min 1.0 [get_ports {rx_data_in[11]}]
 ##################################################
 
 # TX_FRAME 输出延迟
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_frame_out_p}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_frame_out_p}]
-
-# TX_DATA[11:0] 输出延迟
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[0]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[0]}]
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[1]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[1]}]
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[2]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[2]}]
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[3]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[3]}]
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[4]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[4]}]
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[5]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[5]}]
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[6]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[6]}]
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[7]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[7]}]
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[8]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[8]}]
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[9]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[9]}]
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[10]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[10]}]
-set_output_delay -clock rx_clk_in_p -max 2.3 [get_ports {tx_data_out[11]}]
-set_output_delay -clock rx_clk_in_p -min -0.7 [get_ports {tx_data_out[11]}]
+# The receiver sees the forwarded clock at the output pin, not the ideal
+# input-clock edge. Include its FPGA insertion delay, and check BOTH DDR
+# edges. Retain the existing external setup/hold budget (board validation
+# of that budget is still required; these values are not measured here).
+create_generated_clock -name rf_tx_forwarded_clk -source [get_ports {rx_clk_in_p}] -divide_by 1 [get_ports {tx_clk_out_p}]
+set_output_delay -clock rf_tx_forwarded_clk -max 2.3 [get_ports {tx_frame_out_p tx_data_out[0] tx_data_out[1] tx_data_out[2] tx_data_out[3] tx_data_out[4] tx_data_out[5] tx_data_out[6] tx_data_out[7] tx_data_out[8] tx_data_out[9] tx_data_out[10] tx_data_out[11]}]
+set_output_delay -clock rf_tx_forwarded_clk -min -0.7 [get_ports {tx_frame_out_p tx_data_out[0] tx_data_out[1] tx_data_out[2] tx_data_out[3] tx_data_out[4] tx_data_out[5] tx_data_out[6] tx_data_out[7] tx_data_out[8] tx_data_out[9] tx_data_out[10] tx_data_out[11]}]
+set_output_delay -clock rf_tx_forwarded_clk -clock_fall -max 2.3 [get_ports {tx_frame_out_p tx_data_out[0] tx_data_out[1] tx_data_out[2] tx_data_out[3] tx_data_out[4] tx_data_out[5] tx_data_out[6] tx_data_out[7] tx_data_out[8] tx_data_out[9] tx_data_out[10] tx_data_out[11]}] -add_delay
+set_output_delay -clock rf_tx_forwarded_clk -clock_fall -min -0.7 [get_ports {tx_frame_out_p tx_data_out[0] tx_data_out[1] tx_data_out[2] tx_data_out[3] tx_data_out[4] tx_data_out[5] tx_data_out[6] tx_data_out[7] tx_data_out[8] tx_data_out[9] tx_data_out[10] tx_data_out[11]}] -add_delay
 
 ##################################################
 # 4. 虚假路径约束

@@ -1,12 +1,16 @@
-// DQPSK hard-decision decoder matched to rf_dqpsk_encoder.
+// DQPSK differential-phase decoder matched to rf_dqpsk_encoder.
 //
-// Each symbol is quantized by its I/Q signs, then differentially decoded
-// against the preceding constellation point.  Dibits are packed MSB first,
+// Decide z[k]*conj(z[k-1]) before slicing: a common phase rotation cancels.
+// Dibits are packed MSB first,
 // matching encoder input order: [7:6], [5:4], [3:2], [1:0].
 module rf_dqpsk_decoder #(
     parameter SAMPLE_RATE  = 32'd30720000,
     parameter SYMBOL_RATE  = 32'd960000,
-    parameter FRAME_HEAD   = 32'hEB90CAD3
+    parameter FRAME_HEAD   = 32'hEB90CAD3,
+    parameter integer MAX_PAYLOAD_BYTES = 1472,
+    // 0 retains the old sign-first slicer for controlled A/B diagnostics.
+    // It requires constellation alignment and has a phase-axis blind spot.
+    parameter DIFFERENTIAL_IQ_ENABLE = 1'b1
 )(
     input  wire               bb_symbol_clk,
     input  wire               rst_n,
@@ -72,7 +76,26 @@ function [1:0] dqpsk_decode;
     end
 endfunction
 
-assign decoded_dibit = dqpsk_decode(prev_sym, current_sym);
+reg signed [11:0] prev_i, prev_q;
+wire signed [23:0] product_ii = qpsk_i_in * prev_i;
+wire signed [23:0] product_qq = qpsk_q_in * prev_q;
+wire signed [23:0] product_qi = qpsk_q_in * prev_i;
+wire signed [23:0] product_iq = qpsk_i_in * prev_q;
+wire signed [24:0] diff_real = {product_ii[23],product_ii} + {product_qq[23],product_qq};
+wire signed [24:0] diff_imag = {product_qi[23],product_qi} - {product_iq[23],product_iq};
+wire [24:0] abs_real = diff_real[24] ? -diff_real : diff_real;
+wire [24:0] abs_imag = diff_imag[24] ? -diff_imag : diff_imag;
+// Encoder: 0, +90, -90, 180 degrees -> 00, 01, 10, 11.
+wire [1:0] differential_iq_dibit = (abs_real >= abs_imag) ?
+                       (diff_real[24] ? 2'b11 : 2'b00) :
+                       (diff_imag[24] ? 2'b10 : 2'b01);
+assign decoded_dibit = DIFFERENTIAL_IQ_ENABLE ? differential_iq_dibit :
+                       dqpsk_decode(prev_sym, current_sym);
+always @(posedge bb_symbol_clk or negedge rst_n) begin
+    if (!rst_n) begin prev_i<=-12'sd1;prev_q<=-12'sd1;end
+    else if (symbol_sync) begin prev_i<=-12'sd1;prev_q<=-12'sd1;end
+    else if (symbol_valid) begin prev_i<=qpsk_i_in;prev_q<=qpsk_q_in;end
+end
 
 always @(posedge bb_symbol_clk or negedge rst_n) begin
     if (!rst_n) begin
@@ -105,6 +128,11 @@ end
 
 
 (* keep = "true" *) reg [31:0] frame_window_dbg;
+localparam DEFRAME_SEARCH_HEAD = 2'd0;
+localparam DEFRAME_READ_LEN    = 2'd1;
+localparam DEFRAME_READ_PAY    = 2'd2;
+localparam DEFRAME_READ_CRC    = 2'd3;
+(* keep = "true" *) reg [1:0] deframe_state_dbg;
 (* keep = "true" *) reg        frame_head_found_dbg;
 (* keep = "true" *) reg [2:0]  frame_bit_offset_dbg;
 (* keep = "true" *) reg [7:0]  frame_aligned_data_dbg;
@@ -137,7 +165,7 @@ always @(posedge bb_symbol_clk or negedge rst_n) begin
             frame_window_dbg  <= frame_window_next;
             stream_bit_offset <= stream_bit_offset + 3'd2;
 
-            if (frame_window_next == FRAME_HEAD) begin
+            if (deframe_state_dbg == DEFRAME_SEARCH_HEAD && frame_window_next == FRAME_HEAD) begin
                 // The following dibit starts the realigned payload stream.
                 frame_head_found_dbg   <= 1'b1;
                 frame_bit_offset_dbg   <= stream_bit_offset + 3'd2;
@@ -165,13 +193,8 @@ end
 // detected FRAME_HEAD.  Only bytes accepted in READ_PAY are exposed at the
 // module outputs.
 // -------------------------------------------------------------------------
-localparam DEFRAME_SEARCH_HEAD = 2'd0;
-localparam DEFRAME_READ_LEN    = 2'd1;
-localparam DEFRAME_READ_PAY    = 2'd2;
-localparam DEFRAME_READ_CRC    = 2'd3;
 localparam [2:0] CRC_BYTE_NUM  = 3'd4;
 
-(* keep = "true" *) reg [1:0]  deframe_state_dbg;
 (* keep = "true" *) reg [15:0] frame_length_dbg;
 (* keep = "true" *) reg [15:0] payload_count_dbg;
 (* keep = "true" *) reg [31:0] frame_crc_rx_dbg;
@@ -225,7 +248,11 @@ always @(posedge bb_symbol_clk or negedge rst_n) begin
                             frame_length_dbg[7:0] <= frame_aligned_data_dbg;
                             payload_count_dbg     <= 16'd0;
                             length_byte_sel       <= 1'b0;
-                            if ({frame_length_dbg[15:8], frame_aligned_data_dbg} == 16'd0) begin
+                            if ({frame_length_dbg[15:8], frame_aligned_data_dbg} > MAX_PAYLOAD_BYTES) begin
+                                // A noisy length must not consume up to 64 KiB
+                                // of subsequent frames before searching again.
+                                deframe_state_dbg <= DEFRAME_SEARCH_HEAD;
+                            end else if ({frame_length_dbg[15:8], frame_aligned_data_dbg} == 16'd0) begin
                                 deframe_state_dbg <= DEFRAME_READ_CRC;
                                 crc_byte_count    <= 3'd0;
                                 frame_crc_rx_dbg  <= 32'd0;

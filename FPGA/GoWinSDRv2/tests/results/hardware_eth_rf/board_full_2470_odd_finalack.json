@@ -1,0 +1,83 @@
+{
+  "bytes": 65537,
+  "sha256": "ff126add55d194a1d5fa6c6bad8b9580e5bb5aaf41bf9ffa04c17953cad8fdbf",
+  "received": [
+    {
+      "t": 0.11287029999948572,
+      "name": "board_test_payload.bin",
+      "bytes": 65537,
+      "sha256": "ff126add55d194a1d5fa6c6bad8b9580e5bb5aaf41bf9ffa04c17953cad8fdbf"
+    }
+  ],
+  "hash_match": true,
+  "timed_out": false,
+  "elapsed": 0.17346910000196658,
+  "end_to_end_mbit_s": 3.0224172489167014,
+  "retransmissions": 2,
+  "credit_timeouts": 0,
+  "credits_received": 963,
+  "application_crc_errors": 1,
+  "finished": [
+    {
+      "ok": true,
+      "message": "接收完成",
+      "t": 0.11280599999736296
+    },
+    {
+      "ok": true,
+      "message": "发送完成",
+      "t": 0.16907530000025872
+    }
+  ],
+  "logs": [
+    {
+      "t": 0.023707199994532857,
+      "message": "文件接收已启用"
+    },
+    {
+      "t": 0.0004880999986198731,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin (65537 字节)"
+    },
+    {
+      "t": 0.0005431999961729161,
+      "message": "-> [UDP发送 文件头] (SEQ=746537760)"
+    },
+    {
+      "t": 0.001058599998941645,
+      "message": "[UDP 文件] (SEQ=746537760) 开始接收: board_test_payload.bin (65537 字节)"
+    },
+    {
+      "t": 0.0015844000008655712,
+      "message": "-> [UDP发送 文件头] 完成"
+    },
+    {
+      "t": 0.0024307999992743134,
+      "message": "-> [UDP SR 发送] 文件数据 (从 SEQ=746537761 开始)..."
+    },
+    {
+      "t": 0.04700589999993099,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.112765899997612,
+      "message": "[UDP 文件] 接收完毕: board_test_payload.bin"
+    },
+    {
+      "t": 0.16885370000090916,
+      "message": "-> [UDP SR 流] (Prefix 0x02) 发送完成；重传尝试 2 次，CRED 超时 0 次。"
+    },
+    {
+      "t": 0.16912150000280235,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin 完成, 耗时: 0.17 秒, 速度: 2.97 Mbps (65537 字节)"
+    },
+    {
+      "t": 0.6807590000025812,
+      "message": "UDP 监听已停止"
+    }
+  ],
+  "forced_final_ack_drops": 1,
+  "radio_reset_requested": false,
+  "final_ack_recovered_after_completion": true,
+  "source_file": "board_full_2470_odd_finalack.json",
+  "raw_result_sha256": "2d26d4bdf4f0388fc5e026723bbf522185274762d54fb40c3fb73635d4ff2cab"
+}

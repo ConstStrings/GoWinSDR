@@ -1,0 +1,69 @@
+{
+  "passed_runs": 16,
+  "logs": [
+    {
+      "log": "rtl/costas/run_default.log",
+      "sha256": "be0979cedcd2a336e6bbe0fbef2a3e6698faf2a0e36fd6160781c3810fd600d2"
+    },
+    {
+      "log": "rtl/credit/run_default.log",
+      "sha256": "69009c04e5e2979653cc2ba37298fe4145578ada02ffd7059a418f4329a3cb32"
+    },
+    {
+      "log": "rtl/ddr/run_default.log",
+      "sha256": "c4d022453073e5056ed2b4f35db7f2004dba76299107a884b52aa6a4030ed0f3"
+    },
+    {
+      "log": "rtl/ddr/run_pressure.log",
+      "sha256": "d22daa1422ce0e72f00df8228ec0c7bc7a36b47557de5f03d42abdf3196687b3"
+    },
+    {
+      "log": "rtl/differential/run_default.log",
+      "sha256": "f47ef643675c132b4ea1fdb207abd276c27e63da60446854d099e813c62cdf35"
+    },
+    {
+      "log": "rtl/ethernet/run_default.log",
+      "sha256": "effbd444cd378ded1eec49376e0bb68a07495ef32d68fa1c408bf63682c5447a"
+    },
+    {
+      "log": "rtl/interpolate/run_default.log",
+      "sha256": "eb38cb1a55f6d1afc003b70b2ce5ed2b6e760ef8ef27552e3ebcde8acd57daf3"
+    },
+    {
+      "log": "rtl/loopback/run_continuous.log",
+      "sha256": "f513b119fe0cf2e91558bda84102eea05146926342e4ffc523209351ac40b533"
+    },
+    {
+      "log": "rtl/loopback/run_default.log",
+      "sha256": "3de1d0815c312f9da5f0497adb38ade8bd48556b561a538aba0553ad2f86e322"
+    },
+    {
+      "log": "rtl/loopback/run_phase1.log",
+      "sha256": "c178ba37106a21d677dd858070f7b79644499689de380771805b5e219e25a536"
+    },
+    {
+      "log": "rtl/loopback/run_phase2.log",
+      "sha256": "6f2e2603bf471fad35bc3b251b02e9d4cfb4bc91ce5318901e774ec0c5c3cd36"
+    },
+    {
+      "log": "rtl/loopback/run_phase3.log",
+      "sha256": "509d94446d29e2cc2acea37f51755ba3657acd847e04c906556483b186bc32fb"
+    },
+    {
+      "log": "rtl/rrc/run_default.log",
+      "sha256": "7ab34a5461e55184870e1323bcafb1ad483c4d354ad292ea21f7e08c91f190cf"
+    },
+    {
+      "log": "rtl/system/run_default.log",
+      "sha256": "2629e842bff7f6f2faf01c1c24fec8ead7809ce8ea0d9aa6582021d09e6743af"
+    },
+    {
+      "log": "rtl/tx/run_default.log",
+      "sha256": "dc70632635a3a47caf8d595a3efc9785c9954086908edee4db05fdbd395b47d6"
+    },
+    {
+      "log": "rtl/tx/run_stall.log",
+      "sha256": "9b8240841b924ddcaeda57929117df5bae04a7b6703605abc433db0b6c48f3fb"
+    }
+  ]
+}

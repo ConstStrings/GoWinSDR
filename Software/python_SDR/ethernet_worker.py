@@ -85,6 +85,7 @@ class EthernetWorker(QObject):
         self._lock = threading.Lock()
         self.is_receiving_file = False
         self.current_file_info = {}
+        self._last_rx_file_header = None
         self.file_buffer = bytearray()
         self.enable_file_reception = False
         self.is_lan_mode = False
@@ -116,11 +117,13 @@ class EthernetWorker(QObject):
         self.sr_lock = threading.Lock()
         self.window_space_cv = threading.Condition(self.sr_lock)
         self.sr_transfer_active = False
+        self.sr_retransmissions = 0
         self.pacer_lock = threading.Lock()
         self.last_send_time = 0
 
         # FPGA DDR3 queue credit state.  CRED's sequence number counts ingress
-        # frames accepted by the FPGA, so locally sent but not yet reported
+        # frames observed by the FPGA (including whole-frame drops), so sends
+        # not yet reported
         # frames must be subtracted from the most recent free-slot report.
         self.credit_cv = threading.Condition()
         self.credit_packets = 0
@@ -131,6 +134,11 @@ class EthernetWorker(QObject):
         self.credit_bootstrap_sent = False
         self.credit_timeout_fallback = False
         self.credit_timeouts = 0
+        self.credit_last_probe = 0.0
+        self._credit_ui_last_emit = 0.0
+        self._credit_ui_flags = None
+        self._file_send_ui_last_emit = 0.0
+        self._file_receive_ui_last_emit = 0.0
 
     @staticmethod
     def _credit_sequence_delta(new_value, old_value):
@@ -139,11 +147,30 @@ class EthernetWorker(QObject):
         return (new_value - old_value) & 0xFFFF
 
     def _emit_credit_status(self):
+        # Protocol state and waiters update on every CRED packet. Only the
+        # queued GUI notification is coalesced, avoiding thousands of Qt
+        # label/style updates per second during a continuous transfer.
+        now = time.monotonic()
         with self.credit_cv:
             free_packets = self.credit_packets
             known = self.credit_known
             fallback = self.credit_timeout_fallback
+            flags = (known, fallback)
+            if flags == self._credit_ui_flags and now - self._credit_ui_last_emit < 0.1:
+                return
+            self._credit_ui_flags = flags
+            self._credit_ui_last_emit = now
         self.ddr_credit_updated.emit(free_packets, known, fallback)
+
+    def _emit_file_progress(self, direction, completed, total, speed_mbps):
+        """Bound display traffic while always publishing start/end states."""
+        now = time.monotonic()
+        field = '_file_' + direction + '_ui_last_emit'
+        if 0 < completed < total and now - getattr(self, field) < 0.1:
+            return
+        setattr(self, field, now)
+        signal = self.file_send_progress if direction == 'send' else self.file_receive_progress
+        signal.emit(completed, total, speed_mbps)
 
     def _reset_credit_state(self):
         with self.credit_cv:
@@ -155,6 +182,7 @@ class EthernetWorker(QObject):
             self.credit_bootstrap_sent = False
             self.credit_timeout_fallback = False
             self.credit_timeouts = 0
+            self.credit_last_probe = 0.0
             self.credit_cv.notify_all()
         self._emit_credit_status()
 
@@ -191,8 +219,6 @@ class EthernetWorker(QObject):
         return True
 
     def _credit_slots_available_locked(self):
-        if self.credit_timeout_fallback:
-            return 1
         if not self.credit_known:
             return 0 if self.credit_bootstrap_sent else 1
         outstanding = self.credit_sent_count - self.credit_acknowledged_sends
@@ -200,16 +226,38 @@ class EthernetWorker(QObject):
 
     def _reserve_credit_slot(self, timeout=CREDIT_WAIT_TIMEOUT):
         """Reserve one FPGA ingress slot before sending a non-ACK packet."""
+        if not self._running:
+            return False
+        if self.is_lan_mode:
+            return True
         timed_out = False
         with self.credit_cv:
             deadline = time.monotonic() + timeout
             while self._credit_slots_available_locked() <= 0:
+                if not self._running:
+                    return False
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
-                    # CRED is UDP too.  Do not let one lost status packet
-                    # permanently stall the entire GUI transfer.
+                    # Several SR timers can wait concurrently. Permit only
+                    # one global recovery probe per timeout interval.
+                    now = time.monotonic()
+                    if now < self.credit_last_probe + timeout:
+                        deadline = self.credit_last_probe + timeout
+                        continue
+                    # Allow one recovery probe per timeout, not an unlimited
+                    # burst into the FPGA's small ingress FIFO.
                     self.credit_timeout_fallback = True
                     self.credit_timeouts += 1
+                    # A UDP packet lost before reaching the FPGA will never
+                    # advance its sequence. Forget stale reservations at this
+                    # recovery boundary, otherwise every later send times out.
+                    self.credit_acknowledged_sends = self.credit_sent_count
+                    self.credit_packets = 0
+                    # After an FPGA reset the ingress sequence restarts.
+                    # Re-establish its epoch from the next recovery snapshot.
+                    self.credit_sequence = None
+                    self.credit_known = False
+                    self.credit_last_probe = now
                     timed_out = True
                     break
                 self.credit_cv.wait(min(remaining, 0.05))
@@ -219,8 +267,7 @@ class EthernetWorker(QObject):
 
         if timed_out:
             self.log_received.emit(
-                "[流控警告] CRED 超时；暂按 FPGA 缓冲区未满继续发送，"
-                "收到下一份 CRED 后恢复严格流控")
+                "[流控警告] CRED 超时；发送一个恢复探测包，等待新的额度")
             self._emit_credit_status()
         return True
 
@@ -229,6 +276,14 @@ class EthernetWorker(QObject):
         with self.credit_cv:
             self.credit_sent_count += 1
             self.credit_bootstrap_sent = True
+
+    def _refund_credit_send(self):
+        """Cancel a local reservation when sendto fails before sending."""
+        if not self.is_lan_mode:
+            with self.credit_cv:
+                self.credit_sent_count = max(self.credit_acknowledged_sends,
+                                             self.credit_sent_count - 1)
+                self.credit_cv.notify_all()
 
     @pyqtSlot(bool)
     def set_lan_mode(self, enabled):
@@ -252,13 +307,13 @@ class EthernetWorker(QObject):
             self.recv_base = 0
             self.recv_buffer.clear()
             self.recv_acked.clear()
+            self._last_rx_file_header = None
             self._reset_credit_state()
             self._running = True
             self._recv_thread = threading.Thread(
                 target = self._recv_loop, args = (local_listen_ip, local_listen_port), daemon = True
             )
             self._recv_thread.start()
-        self.started.emit()
         # self.log_received.emit(f"UDP 正在监听 {local_listen_ip}:{local_listen_port}...")
 
     def _recv_loop(self, listen_ip, listen_port):
@@ -275,6 +330,7 @@ class EthernetWorker(QObject):
                 self.error_occurred.emit(f"UDP 绑定失败: {e} (地址: {listen_ip}:{listen_port})")
                 return
 
+            self.started.emit()
             while self._running:
                 try:
                     data, addr = self.sock.recvfrom(65536)
@@ -315,6 +371,14 @@ class EthernetWorker(QObject):
                     # [!! 🔥 关键修复：提前检测并处理文件头 !!]
                     # ============================================
                     if prefix == PREFIX_FILE_INFO:
+                        # A metadata ACK may be lost while an echoed retry is
+                        # still in flight. Re-ACK identical metadata without
+                        # restarting a partially received or completed file.
+                        header_key = (addr, seq_num, payload)
+                        if header_key == self._last_rx_file_header:
+                            self._send_ack(seq_num, addr)
+                            continue
+                        self._last_rx_file_header = header_key
                         # A file header establishes the next expected SR
                         # sequence even when the local user only *sends* a
                         # file.  In RF loopback the sender sees its own
@@ -345,7 +409,7 @@ class EthernetWorker(QObject):
 
                             # 发射接收开始信号
                             self.file_receive_started.emit(filename, filesize)
-                            self.file_receive_progress.emit(0, filesize, 0.0)
+                            self._emit_file_progress('receive', 0, filesize, 0.0)
 
                             self.log_received.emit(
                                 f"[UDP 文件] (SEQ={seq_num}) 开始接收: {filename} ({filesize} 字节)"
@@ -508,7 +572,7 @@ class EthernetWorker(QObject):
 
                 # 发射接收开始信号
                 self.file_receive_started.emit(filename, filesize)
-                self.file_receive_progress.emit(0, filesize, 0.0)
+                self._emit_file_progress('receive', 0, filesize, 0.0)
 
                 self.log_received.emit(
                     f"[UDP 文件] (SEQ={seq_num}) 开始接收: {filename} ({filesize} 字节)"
@@ -529,11 +593,11 @@ class EthernetWorker(QObject):
                 start_time = self.current_file_info.get("start_time", time.time())
                 elapsed = time.time() - start_time
                 if elapsed > 0:
-                    speed_mbps = (received_bytes * 8) / (elapsed * 1024 * 1024)
+                    speed_mbps = (received_bytes * 8) / (elapsed * 1_000_000)
                 else:
                     speed_mbps = 0.0
 
-                self.file_receive_progress.emit(received_bytes, total_size, speed_mbps)
+                self._emit_file_progress('receive', received_bytes, total_size, speed_mbps)
 
                 if received_bytes >= total_size:
                     file_data_bytes = self.file_buffer[:total_size]
@@ -547,11 +611,9 @@ class EthernetWorker(QObject):
                     self.file_buffer.clear()
                     self.current_file_info.clear()
 
-                    # === [!! 可选: 这里也可以重置,作为双重保险 !!] ===
-                    self.recv_base = 0
-                    self.recv_buffer.clear()
-                    self.recv_acked.clear()
-                    # === [!! 修复结束 !!] ===
+                    # Keep the completed SR sequence window until a new
+                    # file header arrives. Earlier/final chunks may retry
+                    # after their ACK is lost and must still receive ACKs.
 
         elif prefix == PREFIX_AUDIO_DATA:
             self.log_received.emit(f"[UDP 消息] 收到一个音频包 (SEQ={seq_num}) (暂不处理)")
@@ -637,21 +699,26 @@ class EthernetWorker(QObject):
                     tmp_sock.sendto(raw_bytes, addr)
                     return True
         except Exception as e:
+            self._refund_credit_send()
             self.error_occurred.emit(f"UDP 发送失败: {e}")
             return False
 
     def _send_ack(self, seq_num_to_ack: int, target_addr: tuple):
         # (此方法保持不变)
         ack_packet = self._pack_data(PREFIX_ACK, seq_num_to_ack, b'')
+        accounted = False
         try:
             if self.sock:
-                self.sock.sendto(ack_packet, target_addr)
                 # The receive thread must never wait for CRED here, otherwise
                 # it could prevent the very CRED packet that releases it from
                 # being received.  Still include the ACK in local accounting.
-                if target_addr == self.fpga_addr:
+                if not self.is_lan_mode and target_addr == self.fpga_addr:
                     self._note_unreserved_credit_send()
+                    accounted = True
+                self.sock.sendto(ack_packet, target_addr)
         except Exception as e:
+            if accounted:
+                self._refund_credit_send()
             self.log_received.emit(f"发送 ACK {seq_num_to_ack} 失败: {e}")
 
     # --- (SR 辅助函数: _sr_start_timer, _sr_stop_timer, _sr_handle_timeout, _send_sr_stream 保持不变) ---
@@ -688,9 +755,19 @@ class EthernetWorker(QObject):
             # self.log_received.emit(
             #     f"[UDP SR 重传] 包 {seq_num} 超时! ({retry_count}/{SR_MAX_RETRIES}) 重传")
             packet = self.send_buffer.get(seq_num)
-            if packet:
-                self._send_udp_payload(packet)
-                self._sr_start_timer(seq_num)
+            self.sr_retransmissions += 1
+        # The receive thread takes sr_lock to process ACKs and then reads
+        # CRED from the same socket.  Never wait for CRED while holding it.
+        if packet:
+            sent = self._send_udp_payload(packet)
+            with self.sr_lock:
+                if not self.sr_transfer_active or self.send_buffer.get(seq_num) != packet:
+                    return
+                if not sent:
+                    self.sr_transfer_active = False
+                    self.window_space_cv.notify_all()
+                elif self.sr_transfer_active and seq_num in self.send_buffer:
+                    self._sr_start_timer(seq_num)
 
     def _send_sr_stream(self, prefix: bytes, start_seq: int, chunk_iterator) -> bool:
         with self.sr_lock:
@@ -701,49 +778,49 @@ class EthernetWorker(QObject):
             for seq_num in list(self.send_timers.keys()):
                 self._sr_stop_timer(seq_num)
             self.sr_transfer_active = True
+            self.sr_retransmissions = 0
+            credit_timeouts_at_start = self.credit_timeouts
         try:
-            chunk_cache = {}
             chunk_gen = iter(chunk_iterator)
-            current_packet_index = 0
             all_chunks_loaded = False
-            while not all_chunks_loaded or self.send_base < self.next_seq_num:
+            while True:
                 with self.sr_lock:
                     if not self._running:
-                        self.error_occurred.emit("SR 发送中止 (1)")
                         return False
                     if not self.sr_transfer_active:
-                        self.error_occurred.emit("SR 发送中止 (因最大重传)")
                         return False
-                    while (self.next_seq_num - self.send_base) < WINDOW_SIZE and not all_chunks_loaded:
-                        try:
-                            chunk = next(chunk_gen)
-                        except StopIteration:
-                            all_chunks_loaded = True
-                            break
-                        current_seq = start_seq + current_packet_index
-                        chunk_cache[current_seq] = chunk
-                        packet = self._pack_data(prefix, current_seq, chunk)
-                        self.send_buffer[current_seq] = packet
-                        self.send_retry_count[current_seq] = 0
-                        self._send_udp_payload(packet)
+                    if all_chunks_loaded and not self.send_buffer:
+                        break
+                    if all_chunks_loaded or self.next_seq_num - self.send_base >= WINDOW_SIZE:
+                        self.window_space_cv.wait(RELIABLE_TIMEOUT)
+                        continue
+
+                # File I/O, progress callbacks and credit waits can block.
+                # Keep them outside the lock needed by the ACK receiver.
+                try:
+                    chunk = next(chunk_gen)
+                except StopIteration:
+                    all_chunks_loaded = True
+                    continue
+                with self.sr_lock:
+                    if not self._running or not self.sr_transfer_active:
+                        return False
+                    current_seq = self.next_seq_num
+                    packet = self._pack_data(prefix, current_seq, chunk)
+                    self.send_buffer[current_seq] = packet
+                    self.send_retry_count[current_seq] = 0
+                    # Publish the window before sendto: ACK may arrive before
+                    # sendto returns on a local or fast link.
+                    self.next_seq_num += 1
+                if not self._send_udp_payload(packet):
+                    return False
+                with self.sr_lock:
+                    if self.sr_transfer_active and current_seq in self.send_buffer:
                         self._sr_start_timer(current_seq)
-                        self.next_seq_num += 1
-                        current_packet_index += 1
-                with self.sr_lock:
-                    if not self._running:
-                        self.error_occurred.emit("SR 发送中止 (2)")
-                        return False
-                    if not self.sr_transfer_active:
-                        self.error_occurred.emit("SR 发送中止 (因最大重传)")
-                        return False
-                    if (self.next_seq_num - self.send_base) >= WINDOW_SIZE and not all_chunks_loaded:
-                        self.window_space_cv.wait(RELIABLE_TIMEOUT * 2)
-                    elif all_chunks_loaded and self.send_base < self.next_seq_num:
-                        self.window_space_cv.wait(RELIABLE_TIMEOUT * 2)
-                    acked_keys = [k for k in chunk_cache if k < self.send_base]
-                    for k in acked_keys:
-                        chunk_cache.pop(k, None)
-            self.log_received.emit(f"-> [UDP SR 流] (Prefix 0x{prefix.hex()}) 发送完成。")
+            self.log_received.emit(
+                f"-> [UDP SR 流] (Prefix 0x{prefix.hex()}) 发送完成；"
+                f"重传尝试 {self.sr_retransmissions} 次，"
+                f"CRED 超时 {self.credit_timeouts - credit_timeouts_at_start} 次。")
             return True
         except Exception as e:
             self.error_occurred.emit(f"SR 流发送失败: {e}")
@@ -814,7 +891,7 @@ class EthernetWorker(QObject):
                 start_time = time.time()
 
                 # 发送前发射初始进度
-                self.file_send_progress.emit(0, file_size, 0.0)
+                self._emit_file_progress('send', 0, file_size, 0.0)
 
                 # Each transfer owns one unique on-wire sequence range.  This
                 # prevents a delayed ACK for a previous TEST command/header
@@ -844,12 +921,12 @@ class EthernetWorker(QObject):
                         # 计算实时速率
                         elapsed = time.time() - start_time
                         if elapsed > 0:
-                            speed_mbps = (sent_bytes * 8) / (elapsed * 1024 * 1024)
+                            speed_mbps = (sent_bytes * 8) / (elapsed * 1_000_000)
                         else:
                             speed_mbps = 0.0
 
                         # 发射进度信号
-                        self.file_send_progress.emit(sent_bytes, file_size, speed_mbps)
+                        self._emit_file_progress('send', sent_bytes, file_size, speed_mbps)
 
                         yield chunk
 
@@ -864,10 +941,10 @@ class EthernetWorker(QObject):
 
                 end_time = time.time()
                 elapsed = end_time - start_time
-                speed_mbps = (file_size * 8) / (elapsed * 1024 * 1024) if elapsed > 0 else 0
+                speed_mbps = (file_size * 8) / (elapsed * 1_000_000) if elapsed > 0 else 0
 
                 # 最终进度
-                self.file_send_progress.emit(file_size, file_size, speed_mbps)
+                self._emit_file_progress('send', file_size, file_size, speed_mbps)
                 self.file_transfer_finished.emit(True, "发送完成")
 
                 self.log_received.emit(
@@ -910,7 +987,7 @@ class EthernetWorker(QObject):
                     self.error_occurred.emit("音频发送中断 (SR)")
                     return
                 elapsed = end_time - start_time
-                speed_mbps = (data_size * 8) / (elapsed * 1024 * 1024) if elapsed > 0 else 0
+                speed_mbps = (data_size * 8) / (elapsed * 1_000_000) if elapsed > 0 else 0
                 self.log_received.emit(
                     f"-> [UDP SR 发送 音频]: 完成, "
                     f"耗时: {elapsed:.2f} 秒, "

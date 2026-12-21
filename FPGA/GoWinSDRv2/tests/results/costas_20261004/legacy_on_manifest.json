@@ -1,0 +1,26 @@
+{
+  "seed": 20261004,
+  "frames": 8,
+  "bytes": 512,
+  "embedded_sync": false,
+  "bad_length": false,
+  "legacy_slicer": true,
+  "sample_rate": 30720000,
+  "symbol_rate": 7680000,
+  "rx_gain": 0.5,
+  "costas": true,
+  "sources": {
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\tests\\tb_rf_channel.sv": "6072caa38b06484bbd8945f1c5b5866c7559ad0eee45a506d0e7424a40727718",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\tests\\tb_tx_stream.sv": "f81d52c815c8576cb777820e92814997f27dadbb3f9188f4c1405a4efe276907",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\tests\\tb_interpolate.sv": "44dda9603836ade74a0d34207417e46b39ac6f611088c74df7c2fe45128bcfee",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_process.v": "6c4daa4c79ba66044592cb5d17516f93c132356b78f919e951af18ac30f4a543",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_dqpsk_encoder.v": "a3e8803dfa5d181eece0a86209f1461f749448e6a08d18b17cd387655988e1ab",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_dqpsk_decoder.v": "acef0403718263966d2fb4f1fe82ef6b4269bab7b6eb4b5e505b919a511b91ee",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_gardner_sync.v": "2206fe079a5ae17b8df85f662f45dc191b15f9825a40ca4145c1b3614fdd3aff",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_gardner_ted.v": "808903010646dfbb186de812e633210acd8364a4ea4e5b81e21318b810e35362",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_gradner_nco.v": "a39afc9654de6738551cd463aa1b3026fea41ebdd6c92a6f2dab47f24987375f",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_gardner_interpolate_filter.v": "21d1d145febfbce397f84982832842cf6cf66233d1cc3a07c807056775f2c8a3",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_costas_top.v": "717dc92a9ab56a0f455aa7ac2aded5f1817ab48740527b20cac84caaca73b6f5",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_costas_flt.v": "4af8be4d81dfeecef704152ba7e70a0ca12f51f072e151736b628f9696be5c8e"
+  }
+}

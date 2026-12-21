@@ -2,8 +2,14 @@
     parameter                           SAMPLE_RATE = 32'd30720000 ,
     parameter                           SYMBOL_RATE = 32'd7680000 ,
     parameter                           IDLE_CARRIER_ENABLE = 1'b1,
-    // Temporarily bypass RRC for transmit-path bring-up.
-    parameter                           RRC_BYPASS_ENABLE = 1'b1
+    // 0: enable 4-sps TX shaping and RX matched RRC; 1: bypass both filters.
+    parameter                           RRC_BYPASS_ENABLE = 1'b0,
+    parameter                           TIMING_TRACK_ENABLE = 1'b1,
+    parameter                           DIFFERENTIAL_IQ_ENABLE = 1'b1,
+    // 1: enable Costas carrier recovery; 0: bypass for controlled comparisons.
+    parameter                           COSTAS_ENABLE = 1'b1,
+    // Must be a multiple of four symbols (one encoder byte).
+    parameter integer                   TX_TRAINING_SYMBOLS = 128
 )(
     input                               sys_clk                    ,
     input                               rst_n                      ,
@@ -32,7 +38,7 @@
     output                              RGMII_RST_N                ,
 
     // DDR3 packet buffer
-    output [13:0]                       ddr_addr                   ,
+    output [14:0]                       ddr_addr                   ,
     output [2:0]                        ddr_bank                   ,
     output                              ddr_cs                     ,
     output                              ddr_ras                    ,
@@ -52,6 +58,18 @@
                         
     );
 
+// Hold FPGA logic and the RTL8211F reset low for about 41.9 ms at 50 MHz.
+// This also initializes a fresh SRAM configuration without a manual reset.
+// Keep the AD936x reset tied to the external STM32-controlled reset below:
+// an SRAM reload must not silently erase an already configured RF chip.
+reg [20:0] boot_reset_count = 21'd0;
+always @(posedge sys_clk or negedge rst_n) begin
+    if (!rst_n) boot_reset_count <= 21'd0;
+    else if (!(&boot_reset_count)) boot_reset_count <= boot_reset_count + 1'b1;
+end
+wire logic_rst_n = rst_n && (&boot_reset_count);
+wire eth_user_tx_clk;
+
 // ============================================================
 // Clock & Reset
 // ============================================================
@@ -63,8 +81,8 @@ reg  [1:0]                              bb_byte_clk_div            ;
 reg  [7:0]                              bb_symbol_clk_div_cnt      ;
 
 parameter                           BB_SYMBOL_DIV = SAMPLE_RATE / SYMBOL_RATE;  
-always @(posedge data_clk or negedge rst_n) begin
-    if (!rst_n) begin
+always @(posedge data_clk or negedge logic_rst_n) begin
+    if (!logic_rst_n) begin
         bb_symbol_clk_div_cnt <= 8'd0;
         bb_symbol_clk <= 1'b0;
     end else begin
@@ -79,8 +97,8 @@ always @(posedge data_clk or negedge rst_n) begin
 end
 
 // One DQPSK byte comprises four 2-bit symbols.
-always @(posedge bb_symbol_clk or negedge rst_n) begin
-    if (!rst_n) begin
+always @(posedge bb_symbol_clk or negedge logic_rst_n) begin
+    if (!logic_rst_n) begin
         bb_byte_clk_div <= 2'd0;
     end else begin
         bb_byte_clk_div <= bb_byte_clk_div + 1'b1;
@@ -154,11 +172,12 @@ eth_transceiver #(
     .DES_PORT    (16'h8000)
 ) eth_transceiver_u(
     .sys_clk         (sys_clk),
-    .rst_n           (rst_n),
+    .rst_n           (logic_rst_n),
     .RGMII_RXCLK     (RGMII_RXCLK),
     .RGMII_RXD       (RGMII_RXD),
     .RGMII_RXDV      (RGMII_RXDV),
     .RGMII_GTXCLK    (RGMII_GTXCLK),
+    .user_tx_clk     (eth_user_tx_clk),
     .RGMII_TXD       (RGMII_TXD),
     .RGMII_TXEN      (RGMII_TXEN),
     .RGMII_RST_N     (RGMII_RST_N),
@@ -220,7 +239,7 @@ eth2rf_ddr_queue #(
     .FRAME_HEAD (32'hEB90CAD3)
 ) u_eth2rf_processor (
     .sys_clk          (sys_clk),
-    .rst_n            (rst_n),
+    .rst_n            (logic_rst_n),
     .eth_rx_clk       (RGMII_RXCLK),
     .rx_data          (eth_rx_data),
     .rx_data_valid    (eth_rx_data_valid),
@@ -278,10 +297,14 @@ rf_process #(
     .SAMPLE_RATE          (SAMPLE_RATE),
     .SYMBOL_RATE          (SYMBOL_RATE),
     .IDLE_CARRIER_ENABLE  (IDLE_CARRIER_ENABLE),
-    .RRC_BYPASS_ENABLE    (RRC_BYPASS_ENABLE)
+    .RRC_BYPASS_ENABLE    (RRC_BYPASS_ENABLE),
+    .TIMING_TRACK_ENABLE (TIMING_TRACK_ENABLE),
+    .DIFFERENTIAL_IQ_ENABLE (DIFFERENTIAL_IQ_ENABLE),
+    .COSTAS_ENABLE        (COSTAS_ENABLE),
+    .TX_TRAINING_SYMBOLS (TX_TRAINING_SYMBOLS)
 ) u_rf_process (
     .sys_clk         (sys_clk),
-    .rst_n           (rst_n),
+    .rst_n           (logic_rst_n),
     .sample_clk      (data_clk),
     .bb_symbol_clk   (bb_symbol_clk),
     .bb_byte_clk     (bb_byte_clk),
@@ -319,15 +342,15 @@ rf_process #(
     .RF_IDLE_CYCLES (64)
 ) u_rf2eth_processor (
     .rf_rx_clk          (rf_rx_clk),
-    .rf_rx_rst_n        (rst_n),
+    .rf_rx_rst_n        (logic_rst_n),
     .rf_rx_data         (rf_rx_data),
     .rf_rx_data_valid   (rf_rx_data_valid),
     .rf_rx_overflow     (rf_rx_to_eth_overflow),
 
     // eth_transceiver's user TX interface is clocked by its 125 MHz
     // RGMII transmit clock.
-    .eth_tx_clk         (RGMII_GTXCLK),
-    .eth_tx_rst_n       (rst_n),
+    .eth_tx_clk         (eth_user_tx_clk),
+    .eth_tx_rst_n       (logic_rst_n),
     .eth_tx_ready       (rf_eth_tx_grant),
     .eth_tx_request     (rf_eth_tx_request),
     .eth_tx_data        (rf_eth_tx_data),
@@ -338,8 +361,8 @@ rf_process #(
 // rf_rx_data_valid is produced only by the RF deframer in READ_PAY, i.e.
 // after FRAME_HEAD and the length have been accepted.  rf_tx_valid is the
 // dequeued DDR frame byte stream presented to the RF modulator.
-always @(posedge rf_rx_clk or negedge rst_n) begin
-    if (!rst_n)
+always @(posedge rf_rx_clk or negedge logic_rst_n) begin
+    if (!logic_rst_n)
         rf_rx_led_hold <= 20'd0;
     else if (rf_rx_data_valid)
         rf_rx_led_hold <= {20{1'b1}};
@@ -347,8 +370,8 @@ always @(posedge rf_rx_clk or negedge rst_n) begin
         rf_rx_led_hold <= rf_rx_led_hold - 1'b1;
 end
 
-always @(posedge bb_byte_clk or negedge rst_n) begin
-    if (!rst_n)
+always @(posedge bb_byte_clk or negedge logic_rst_n) begin
+    if (!logic_rst_n)
         rf_tx_led_hold <= 19'd0;
     else if (rf_tx_valid)
         rf_tx_led_hold <= {19{1'b1}};
@@ -363,11 +386,11 @@ assign rf_tx_packet_led = |rf_tx_led_hold;
 // Its snapshot is advisory; ingress_accept remains the final DDR safety gate.
 eth_credit_status u_eth_credit_status (
     .eth_rx_clk       (RGMII_RXCLK),
-    .eth_rx_rst_n     (rst_n),
+    .eth_rx_rst_n     (logic_rst_n),
     .rx_frame_end     (eth_rx_frame_end),
     .credit_value     (eth_credit_packets_dbg),
-    .eth_tx_clk       (RGMII_GTXCLK),
-    .eth_tx_rst_n     (rst_n),
+    .eth_tx_clk       (eth_user_tx_clk),
+    .eth_tx_rst_n     (logic_rst_n),
     .tx_grant         (credit_eth_tx_grant),
     .tx_request       (credit_eth_tx_request),
     .tx_data          (credit_eth_tx_data),
@@ -376,8 +399,8 @@ eth_credit_status u_eth_credit_status (
 );
 
 eth_tx_arbiter u_eth_tx_arbiter (
-    .clk                (RGMII_GTXCLK),
-    .rst_n              (rst_n),
+    .clk                (eth_user_tx_clk),
+    .rst_n              (logic_rst_n),
     .downstream_ready   (eth_tx_ready),
     .rf_request         (rf_eth_tx_request),
     .rf_grant           (rf_eth_tx_grant),
@@ -404,7 +427,7 @@ assign dac_in_valid_w   = dac_out_valid;
 // ============================================================
 phy_led phy_led_u(
     .sys_clk  (sys_clk),
-    .rst_n    (rst_n),
+    .rst_n    (logic_rst_n),
       .eth_act  (eth_active),
       .error    (fifo_eth_almost_full),
       .data_clk (data_clk),

@@ -1,0 +1,14 @@
+{
+  "base": "board_ddr_col10",
+  "rrc": true,
+  "costas": true,
+  "ddr_row_bits": 15,
+  "ddr_column_bits": 10,
+  "ddr_A14_pin": "D1",
+  "modified_sources": {
+    "C:\\Users\\Const\\Documents\\Codex\\2026-08-28\\new-chat\\work\\board_ddr_col10_a14\\eth2rf_ddr_queue.v": "434920e6a047d9b0097e758cf4f4e23436b7715d337cf167374a838243c965f2",
+    "C:\\Users\\Const\\Documents\\Codex\\2026-08-28\\new-chat\\work\\board_ddr_col10_a14\\eth_transceiver.v": "006c4bb3f5a2cdd59e7315565b3f8b670be510640dc5c386103e37e9f8b1ada9",
+    "C:\\Users\\Const\\Documents\\Codex\\2026-08-28\\new-chat\\work\\board_ddr_col10_a14\\sdr_base.cst": "59c35b45f0f37b2634ca9d70218a142b97b8ec88aadf6a389843996407d07831",
+    "C:\\Users\\Const\\Documents\\Codex\\2026-08-28\\new-chat\\work\\board_ddr_col10_a14\\top_sdr.v": "eebd7072062c28c360478cebe97fecde0f5739801fbb0982815d80c84bc8f70a"
+  }
+}

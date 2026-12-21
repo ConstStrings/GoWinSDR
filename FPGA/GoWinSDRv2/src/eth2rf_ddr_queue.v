@@ -41,7 +41,7 @@ module eth2rf_ddr_queue #(
     output wire        dbg_tx_underrun,
     output wire        dbg_tx_underrun_sticky,
 
-    output wire [13:0] ddr_addr,
+    output wire [14:0] ddr_addr,
     output wire [2:0]  ddr_bank,
     output wire        ddr_cs,
     output wire        ddr_ras,
@@ -71,11 +71,12 @@ module eth2rf_ddr_queue #(
     // ---------------------------------------------------------------------
     reg [2:0] in_state;
     reg [47:0] payload_pipe;
-    reg [15:0] in_count;
+    reg [10:0] in_count;
     reg [7:0]  in_data;
     reg        in_we;
     reg        drop_until_end;
-    wire [15:0] payload_length = udp_length - 16'd8;
+    reg [15:0] payload_length;
+    reg [10:0] payload_last;
 
     localparam IN_IDLE    = 3'd0;
     localparam IN_HEAD    = 3'd1;
@@ -88,23 +89,42 @@ module eth2rf_ddr_queue #(
     reg in_fifo_re_r;
     wire [7:0] in_fifo_q;
     wire ddr_clk;
-    wire ddr_addr_unused;
     // Clock-health counters for DDR bring-up. They are kept for GAO: when
     // sampled by ddr_clk, they advance by about 1 and 4 respectively
     // (50 MHz controller clock and 200 MHz PHY clock).
     (* keep = "true" *) reg [15:0] ddr_clk100_counter_dbg;
     (* keep = "true" *) reg [15:0] ddr_memclk_counter_dbg;
     reg ddr_allow_meta, ddr_allow_sync;
-    wire ddr_can_accept;
-    wire [RING_WORD_ADDR_BITS:0] free_words;
-    wire [RING_WORD_ADDR_BITS:0] credit_packets_wide;
+    reg ddr_can_accept;
 
     localparam [15:0] IN_FIFO_DEPTH = (1 << IN_FIFO_ADDR_BITS);
-    wire [15:0] framed_packet_bytes = udp_length + 16'd2; // UDP length + RF header/CRC overhead
     // The pointer-derived count is deliberately separate from the FIFO IP:
     // it lets us reserve the complete incoming packet before its first byte.
-    wire in_fifo_has_packet_room = (framed_packet_bytes <= IN_FIFO_DEPTH) &&
-                                   (in_wr_count <= (IN_FIFO_DEPTH - framed_packet_bytes));
+    // count + UDP length <= depth - 2 is equivalent to reserving payload+10.
+    // Use one bounded addition, not length+2 -> depth-length -> comparator
+    // in series on the 125 MHz first-byte admission path.
+    reg [IN_FIFO_ADDR_BITS+1:0] ingress_reserved;
+    reg ingress_length_ok, in_fifo_has_packet_room;
+    // eth_transceiver publishes UDP length in header byte 5, before the two
+    // checksum bytes and the registered payload output. Admission is thus
+    // ready before the first payload byte. Keep that interface contract.
+    always @(posedge eth_rx_clk or negedge rst_n) begin
+        if (!rst_n) begin
+            ingress_reserved <= 0;
+            payload_length <= 0;
+            payload_last <= 0;
+            ingress_length_ok <= 0;
+            in_fifo_has_packet_room <= 0;
+        end else begin
+            // UDP metadata leads valid payload by at least three clocks.
+            // Register both values so frame-end decode has no subtractor.
+            payload_length <= udp_length - 16'd8;
+            payload_last <= udp_length[10:0] - 11'd9;
+            ingress_reserved <= {1'b0,in_wr_count} + {1'b0,udp_length[IN_FIFO_ADDR_BITS:0]};
+            ingress_length_ok <= (udp_length >= 16'd12) && (udp_length <= 16'd1480);
+            in_fifo_has_packet_room <= ingress_length_ok && (ingress_reserved <= IN_FIFO_DEPTH - 2);
+        end
+    end
     assign ingress_accept = ddr_allow_sync && in_fifo_has_packet_room && !drop_until_end;
 
     always @(posedge eth_rx_clk or negedge rst_n) begin
@@ -183,7 +203,7 @@ module eth2rf_ddr_queue #(
                         in_we        <= 1'b1;
                         in_data      <= payload_pipe[47:40];
                         payload_pipe <= {payload_pipe[39:0], rx_data};
-                        if (in_count == payload_length - 1'b1) begin
+                        if (in_count == payload_last) begin
                             in_count <= 16'd0;
                             in_state <= IN_CRC;
                         end else begin
@@ -288,10 +308,11 @@ module eth2rf_ddr_queue #(
     assign ddr_pll_stop_dbg  = pll_stop;
     reg  [2:0] app_cmd;
     reg        app_cmd_en;
-    reg  [29:0] app_addr;
+    reg  [28:0] app_addr;
     reg  [127:0] app_wr_data;
     reg  [15:0]  app_wr_mask;
     reg        app_wr_en, app_wr_end;
+    reg        bus_active, bus_write;
 
     Gowin_PLL_DDR u_ddr_pll (
         .clkin(sys_clk), .clkout0(), .clkout1(clk100m), .clkout2(memory_clk),
@@ -307,7 +328,7 @@ module eth2rf_ddr_queue #(
         .wr_data_en(app_wr_en), .wr_data_end(app_wr_end), .wr_data_mask(app_wr_mask),
         .rd_data(rd_data), .rd_data_valid(rd_data_valid), .rd_data_end(rd_data_end),
         .sr_req(1'b0), .ref_req(1'b0), .sr_ack(), .ref_ack(), .burst(1'b0),
-        .O_ddr_addr({ddr_addr_unused, ddr_addr}), .O_ddr_ba(ddr_bank),
+        .O_ddr_addr(ddr_addr), .O_ddr_ba(ddr_bank),
         .O_ddr_cs_n(ddr_cs), .O_ddr_ras_n(ddr_ras), .O_ddr_cas_n(ddr_cas),
         .O_ddr_we_n(ddr_we), .O_ddr_clk(ddr_ck), .O_ddr_clk_n(ddr_ck_n),
         .O_ddr_cke(ddr_cke), .O_ddr_odt(ddr_odt), .O_ddr_reset_n(ddr_reset_n),
@@ -394,13 +415,22 @@ module eth2rf_ddr_queue #(
     // cannot cause an accepted max-MTU packet to overlap unread data.
     // Almost_Full leaves 248 descriptor-byte slots (124 complete frames),
     // covering Ethernet/CDC in-flight packets after acceptance is withdrawn.
-    assign ddr_can_accept = ddr_init_done && !desc_fifo_almost_full &&
-                            (used_words < (RING_WORDS_CONST - RING_GUARD_WORDS));
-    assign free_words = RING_WORDS_CONST - used_words;
-    assign credit_packets_wide = free_words >> 7; // 128 words reserves one max-MTU packet
+    // Register in the source domain before the two-flop synchronizer. A
+    // combinational pointer/occupancy decode can glitch at the CDC input.
+    always @(posedge ddr_clk or negedge rst_n) begin
+        if (!rst_n) ddr_can_accept <= 1'b0;
+        else ddr_can_accept <= ddr_init_done && !desc_fifo_almost_full &&
+                              (used_words < (RING_WORDS_CONST - RING_GUARD_WORDS));
+    end
     assign queued_words_dbg = used_words[15:0];
-    assign credit_packets_dbg = desc_fifo_almost_full ? 16'd0 :
-                                (|credit_packets_wide[RING_WORD_ADDR_BITS:16] ? 16'hFFFF : credit_packets_wide[15:0]);
+    // CRED reserves the narrowest ingress stage, not the 256 MiB ring.
+    // Value is in eth_rx_clk. An active frame still has bytes outside the
+    // FIFO, so withhold credit until its final CRC write has completed.
+    assign credit_packets_dbg = (ddr_allow_sync && !drop_until_end &&
+                                 in_state == IN_IDLE && !in_we && !rx_data_valid &&
+                                 (IN_FIFO_DEPTH >= MAX_RF_FRAME_BYTES) &&
+                                 (in_wr_count <= IN_FIFO_DEPTH - MAX_RF_FRAME_BYTES))
+        ? 16'd1 : 16'd0; // only one maximum-MTU frame fits in the 2 KiB FIFO
 
     // A single controller interface is arbitrated in this clock domain.
     // Responses must always be captured first.  When the RF egress FIFO is
@@ -409,9 +439,10 @@ module eth2rf_ddr_queue #(
     // with no data even though completed descriptors already exist in DDR.
     always @(posedge ddr_clk or negedge rst_n) begin
         if (!rst_n) begin
-            app_cmd <= 3'd0; app_cmd_en <= 1'b0; app_addr <= 30'd0;
+            app_cmd <= 3'd0; app_cmd_en <= 1'b0; app_addr <= 29'd0;
             app_wr_data <= 128'd0; app_wr_mask <= 16'hFFFF;
             app_wr_en <= 1'b0; app_wr_end <= 1'b0;
+            bus_active <= 1'b0; bus_write <= 1'b0;
             pack_word <= 128'd0; pack_bytes <= 5'd0;
             pack_frame_bytes <= 16'd0; pack_frame_target <= 16'd0; ingress_len_hi <= 8'd0;
             in_fifo_re_r <= 1'b0; in_fifo_data_valid <= 1'b0; in_fifo_read_wait <= 1'b0;
@@ -426,13 +457,14 @@ module eth2rf_ddr_queue #(
             read_bytes_left <= 0; read_words_left <= 0; read_resp_data <= 0;
             out_fifo_we <= 1'b0; out_fifo_d <= 0;
         end else begin
-            app_cmd_en <= 1'b0; app_wr_en <= 1'b0; app_wr_end <= 1'b0;
             out_fifo_we <= 1'b0;
             in_fifo_re_r <= 1'b0;
             desc_fifo_we <= 1'b0;
             desc_fifo_re_r <= 1'b0;
 
             if (!ddr_init_done) begin
+                app_cmd_en <= 0; app_wr_en <= 0; app_wr_end <= 0;
+                bus_active <= 0;
                 pack_word <= 0; pack_bytes <= 0; pack_frame_bytes <= 0;
                 pack_frame_target <= 0; ingress_len_hi <= 0;
                 in_fifo_data_valid <= 0; in_fifo_read_wait <= 0;
@@ -441,6 +473,30 @@ module eth2rf_ddr_queue #(
                 read_active <= 0; read_wait <= 0; read_resp_pending <= 0; read_resp_data <= 0;
                 wr_word_ptr <= 0; rd_word_ptr <= 0; used_words <= 0;
                 desc_write_pending <= 0; desc_write_low_byte <= 0; desc_read_state <= 0;
+            end else if (bus_active) begin
+                // Command and write-data channels can accept independently.
+                // Keep each valid and its payload stable until THAT channel
+                // handshakes; yesterday's ready does not acknowledge today.
+                if (app_cmd_en && cmd_ready) app_cmd_en <= 1'b0;
+                if (app_wr_en && wr_data_rdy) begin
+                    app_wr_en <= 1'b0;
+                    app_wr_end <= 1'b0;
+                end
+                if ((!app_cmd_en || cmd_ready) && (!app_wr_en || wr_data_rdy)) begin
+                    bus_active <= 1'b0;
+                    if (bus_write) begin
+                        wr_word_ptr <= wr_word_ptr + 1'b1;
+                        used_words <= used_words + 1'b1;
+                        write_pending <= 1'b0;
+                        if (write_is_last) begin
+                            write_commit_wait <= 1'b1;
+                            write_commit_count <= WRITE_TO_READ_GUARD_CYCLES - 1'b1;
+                            write_is_last <= 1'b0;
+                        end
+                    end else begin
+                        read_wait <= 1'b1;
+                    end
+                end
             end else if (read_wait) begin
                 // The DDR read return is a one-cycle pulse.  It must be
                 // captured before servicing a write, otherwise a concurrent
@@ -483,34 +539,19 @@ module eth2rf_ddr_queue #(
                     read_active <= 1'b1;
                     desc_read_state <= 3'd0;
                 end else if (read_active && !out_fifo_full) begin
-                    if (cmd_ready) begin
-                        app_cmd <= 3'd1; app_cmd_en <= 1'b1;
-                        app_addr <= {3'd0,rd_word_ptr,3'b000};
-                        read_wait <= 1'b1;
-                    end
+                    app_cmd <= 3'd1; app_cmd_en <= 1'b1;
+                    app_addr <= {2'd0,rd_word_ptr,3'b000};
+                    bus_active <= 1'b1; bus_write <= 1'b0;
                 end else if (!desc_fifo_empty) begin
                     desc_fifo_re_r <= 1'b1;
                     desc_read_state <= 3'd1;
                 end
             end else if (write_pending) begin
-                if (cmd_ready && wr_data_rdy) begin
-                    app_cmd <= 3'd0; app_cmd_en <= 1'b1;
-                    app_addr <= {3'd0,wr_word_ptr,3'b000};
-                    app_wr_data <= pending_word; app_wr_mask <= pending_mask;
-                    app_wr_en <= 1'b1; app_wr_end <= 1'b1;
-                    wr_word_ptr <= wr_word_ptr + 1'b1;
-                    used_words <= used_words + 1'b1;
-                    write_pending <= 1'b0;
-                    if (write_is_last) begin
-                        // A read issued immediately after this handshake can
-                        // observe the old DDR contents on short frames.  The
-                        // descriptor is therefore published only after a
-                        // conservative controller-clock guard interval.
-                        write_commit_wait <= 1'b1;
-                        write_commit_count <= WRITE_TO_READ_GUARD_CYCLES - 1'b1;
-                        write_is_last <= 1'b0;
-                    end
-                end
+                app_cmd <= 3'd0; app_cmd_en <= 1'b1;
+                app_addr <= {2'd0,wr_word_ptr,3'b000};
+                app_wr_data <= pending_word; app_wr_mask <= pending_mask;
+                app_wr_en <= 1'b1; app_wr_end <= 1'b1;
+                bus_active <= 1'b1; bus_write <= 1'b1;
             end else if (write_commit_wait) begin
                 if (write_commit_count == 0) begin
                     write_commit_wait <= 1'b0;

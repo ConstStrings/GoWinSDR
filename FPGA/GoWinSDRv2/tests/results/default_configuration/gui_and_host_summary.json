@@ -1,0 +1,39 @@
+{
+  "record_kind": "manual transcription from user-supplied screenshots; not an instrument trace",
+  "file_gui": {
+    "bytes": 41943040,
+    "elapsed_seconds_displayed": 23.94,
+    "tx_mbit_s_displayed": 14.02,
+    "rx_mbit_s_displayed": 14.33,
+    "retransmissions": 7,
+    "credit_timeouts": 0,
+    "tx_completed": true,
+    "rx_completed": true,
+    "saved_file_hash_checked": false
+  },
+  "audio": {
+    "tx_and_rx_waveforms_visible": true,
+    "input_device_visible": "HUAWEI FreeBuds Pro 4",
+    "tx_and_playback_controls_active": true,
+    "prior_readonly_error_visible_in_current_log": false,
+    "application_crc_errors_visible": true,
+    "speaker_hardware_retest": "user supplied updated running-state screenshot",
+    "audible_playback_confirmed_by_user": null,
+    "prior_capture_error": "assignment destination is read-only",
+    "prior_capture_sha256": "d35606b2e4199cf252d30e161483fcc64330ccdb6a292471b62d47318ffcacb8"
+  },
+  "video": {
+    "camera_and_received_image_visible": true,
+    "frame_rate_latency_measured": false
+  },
+  "screenshots_sha256": {
+    "ui_files.png": "2fc2a5d8a0e2888f558a2f4d954ed1cd1d3713aa9a8fb1d68f958586f094fe51",
+    "ui_audio.png": "2a6395a895100c9eacb7870c240080299ab4158a49c4a0a29d1cbfaa2ae53949",
+    "ui_video.png": "3ebb352817deeb28d6b3279c68816499f93c254847f891f2a2d78699d05899a0"
+  },
+  "host_tests": {
+    "passed": 13,
+    "protocol_and_gui_update_tests": 11,
+    "mock_audio_tests": 2
+  }
+}

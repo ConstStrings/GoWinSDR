@@ -1,6 +1,7 @@
 ﻿module rf_dqpsk_encoder #(
     parameter SAMPLE_RATE  = 32'd30720000,
-    parameter SYMBOL_RATE  = 32'd960000
+    parameter SYMBOL_RATE  = 32'd960000,
+    parameter IDLE_PRBS_ENABLE = 1'b0
 )(
     input  wire        bb_symbol_clk,
     input  wire        rst_n,
@@ -10,6 +11,7 @@
 
     input  wire        tx_fifo_ready,
     input  wire        stall,              // pipeline stall (RF FIFO full): freeze state, no carrier insertion
+    input  wire        carrier_valid,      // this idle symbol will actually be transmitted
     output reg  signed [11:0] qpsk_i_out,
     output reg  signed [11:0] qpsk_q_out
 );
@@ -18,9 +20,16 @@ reg [1:0] nibble_idx;           // 2-bit nibble selector within byte
 reg [1:0] tx_data_iq;           // current 2-bit data to differentially encode
 wire [1:0] tx_data_iq_diff;     // differentially encoded 2-bit symbol
 
-// Idle test pattern: I/Q are in phase and use only +/-1448.
-// The polarity toggles at every symbol boundary while the transmitter is idle.
-reg carrier_polarity;
+// Rectangular-mode idle rotates 90 degrees per accepted symbol.
+// With pulse shaping, repeated +90 degree steps approach a pure tone.
+// PRBS idle supplies a data-like waveform for both timing and carrier loops.
+reg [7:0] idle_prbs;
+wire [1:0] idle_sym = dqpsk_encode(prev_sym, IDLE_PRBS_ENABLE ? idle_prbs[1:0] : 2'b01);
+always @(posedge bb_symbol_clk or negedge rst_n) begin
+    if(!rst_n) idle_prbs <= 8'hD3;
+    else if(!stall && carrier_valid && !tx_data_valid)
+        idle_prbs <= {idle_prbs[6:0],idle_prbs[7]^idle_prbs[5]^idle_prbs[4]^idle_prbs[3]};
+end
 
 // bb_symbol_clk is the QPSK symbol clock: consume one dibit per cycle.
 always @(posedge bb_symbol_clk or negedge rst_n) begin
@@ -90,6 +99,10 @@ always @(posedge bb_symbol_clk or negedge rst_n) begin
         prev_sym <= 2'b00;
     end else if (symbol_tick) begin
         prev_sym <= tx_data_iq_diff;
+    end else if (!stall && carrier_valid) begin
+        // A burst must start relative to the last transmitted constellation,
+        // not the last payload symbol before the idle interval.
+        prev_sym <= idle_sym;
     end
 end
 
@@ -113,7 +126,6 @@ always @(posedge bb_symbol_clk or negedge rst_n) begin
     if (!rst_n) begin
         qpsk_i      <= 12'd0;
         qpsk_q      <= 12'd0;
-        carrier_polarity <= 1'b0;
     end else if (!stall) begin
         if (tx_data_valid) begin
             case (tx_data_iq_diff)
@@ -135,17 +147,11 @@ always @(posedge bb_symbol_clk or negedge rst_n) begin
                 end
             endcase
         end else begin
-            if (carrier_polarity) begin
-                qpsk_i <= -12'sd1448;
-                qpsk_q <= -12'sd1448;
-            end else begin
-                qpsk_i <=  12'sd1448;
-                qpsk_q <=  12'sd1448;
-            end
-            carrier_polarity <= ~carrier_polarity;
+            qpsk_i <= idle_sym[1] ? 12'sd1448 : -12'sd1448;
+            qpsk_q <= idle_sym[0] ? 12'sd1448 : -12'sd1448;
         end
     end
-    // stall=1: qpsk_i, qpsk_q and carrier_polarity all hold their values
+    // stall=1: constellation holds; output register drains the last symbol.
 end
 
 // Output assignments

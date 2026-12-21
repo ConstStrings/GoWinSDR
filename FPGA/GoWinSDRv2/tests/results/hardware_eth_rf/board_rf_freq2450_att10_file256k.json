@@ -1,0 +1,90 @@
+{
+  "bytes": 262144,
+  "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+  "received": [],
+  "hash_match": false,
+  "timed_out": false,
+  "elapsed": 0.13730450000002747,
+  "end_to_end_mbit_s": null,
+  "retransmissions": 0,
+  "credit_timeouts": 0,
+  "credits_received": 668,
+  "application_crc_errors": 2,
+  "finished": [
+    {
+      "ok": false,
+      "message": "文件头发送失败",
+      "t": 0.13251879999734228
+    }
+  ],
+  "logs": [
+    {
+      "t": 0.017421999997168314,
+      "message": "文件接收已启用"
+    },
+    {
+      "t": 0.0006347000016830862,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin (262144 字节)"
+    },
+    {
+      "t": 0.0008289999968837947,
+      "message": "-> [UDP发送 文件头] (SEQ=105179202)"
+    },
+    {
+      "t": 0.02352509999764152,
+      "message": "[UDP 重试] 包 105179202 (Prefix 0x0f) 未收到 ACK (1/8)"
+    },
+    {
+      "t": 0.03926879999926314,
+      "message": "[UDP 重试] 包 105179202 (Prefix 0x0f) 未收到 ACK (2/8)"
+    },
+    {
+      "t": 0.05446739999752026,
+      "message": "[UDP 重试] 包 105179202 (Prefix 0x0f) 未收到 ACK (3/8)"
+    },
+    {
+      "t": 0.07012519999989308,
+      "message": "[UDP 重试] 包 105179202 (Prefix 0x0f) 未收到 ACK (4/8)"
+    },
+    {
+      "t": 0.08574590000353055,
+      "message": "[UDP 重试] 包 105179202 (Prefix 0x0f) 未收到 ACK (5/8)"
+    },
+    {
+      "t": 0.10103410000010626,
+      "message": "[UDP 重试] 包 105179202 (Prefix 0x0f) 未收到 ACK (6/8)"
+    },
+    {
+      "t": 0.10185590000037337,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.11689250000199536,
+      "message": "[UDP 重试] 包 105179202 (Prefix 0x0f) 未收到 ACK (7/8)"
+    },
+    {
+      "t": 0.11726890000136336,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.13244200000190176,
+      "message": "[UDP 重试] 包 105179202 (Prefix 0x0f) 未收到 ACK (8/8)"
+    },
+    {
+      "t": 0.1324936000019079,
+      "message": "包 105179202 (Prefix 0x0f) 发送失败 8 次,已放弃"
+    },
+    {
+      "t": 0.13250639999751002,
+      "message": "文件头发送失败,未收到 ACK"
+    },
+    {
+      "t": 0.6432583999994677,
+      "message": "UDP 监听已停止"
+    }
+  ],
+  "forced_final_ack_drops": 0,
+  "final_ack_recovered_after_completion": false,
+  "source_file": "board_rf_freq2450_att10_file256k.json",
+  "raw_result_sha256": "cc5578a2c27e3377d726448d30541b304bb5ec464c74a9e625d65141c062b55c"
+}

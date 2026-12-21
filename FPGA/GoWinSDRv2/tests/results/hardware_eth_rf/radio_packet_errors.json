@@ -1,0 +1,2246 @@
+{
+  "counts": {
+    "crc_good": 549,
+    "crc_bad": 157
+  },
+  "lengths": {
+    "38": 1,
+    "9": 264,
+    "1033": 441
+  },
+  "frequent_error_positions": [
+    [
+      1018,
+      155
+    ],
+    [
+      1021,
+      155
+    ],
+    [
+      1023,
+      155
+    ],
+    [
+      1026,
+      155
+    ],
+    [
+      1027,
+      155
+    ],
+    [
+      1028,
+      155
+    ],
+    [
+      1031,
+      155
+    ],
+    [
+      1032,
+      155
+    ],
+    [
+      1019,
+      154
+    ],
+    [
+      1020,
+      154
+    ],
+    [
+      1022,
+      154
+    ],
+    [
+      1024,
+      154
+    ],
+    [
+      1025,
+      154
+    ],
+    [
+      1029,
+      154
+    ],
+    [
+      1030,
+      154
+    ],
+    [
+      990,
+      150
+    ],
+    [
+      991,
+      150
+    ],
+    [
+      995,
+      150
+    ],
+    [
+      998,
+      150
+    ],
+    [
+      1000,
+      150
+    ],
+    [
+      1001,
+      150
+    ],
+    [
+      1002,
+      150
+    ],
+    [
+      1003,
+      150
+    ],
+    [
+      1004,
+      150
+    ],
+    [
+      1006,
+      150
+    ],
+    [
+      1008,
+      150
+    ],
+    [
+      1010,
+      150
+    ],
+    [
+      1013,
+      150
+    ],
+    [
+      1014,
+      150
+    ],
+    [
+      1015,
+      150
+    ]
+  ],
+  "alignments": [
+    {
+      "first_error": 826,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.016853932584269662,
+      "best_byte_shift": 27,
+      "bit_shift": null
+    },
+    {
+      "first_error": 1018,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.07692307692307693,
+      "best_byte_shift": -31,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 890,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.03546099290780142,
+      "best_byte_shift": -56,
+      "bit_shift": null
+    },
+    {
+      "first_error": 890,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.02127659574468085,
+      "best_byte_shift": -41,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 762,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01486988847583643,
+      "best_byte_shift": -59,
+      "bit_shift": null
+    },
+    {
+      "first_error": 762,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01858736059479554,
+      "best_byte_shift": -36,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 634,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.014925373134328358,
+      "best_byte_shift": 62,
+      "bit_shift": null
+    },
+    {
+      "first_error": 922,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.034482758620689655,
+      "best_byte_shift": 22,
+      "bit_shift": null
+    },
+    {
+      "first_error": 1018,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.15384615384615385,
+      "best_byte_shift": -30,
+      "bit_shift": null
+    },
+    {
+      "first_error": 346,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010542168674698794,
+      "best_byte_shift": 21,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 218,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010596026490066225,
+      "best_byte_shift": 58,
+      "bit_shift": null
+    },
+    {
+      "first_error": 218,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.00984009840098401,
+      "best_byte_shift": -10,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 58,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009879253567508232,
+      "best_byte_shift": 62,
+      "bit_shift": null
+    },
+    {
+      "first_error": 58,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.008781558726673985,
+      "best_byte_shift": 62,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.06666666666666667,
+      "best_byte_shift": 43,
+      "bit_shift": null
+    },
+    {
+      "first_error": 634,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01749271137026239,
+      "best_byte_shift": 54,
+      "bit_shift": null
+    },
+    {
+      "first_error": 90,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009793253536452665,
+      "best_byte_shift": 22,
+      "bit_shift": null
+    },
+    {
+      "first_error": 90,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010158013544018058,
+      "best_byte_shift": 55,
+      "bit_shift": null
+    },
+    {
+      "first_error": 1018,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.07692307692307693,
+      "best_byte_shift": -26,
+      "bit_shift": null
+    },
+    {
+      "first_error": 346,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01167883211678832,
+      "best_byte_shift": -51,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.734375,
+      "best_byte_shift": 26,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 154,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.011614401858304297,
+      "best_byte_shift": 16,
+      "bit_shift": null
+    },
+    {
+      "first_error": 154,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009122006841505131,
+      "best_byte_shift": -32,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 26,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009950248756218905,
+      "best_byte_shift": -9,
+      "bit_shift": null
+    },
+    {
+      "first_error": 26,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01691542288557214,
+      "best_byte_shift": 0,
+      "bit_shift": null
+    },
+    {
+      "first_error": 954,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.07692307692307693,
+      "best_byte_shift": 64,
+      "bit_shift": null
+    },
+    {
+      "first_error": 954,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.02857142857142857,
+      "best_byte_shift": 7,
+      "bit_shift": null
+    },
+    {
+      "first_error": 986,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.06666666666666667,
+      "best_byte_shift": -61,
+      "bit_shift": null
+    },
+    {
+      "first_error": 698,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01529051987767584,
+      "best_byte_shift": 6,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.734375,
+      "best_byte_shift": 26,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 506,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010548523206751054,
+      "best_byte_shift": 51,
+      "bit_shift": null
+    },
+    {
+      "first_error": 506,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.012422360248447204,
+      "best_byte_shift": 42,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 378,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.013266998341625208,
+      "best_byte_shift": 50,
+      "bit_shift": null
+    },
+    {
+      "first_error": 378,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010719754977029096,
+      "best_byte_shift": -32,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 250,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010309278350515464,
+      "best_byte_shift": 5,
+      "bit_shift": null
+    },
+    {
+      "first_error": 703,
+      "boundary_mod16": 5,
+      "best_suffix_match_fraction": 0.8841463414634146,
+      "best_byte_shift": 0,
+      "bit_shift": null
+    },
+    {
+      "first_error": 482,
+      "boundary_mod16": 8,
+      "best_suffix_match_fraction": 0.9380692167577414,
+      "best_byte_shift": 0,
+      "bit_shift": null
+    },
+    {
+      "first_error": 634,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.017632241813602016,
+      "best_byte_shift": -26,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 506,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009596928982725527,
+      "best_byte_shift": 4,
+      "bit_shift": null
+    },
+    {
+      "first_error": 506,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01293103448275862,
+      "best_byte_shift": 61,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 794,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.02109704641350211,
+      "best_byte_shift": -50,
+      "bit_shift": null
+    },
+    {
+      "first_error": 762,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.015037593984962405,
+      "best_byte_shift": 3,
+      "bit_shift": null
+    },
+    {
+      "first_error": 314,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01300578034682081,
+      "best_byte_shift": 25,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.734375,
+      "best_byte_shift": 26,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 122,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009900990099009901,
+      "best_byte_shift": -22,
+      "bit_shift": null
+    },
+    {
+      "first_error": 122,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.0121012101210121,
+      "best_byte_shift": -35,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 922,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.023809523809523808,
+      "best_byte_shift": 25,
+      "bit_shift": null
+    },
+    {
+      "first_error": 922,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.02040816326530612,
+      "best_byte_shift": 60,
+      "bit_shift": null
+    },
+    {
+      "first_error": 602,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.011737089201877934,
+      "best_byte_shift": 3,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 58,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.008376963350785341,
+      "best_byte_shift": 18,
+      "bit_shift": null
+    },
+    {
+      "first_error": 666,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.019498607242339833,
+      "best_byte_shift": 6,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.734375,
+      "best_byte_shift": 26,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 954,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.03508771929824561,
+      "best_byte_shift": 20,
+      "bit_shift": null
+    },
+    {
+      "first_error": 58,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009249743062692703,
+      "best_byte_shift": -35,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.037037037037037035,
+      "best_byte_shift": 31,
+      "bit_shift": null
+    },
+    {
+      "first_error": 986,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.1111111111111111,
+      "best_byte_shift": 36,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 826,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.024390243902439025,
+      "best_byte_shift": -13,
+      "bit_shift": null
+    },
+    {
+      "first_error": 826,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.017045454545454544,
+      "best_byte_shift": 29,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 698,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.017241379310344827,
+      "best_byte_shift": 43,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.734375,
+      "best_byte_shift": 26,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 954,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.045454545454545456,
+      "best_byte_shift": 55,
+      "bit_shift": null
+    },
+    {
+      "first_error": 442,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.015734265734265736,
+      "best_byte_shift": 17,
+      "bit_shift": null
+    },
+    {
+      "first_error": 442,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.011884550084889643,
+      "best_byte_shift": -23,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 314,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.0111731843575419,
+      "best_byte_shift": 1,
+      "bit_shift": null
+    },
+    {
+      "first_error": 314,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.011976047904191617,
+      "best_byte_shift": 49,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 186,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009467455621301775,
+      "best_byte_shift": -4,
+      "bit_shift": null
+    },
+    {
+      "first_error": 186,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010650887573964497,
+      "best_byte_shift": -20,
+      "bit_shift": null
+    },
+    {
+      "first_error": 1018,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.1111111111111111,
+      "best_byte_shift": 4,
+      "bit_shift": null
+    },
+    {
+      "first_error": 890,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.029411764705882353,
+      "best_byte_shift": 39,
+      "bit_shift": null
+    },
+    {
+      "first_error": 570,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.013544018058690745,
+      "best_byte_shift": 18,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 442,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.013582342954159592,
+      "best_byte_shift": -62,
+      "bit_shift": null
+    },
+    {
+      "first_error": 442,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010186757215619695,
+      "best_byte_shift": -28,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.734375,
+      "best_byte_shift": 26,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 282,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01335113484646195,
+      "best_byte_shift": -49,
+      "bit_shift": null
+    },
+    {
+      "first_error": 954,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.047619047619047616,
+      "best_byte_shift": 56,
+      "bit_shift": null
+    },
+    {
+      "first_error": 282,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.011204481792717087,
+      "best_byte_shift": 35,
+      "bit_shift": null
+    },
+    {
+      "first_error": 282,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.012016021361815754,
+      "best_byte_shift": -49,
+      "bit_shift": null
+    },
+    {
+      "first_error": 506,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.011428571428571429,
+      "best_byte_shift": -26,
+      "bit_shift": null
+    },
+    {
+      "first_error": 762,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.017467248908296942,
+      "best_byte_shift": 40,
+      "bit_shift": null
+    },
+    {
+      "first_error": 762,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01486988847583643,
+      "best_byte_shift": -53,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 634,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01358695652173913,
+      "best_byte_shift": 29,
+      "bit_shift": null
+    },
+    {
+      "first_error": 634,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.016853932584269662,
+      "best_byte_shift": 41,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 506,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.011428571428571429,
+      "best_byte_shift": -34,
+      "bit_shift": null
+    },
+    {
+      "first_error": 922,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.027522935779816515,
+      "best_byte_shift": -2,
+      "bit_shift": null
+    },
+    {
+      "first_error": 666,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01643835616438356,
+      "best_byte_shift": -11,
+      "bit_shift": null
+    },
+    {
+      "first_error": 218,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009296148738379814,
+      "best_byte_shift": 60,
+      "bit_shift": null
+    },
+    {
+      "first_error": 909,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.8229166666666666,
+      "best_byte_shift": 26,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 26,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01791044776119403,
+      "best_byte_shift": 0,
+      "bit_shift": null
+    },
+    {
+      "first_error": 954,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.04,
+      "best_byte_shift": 52,
+      "bit_shift": null
+    },
+    {
+      "first_error": 954,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.05555555555555555,
+      "best_byte_shift": 59,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 826,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.015873015873015872,
+      "best_byte_shift": 16,
+      "bit_shift": null
+    },
+    {
+      "first_error": 826,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01951219512195122,
+      "best_byte_shift": -16,
+      "bit_shift": null
+    },
+    {
+      "first_error": 954,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.07142857142857142,
+      "best_byte_shift": 63,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.734375,
+      "best_byte_shift": 26,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 794,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.014492753623188406,
+      "best_byte_shift": 30,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 666,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.017341040462427744,
+      "best_byte_shift": 19,
+      "bit_shift": null
+    },
+    {
+      "first_error": 1018,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.07692307692307693,
+      "best_byte_shift": -34,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 826,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.024390243902439025,
+      "best_byte_shift": -22,
+      "bit_shift": null
+    },
+    {
+      "first_error": 826,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.014634146341463415,
+      "best_byte_shift": -11,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 698,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.015015015015015015,
+      "best_byte_shift": -31,
+      "bit_shift": null
+    },
+    {
+      "first_error": 698,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.015015015015015015,
+      "best_byte_shift": -19,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 570,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.015184381778741865,
+      "best_byte_shift": 0,
+      "bit_shift": null
+    },
+    {
+      "first_error": 922,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.03225806451612903,
+      "best_byte_shift": 47,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.734375,
+      "best_byte_shift": 26,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 922,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.027522935779816515,
+      "best_byte_shift": -41,
+      "bit_shift": null
+    },
+    {
+      "first_error": 346,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.012422360248447204,
+      "best_byte_shift": 41,
+      "bit_shift": null
+    },
+    {
+      "first_error": 346,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01437699680511182,
+      "best_byte_shift": 59,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 218,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.008928571428571428,
+      "best_byte_shift": 29,
+      "bit_shift": null
+    },
+    {
+      "first_error": 218,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.008739076154806492,
+      "best_byte_shift": 12,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 90,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010626992561105207,
+      "best_byte_shift": -56,
+      "bit_shift": null
+    },
+    {
+      "first_error": 90,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.011840688912809472,
+      "best_byte_shift": 12,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 0.6666666666666666,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 634,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01483679525222552,
+      "best_byte_shift": 60,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 122,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009080590238365494,
+      "best_byte_shift": 28,
+      "bit_shift": null
+    },
+    {
+      "first_error": 122,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.007954545454545454,
+      "best_byte_shift": 29,
+      "bit_shift": null
+    },
+    {
+      "first_error": 538,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010141987829614604,
+      "best_byte_shift": -1,
+      "bit_shift": null
+    },
+    {
+      "first_error": 941,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 378,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010819165378670788,
+      "best_byte_shift": 6,
+      "bit_shift": null
+    },
+    {
+      "first_error": 378,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.01225114854517611,
+      "best_byte_shift": -3,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 250,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.013003901170351105,
+      "best_byte_shift": 12,
+      "bit_shift": null
+    },
+    {
+      "first_error": 250,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.010243277848911651,
+      "best_byte_shift": -17,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 122,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.011641443538998836,
+      "best_byte_shift": 50,
+      "bit_shift": null
+    },
+    {
+      "first_error": 122,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009433962264150943,
+      "best_byte_shift": 61,
+      "bit_shift": null
+    },
+    {
+      "first_error": 973,
+      "boundary_mod16": 3,
+      "best_suffix_match_fraction": 1.0,
+      "best_byte_shift": 13,
+      "bit_shift": 104
+    },
+    {
+      "first_error": 826,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.07804878048780488,
+      "best_byte_shift": 0,
+      "bit_shift": null
+    },
+    {
+      "first_error": 122,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.009900990099009901,
+      "best_byte_shift": -14,
+      "bit_shift": null
+    },
+    {
+      "first_error": 506,
+      "boundary_mod16": 0,
+      "best_suffix_match_fraction": 0.012145748987854251,
+      "best_byte_shift": 31,
+      "bit_shift": null
+    }
+  ],
+  "examples": [
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 207,
+      "bit_errors": 816,
+      "error_positions": [
+        826,
+        827,
+        828,
+        829,
+        830,
+        831,
+        832,
+        833,
+        834,
+        835,
+        836,
+        837,
+        838,
+        839,
+        840,
+        841,
+        842,
+        843,
+        844,
+        845,
+        846,
+        847,
+        848,
+        849,
+        850,
+        851,
+        852,
+        853,
+        854,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860,
+        861,
+        862,
+        863,
+        864,
+        865
+      ],
+      "head": "0223f2303d747b017ee665df92b5a64b3dd6f3b9e2e3d5e6",
+      "expected_head": "0223f2303d747b017ee665df92b5a64b3dd6f3b9e2e3d5e6",
+      "tail": "1282259643f2ca873a04462c4b06a4ed2781adfba46b74b0",
+      "expected_tail": "216b59f0f4f51a77b6473b116e37ad3964827629f705ddf7"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 15,
+      "bit_errors": 64,
+      "error_positions": [
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032
+      ],
+      "head": "0223f2303fef9b43c12909753f5f341c6d7d61ef009888e0",
+      "expected_head": "0223f2303fef9b43c12909753f5f341c6d7d61ef009888e0",
+      "tail": "8af92c760d151aa8889c50f78bd08c59b5498f03bc341f57",
+      "expected_tail": "8af92c760d151aa88868b0744d25714cb8a14bb9125f2a1a"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 60,
+      "bit_errors": 229,
+      "error_positions": [
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012
+      ],
+      "head": "0223f23042af5b94cf41db993e7d65fdabcb01fe3d9882fa",
+      "expected_head": "0223f23042af5b94cf41db993e7d65fdabcb01fe3d9882fa",
+      "tail": "ed6e99f5d534a5a602ec440000000098e0566ce0876a057e",
+      "expected_tail": "83260f93ebeae286aae5801ea3ed6e99f5d534a5a602ec44"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 143,
+      "bit_errors": 565,
+      "error_positions": [
+        890,
+        891,
+        892,
+        893,
+        894,
+        895,
+        896,
+        897,
+        898,
+        899,
+        900,
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920,
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929
+      ],
+      "head": "0223f23043eb40f62b6914bb892e41fadb55b8894f0b58c8",
+      "expected_head": "0223f23043eb40f62b6914bb892e41fadb55b8894f0b58c8",
+      "tail": "1c26b9c6f74af989ee166126c9c951d60b0e11e1be9bf94b",
+      "expected_tail": "1ed0313d07e1aec2277eea01edefcf71427bc068b0817bea"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 143,
+      "bit_errors": 595,
+      "error_positions": [
+        890,
+        891,
+        892,
+        893,
+        894,
+        895,
+        896,
+        897,
+        898,
+        899,
+        900,
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920,
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929
+      ],
+      "head": "0223f23043eb40f62b6914bb892e41fadb55b8894f0b58c8",
+      "expected_head": "0223f23043eb40f62b6914bb892e41fadb55b8894f0b58c8",
+      "tail": "869e965a0f223315f6a99ca2cb0b1bb226f71f8d2dba6d66",
+      "expected_tail": "1ed0313d07e1aec2277eea01edefcf71427bc068b0817bea"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 60,
+      "bit_errors": 237,
+      "error_positions": [
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012
+      ],
+      "head": "0223f2304627a23c79cd0158a5a81c9483a706593caec422",
+      "expected_head": "0223f2304627a23c79cd0158a5a81c9483a706593caec422",
+      "tail": "7d3267577b693a00262290000000004a46d8b306a6e52bea",
+      "expected_tail": "cb2484a4b9ab5b2023c7bfbd587d3267577b693a00262290"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 271,
+      "bit_errors": 1105,
+      "error_positions": [
+        762,
+        763,
+        764,
+        765,
+        766,
+        767,
+        768,
+        769,
+        770,
+        771,
+        772,
+        773,
+        774,
+        775,
+        776,
+        777,
+        778,
+        779,
+        780,
+        781,
+        782,
+        783,
+        784,
+        785,
+        786,
+        787,
+        788,
+        789,
+        790,
+        791,
+        792,
+        793,
+        794,
+        795,
+        796,
+        797,
+        798,
+        799,
+        800,
+        801
+      ],
+      "head": "0223f230470bdca35f9f180c22490e093a072eb44d5eeac7",
+      "expected_head": "0223f230470bdca35f9f180c22490e093a072eb44d5eeac7",
+      "tail": "ffeaa7920be2243c1a9e3493153b0f59b671bcf55ec1be01",
+      "expected_tail": "2fc0119ebdc261fc987d093be3018cec1c077d376a5f7e79"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 270,
+      "bit_errors": 1091,
+      "error_positions": [
+        762,
+        763,
+        764,
+        765,
+        766,
+        767,
+        768,
+        769,
+        770,
+        771,
+        772,
+        773,
+        774,
+        775,
+        776,
+        777,
+        778,
+        779,
+        780,
+        781,
+        782,
+        783,
+        784,
+        785,
+        786,
+        787,
+        788,
+        789,
+        790,
+        791,
+        792,
+        793,
+        794,
+        795,
+        796,
+        797,
+        798,
+        799,
+        800,
+        801
+      ],
+      "head": "0223f230470bdca35f9f180c22490e093a072eb44d5eeac7",
+      "expected_head": "0223f230470bdca35f9f180c22490e093a072eb44d5eeac7",
+      "tail": "5a32026caa72aa080615bcb44ddca1c91a29d05d70a552bf",
+      "expected_tail": "2fc0119ebdc261fc987d093be3018cec1c077d376a5f7e79"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 60,
+      "bit_errors": 231,
+      "error_positions": [
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012
+      ],
+      "head": "0223f2304a5cd18334539b4081ebd70eb47aff3ea204f6d3",
+      "expected_head": "0223f2304a5cd18334539b4081ebd70eb47aff3ea204f6d3",
+      "tail": "2d4a87ce030bb54f92142300000000066581b3ad84c15b6f",
+      "expected_tail": "1f782a9b2de13fa603fdeb134c2d4a87ce030bb54f921423"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 398,
+      "bit_errors": 1610,
+      "error_positions": [
+        634,
+        635,
+        636,
+        637,
+        638,
+        639,
+        640,
+        641,
+        642,
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666,
+        667,
+        668,
+        669,
+        670,
+        671,
+        672,
+        673
+      ],
+      "head": "0223f2304b34f0418c23cc354d95c758adc1946de0eabaae",
+      "expected_head": "0223f2304b34f0418c23cc354d95c758adc1946de0eabaae",
+      "tail": "e92ce4dc5c21a1184514235caf4f10d5d9f4a7abe876c542",
+      "expected_tail": "a55bd69966259f15bd38dd50f8179e0e3ce0a8f5c9cc8b64"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 110,
+      "bit_errors": 432,
+      "error_positions": [
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940,
+        941,
+        942,
+        943,
+        944,
+        945,
+        946,
+        947,
+        948,
+        949,
+        950,
+        951,
+        952,
+        953,
+        954,
+        955,
+        956,
+        957,
+        958,
+        959,
+        960,
+        961
+      ],
+      "head": "0223f230486782eb8c8e12c21678548cfef3c564052cc08e",
+      "expected_head": "0223f230486782eb8c8e12c21678548cfef3c564052cc08e",
+      "tail": "3e044175af7d6051c030dc6eb8d39642ca42f6111c7f2d8c",
+      "expected_tail": "480afb42cffc3ae181582359794c93ded439fefea1defe82"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 15,
+      "bit_errors": 70,
+      "error_positions": [
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032
+      ],
+      "head": "0223f2304eb3dcfb5940c9ede1aa09ea2c70843135da3319",
+      "expected_head": "0223f2304eb3dcfb5940c9ede1aa09ea2c70843135da3319",
+      "tail": "8d4daaaf563acc01716177c8c00ab4d461a47bf13fb736a0",
+      "expected_tail": "8d4daaaf563acc0171c4a361dfb5d38a296f281eeaa2d1e7"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 683,
+      "bit_errors": 2780,
+      "error_positions": [
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385
+      ],
+      "head": "0223f23051bdc0c652a4caadb3f9efda3e102900c02bb659",
+      "expected_head": "0223f23051bdc0c652a4caadb3f9efda3e102900c02bb659",
+      "tail": "3e0e9ba473ff3793e89c07ccde55fdad0c563903584df5e5",
+      "expected_tail": "139f0d5692191967cfaf1a23923554880645c425b376f339"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 60,
+      "bit_errors": 238,
+      "error_positions": [
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012
+      ],
+      "head": "0223f2305431f6a6108f013b470d4c09805229d5df47facb",
+      "expected_head": "0223f2305431f6a6108f013b470d4c09805229d5df47facb",
+      "tail": "ec5088767d4d404255c1d10000000018a43059a4a706a57e",
+      "expected_tail": "a11d56ded6f4f449bf115ae19fec5088767d4d404255c1d1"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 813,
+      "bit_errors": 3214,
+      "error_positions": [
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257
+      ],
+      "head": "0223f2305579c05780cc5c94d5f3efc757e203b364868be0",
+      "expected_head": "0223f2305579c05780cc5c94d5f3efc757e203b364868be0",
+      "tail": "9d8b817e9652a56601362af0a423de18dc7df93af36df565",
+      "expected_tail": "643f72b327c2da55dce155fc0a6cd857b5ecb16f2d8daf9a"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 812,
+      "bit_errors": 3265,
+      "error_positions": [
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257
+      ],
+      "head": "0223f2305579c05780cc5c94d5f3efc757e203b364868be0",
+      "expected_head": "0223f2305579c05780cc5c94d5f3efc757e203b364868be0",
+      "tail": "06e21cbaf2495d7f77aa83033d2aad526039c06aef7141b4",
+      "expected_tail": "643f72b327c2da55dce155fc0a6cd857b5ecb16f2d8daf9a"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 60,
+      "bit_errors": 234,
+      "error_positions": [
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012
+      ],
+      "head": "0223f230586d985cfbdb783aca243039bde41bd4e0fac522",
+      "expected_head": "0223f230586d985cfbdb783aca243039bde41bd4e0fac522",
+      "tail": "dd8760de2fcbb0dd3a26db00000000153dd928b979958aaf",
+      "expected_tail": "ff2f8f7bffcca36ff9792e1da3dd8760de2fcbb0dd3a26db"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 971,
+      "bit_errors": 3869,
+      "error_positions": [
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "head": "0223f230590cb83f44981de4b2497ecf3cfaf035b53f5c0f",
+      "expected_head": "0223f230590cb83f44981de4b2497ecf3cfaf035b53f5c0f",
+      "tail": "adf20ff1716dd6d479791ada48a913caa133ece9f68c3cd3",
+      "expected_tail": "401c0b90c35bb772670091737324d5492d6f3d9482372b92"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 970,
+      "bit_errors": 3900,
+      "error_positions": [
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        97,
+        98
+      ],
+      "head": "0223f230590cb83f44981de4b2497ecf3cfaf035b53f5c0f",
+      "expected_head": "0223f230590cb83f44981de4b2497ecf3cfaf035b53f5c0f",
+      "tail": "3412a4bd744ec6e9af3b07883c286d3bdab4ea89a9a6db14",
+      "expected_tail": "401c0b90c35bb772670091737324d5492d6f3d9482372b92"
+    },
+    {
+      "prefix": 2,
+      "length": 1033,
+      "expected_length": 1033,
+      "byte_errors": 60,
+      "bit_errors": 244,
+      "error_positions": [
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012
+      ],
+      "head": "0223f2305ca5427c51c596a403f8062fffb8fd0892cf6399",
+      "expected_head": "0223f2305ca5427c51c596a403f8062fffb8fd0892cf6399",
+      "tail": "98a1e77646607d36ea919b0b55f2f28347b09d620bb2c675",
+      "expected_tail": "a2be4c54a56463452c1c34b7eafee8b0c5477ce4a02ecb7e"
+    }
+  ]
+}

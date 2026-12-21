@@ -1,0 +1,82 @@
+{
+  "bytes": 1048576,
+  "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+  "received": [
+    {
+      "t": 0.6131943999999976,
+      "name": "board_test_payload.bin",
+      "bytes": 1048576,
+      "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+    }
+  ],
+  "hash_match": true,
+  "timed_out": false,
+  "elapsed": 0.6166309999999839,
+  "end_to_end_mbit_s": 13.603934930290917,
+  "retransmissions": 1,
+  "credit_timeouts": 0,
+  "credits_received": 5474,
+  "application_crc_errors": 1,
+  "finished": [
+    {
+      "ok": true,
+      "message": "接收完成",
+      "t": 0.6128423999999768
+    },
+    {
+      "ok": true,
+      "message": "发送完成",
+      "t": 0.615092699999991
+    }
+  ],
+  "logs": [
+    {
+      "t": 0.012194099999987884,
+      "message": "文件接收已启用"
+    },
+    {
+      "t": 0.0003487999999833846,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin (1048576 字节)"
+    },
+    {
+      "t": 0.0003884999999854699,
+      "message": "-> [UDP发送 文件头] (SEQ=325234724)"
+    },
+    {
+      "t": 0.0006832000000258631,
+      "message": "[UDP 文件] (SEQ=325234724) 开始接收: board_test_payload.bin (1048576 字节)"
+    },
+    {
+      "t": 0.0008796000000756976,
+      "message": "-> [UDP发送 文件头] 完成"
+    },
+    {
+      "t": 0.0010459999999739011,
+      "message": "-> [UDP SR 发送] 文件数据 (从 SEQ=325234725 开始)..."
+    },
+    {
+      "t": 0.1738545000000613,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.6127989999999954,
+      "message": "[UDP 文件] 接收完毕: board_test_payload.bin"
+    },
+    {
+      "t": 0.6149833000000626,
+      "message": "-> [UDP SR 流] (Prefix 0x02) 发送完成；重传尝试 1 次，CRED 超时 0 次。"
+    },
+    {
+      "t": 0.6151131000000305,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin 完成, 耗时: 0.61 秒, 速度: 13.01 Mbps (1048576 字节)"
+    },
+    {
+      "t": 1.1246689000000742,
+      "message": "UDP 监听已停止"
+    }
+  ],
+  "forced_final_ack_drops": 0,
+  "final_ack_recovered_after_completion": false,
+  "source_file": "board_fixed_ddr_file1m.json",
+  "raw_result_sha256": "222d9ecf281e542ea5c2cf3b084385770e361edbb12c8980e3ef5e8f23d38300"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "case": "clean",
+    "snr_db": 100,
+    "fractional_delay": 0.0,
+    "ppm": 0,
+    "seed": 20261004,
+    "sent": 8,
+    "headers": 8,
+    "matched": 0,
+    "good": 0,
+    "frame_error_rate": 1.0,
+    "ambiguous_or_incomplete": 8,
+    "compared_bits": 0,
+    "bit_errors": 0,
+    "conditional_ber": null,
+    "clipped_components": 0,
+    "first_good_sample": null,
+    "wn_mean": 16384.022082018928,
+    "wn_std": 0.5294048377488499
+  }
+]

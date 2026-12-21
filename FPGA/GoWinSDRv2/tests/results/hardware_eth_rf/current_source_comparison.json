@@ -1,0 +1,7 @@
+{
+  "top_sdr.v": true,
+  "eth_transceiver.v": true,
+  "eth2rf_ddr_queue.v": true,
+  "CST_constraint_lines_equal": true,
+  "DDR_IP_SHA256_equal": true
+}

@@ -1,0 +1,29 @@
+{
+  "seed": 101,
+  "frames": 16,
+  "bytes": 1033,
+  "embedded_sync": false,
+  "bad_length": false,
+  "legacy_slicer": false,
+  "sample_rate": 30720000,
+  "symbol_rate": 7680000,
+  "rx_gain": 0.5,
+  "costas": true,
+  "rrc": true,
+  "burst": false,
+  "sources": {
+    "FPGA/GoWinSDRv2/tests/tb_rf_channel.sv": "d743067e1639938c5c36191ade05bcab5b477bbf20861b16955da6386d20d453",
+    "FPGA/GoWinSDRv2/tests/tb_tx_stream.sv": "e3e85dc8d0c34055b5302ea759eb42ae72feba5dae2bd1db4b6b9e6a4fe502eb",
+    "FPGA/GoWinSDRv2/tests/tb_interpolate.sv": "44dda9603836ade74a0d34207417e46b39ac6f611088c74df7c2fe45128bcfee",
+    "FPGA/GoWinSDRv2/src/rf_process.v": "6c9c3c03ef9f10b388d5a214d32bb4b7ec1a99c1ba12196f50a87035c1634f49",
+    "FPGA/GoWinSDRv2/src/rf_dqpsk_encoder.v": "de8c4474e17cd27e2fe531a4bdb11a4e0e3cd666f08e7b8f3ce81d566052cad5",
+    "FPGA/GoWinSDRv2/src/rf_dqpsk_decoder.v": "acef0403718263966d2fb4f1fe82ef6b4269bab7b6eb4b5e505b919a511b91ee",
+    "FPGA/GoWinSDRv2/src/rf_gardner_sync.v": "2206fe079a5ae17b8df85f662f45dc191b15f9825a40ca4145c1b3614fdd3aff",
+    "FPGA/GoWinSDRv2/src/rf_gardner_ted.v": "808903010646dfbb186de812e633210acd8364a4ea4e5b81e21318b810e35362",
+    "FPGA/GoWinSDRv2/src/rf_gradner_nco.v": "a39afc9654de6738551cd463aa1b3026fea41ebdd6c92a6f2dab47f24987375f",
+    "FPGA/GoWinSDRv2/src/rf_gardner_interpolate_filter.v": "21d1d145febfbce397f84982832842cf6cf66233d1cc3a07c807056775f2c8a3",
+    "FPGA/GoWinSDRv2/src/rf_costas_top.v": "717dc92a9ab56a0f455aa7ac2aded5f1817ab48740527b20cac84caaca73b6f5",
+    "FPGA/GoWinSDRv2/src/rf_costas_flt.v": "4af8be4d81dfeecef704152ba7e70a0ca12f51f072e151736b628f9696be5c8e",
+    "FPGA/GoWinSDRv2/src/rf_rrc_filter.v": "beab38065a9ae8c9610d8b5fc89ec9d7e8af9fe4b9517363df1d71414e6de959"
+  }
+}

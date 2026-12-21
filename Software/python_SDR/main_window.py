@@ -36,7 +36,10 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("FPGA 无线通信上位机 (AD9363) - [串口+UDP]")
-        self.setGeometry(100, 100, 1200, 800)
+        available = self.screen().availableGeometry()
+        self.setGeometry(available.x() + 40, available.y() + 40,
+                         min(1600, available.width() - 80),
+                         min(1000, available.height() - 80))
         self.query_list = []
 
         self.init_ui()
@@ -62,6 +65,7 @@ class MainWindow(QMainWindow):
     def init_ui(self):
         left_panel = QWidget()
         left_layout = QVBoxLayout(left_panel)
+        left_panel.setMinimumWidth(330)
         left_panel.setMaximumWidth(380)
         self.config_widget = ConfigWidget()
         self.ethernet_widget = EthernetWidget()

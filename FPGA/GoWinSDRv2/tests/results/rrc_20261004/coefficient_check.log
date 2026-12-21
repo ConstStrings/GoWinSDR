@@ -1,0 +1,21 @@
+{
+  "taps": 25,
+  "alpha": 0.25,
+  "span_symbols": 6,
+  "sps": 4,
+  "coefficient_fraction_bits": 15,
+  "energy": 0.9999105576425791,
+  "dc_gain": 2.0313720703125,
+  "tx_max_per_component_by_phase": [
+    998.41650390625,
+    1112.204345703125,
+    1242.607421875,
+    1112.204345703125
+  ],
+  "pair_symbol_peak": 0.9999105576425791,
+  "pair_max_offcentre_symbol": 0.025367573834955692,
+  "ideal_sampled_isi_rms_relative": 0.03863657959909578,
+  "theoretical_random_tx_power_ratio_to_rectangular": 0.24997763941064477,
+  "nominal_two_sided_bandwidth_hz": 9600000.0
+}
+PASS RRC coefficients match analytic design and RTL, 4-sps TX peak bound < 2047

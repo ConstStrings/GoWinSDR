@@ -115,7 +115,9 @@ class AudioOutputWorker(QObject):
         try:
             chunk = self.audio_queue.get_nowait()
             outdata[:] = chunk.reshape(outdata.shape)
-            self.last_good_chunk = chunk
+            # Network packets are immutable bytes; frombuffer() creates a
+            # read-only view. Keep our restart buffer owned and writable.
+            np.copyto(self.last_good_chunk, chunk.reshape(self.last_good_chunk.shape))
 
         except queue.Empty:
             # 缓冲不足时，静音或重复上一帧(这里选择静音以减少噪音)

@@ -1,0 +1,18 @@
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/pins/xsim_script.tcl
+# xsim {pins} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS RGMII pins frame=0 n=72 FCS=505d1a75
+PASS RGMII pins frame=1 n=72 FCS=3cb976d0
+PASS RGMII pins frame=2 n=1087 FCS=c1317592
+PASS RGMII pins frame=3 n=1526 FCS=8277418e
+PASS all physical RGMII frames using vendor primitives
+$finish called at time : 43504 ns : File "C:/Users/Const/Documents/Codex/2026-08-28/new-chat/work/board_clock16_pins_sim/tb_rgmii_pins.sv" Line 53
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Dec 21 02:36:06 2026...

@@ -1,0 +1,22 @@
+{
+  "seed": 303,
+  "frames": 16,
+  "bytes": 1033,
+  "embedded_sync": false,
+  "bad_length": false,
+  "sample_rate": 30720000,
+  "symbol_rate": 7680000,
+  "rx_gain": 0.5,
+  "sources": {
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\tests\\tb_rf_channel.sv": "ef38f7f04ed8d68172f410794b6d034eb2c36be6572af671b0e68aa649e2d7ef",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\tests\\tb_tx_stream.sv": "f81d52c815c8576cb777820e92814997f27dadbb3f9188f4c1405a4efe276907",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\tests\\tb_interpolate.sv": "44dda9603836ade74a0d34207417e46b39ac6f611088c74df7c2fe45128bcfee",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_process.v": "5cb16354fa511a048da542c818067e3f77763f90758b1efb816df586ef1bff1b",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_dqpsk_encoder.v": "a3e8803dfa5d181eece0a86209f1461f749448e6a08d18b17cd387655988e1ab",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_dqpsk_decoder.v": "5c20a3c17c289f622b7a9f66ebc3ed2a569869753ac87c3c9691301880300302",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_gardner_sync.v": "2206fe079a5ae17b8df85f662f45dc191b15f9825a40ca4145c1b3614fdd3aff",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_gardner_ted.v": "808903010646dfbb186de812e633210acd8364a4ea4e5b81e21318b810e35362",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_gradner_nco.v": "a39afc9654de6738551cd463aa1b3026fea41ebdd6c92a6f2dab47f24987375f",
+    "D:\\Code\\Project\\GoWinSDRv2\\FPGA\\GoWinSDRv2\\src\\rf_gardner_interpolate_filter.v": "21d1d145febfbce397f84982832842cf6cf66233d1cc3a07c807056775f2c8a3"
+  }
+}

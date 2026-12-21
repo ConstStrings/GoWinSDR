@@ -1,0 +1,20 @@
+{
+  "bitstream": "C:\\Users\\Const\\Documents\\Codex\\2026-08-28\\new-chat\\work\\board_radio_frame_fixed10\\impl\\pnr\\project.fs",
+  "sha256": "b0165ba813e79261b1df3466595b2b6dc8ebb831cadb7fe8412a78505a678d98",
+  "command": [
+    "D:\\Program\\Gowin\\Gowin_V1.9.12.01_x64\\Programmer\\bin\\programmer_cli.exe",
+    "--device",
+    "GW5AT-60B",
+    "--operation_index",
+    "2",
+    "--cable-index",
+    "4",
+    "--channel",
+    "0",
+    "--frequency",
+    "2.5MHz",
+    "--fsFile",
+    "C:\\Users\\Const\\Documents\\Codex\\2026-08-28\\new-chat\\work\\board_radio_frame_fixed10\\impl\\pnr\\project.fs"
+  ],
+  "returncode": 0
+}

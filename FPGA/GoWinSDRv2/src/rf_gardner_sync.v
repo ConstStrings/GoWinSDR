@@ -3,9 +3,9 @@
 module gardner_sync #(
     parameter [31:0] SAMPLE_RATE = 32'd30720000,
     parameter [31:0] SYMBOL_RATE = 32'd7680000,
-    // 同一 AD9361 时钟域的本机回环不需要频率跟踪；保持标称 wn 可避免
-    // 由未锁定 TED 误差引起的采样率漂移。外部异步发射机可置为 1。
-    parameter          TIMING_TRACK_ENABLE = 1'b0
+    // Timing phase must be acquired even with a shared TX/RX clock.
+    // Disable only for fixed-rate diagnostic comparisons.
+    parameter          TIMING_TRACK_ENABLE = 1'b1
 )
 (
     input wire          clk         ,  //500kHz
@@ -15,6 +15,8 @@ module gardner_sync #(
     
     output wire         sync_out_I  ,
     output wire         sync_out_Q  ,
+    output wire signed [19:0] sync_sample_I,
+    output wire signed [19:0] sync_sample_Q,
     output wire         sync_flag      //最佳抽样判决时刻标志
 );
     // 先扩展到 64 bit，避免 SYMBOL_RATE << 16 在 32 bit 中溢出。
@@ -30,18 +32,18 @@ module gardner_sync #(
     wire [15:0]         wn          ;  //通过环路滤波器后的误差数据
     wire                nco_strobe_flag;
     wire                ted_strobe_flag;
-    // MULT_1716 具有输入、输出寄存器，且 I_y/Q_y 另有一级输出寄存器。
-    // NCO 的 uk/strobe 到插值结果可供 TED 使用共有 3 拍流水线延迟。
-    reg [2:0]           strobe_delay;
+    // Two cascaded multipliers (2 cycles each) plus output register.
+    // The TED strobe must follow the same five-cycle path as I_y/Q_y.
+    reg [4:0]           strobe_delay;
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n)
-            strobe_delay <= 3'b000;
+            strobe_delay <= 5'b00000;
         else
-            strobe_delay <= {strobe_delay[1:0], nco_strobe_flag};
+            strobe_delay <= {strobe_delay[3:0], nco_strobe_flag};
     end
 
-    assign ted_strobe_flag = strobe_delay[2];
+    assign ted_strobe_flag = strobe_delay[4];
     
     
     //内插滤波器
@@ -61,9 +63,8 @@ module gardner_sync #(
     //gardner定时误差检测，包含环路滤波器
     gardner_ted #(
         .WN_NOMINAL     (NCO_WN_NOMINAL),
-        // 当前插值器/误差量纲下，2^-14 的微分校正适合 2--8 倍采样；
-        // 远小于旧实现的 2^-8，避免低过采样时 wn 一次更新跳变过大。
-        .LOOP_GAIN_SHIFT    (14),
+        // PI gains verified by the 4-samples/symbol digital regressions.
+        .LOOP_GAIN_SHIFT    (8),
         .TIMING_TRACK_ENABLE(TIMING_TRACK_ENABLE)
     ) gardner_ted_inst
     (
@@ -74,13 +75,15 @@ module gardner_sync #(
         .interpolate_Q      (Q_y            ),  //从插值滤波器来的Q路数据
 
         .sync_out_I         (sync_out_I     ),  //同步后的I路数据
-        .sync_out_Q         (sync_out_Q     ),  //同步后的I路数据
+        .sync_out_Q         (sync_out_Q     ),
+        .sync_sample_I      (sync_sample_I  ),
+        .sync_sample_Q      (sync_sample_Q  ),
         .sync_flag          (sync_flag      ),  //同步标志，代表最佳判决点已到来,用于后续数据抽样
         .wn                 (wn             )   //通过环路滤波器后的误差数据
     );
     
     //nco模块
-    nco nco_inst
+    nco #(.WN_NOMINAL(NCO_WN_NOMINAL)) nco_inst
     (
         .clk            (clk        ),
         .rst_n          (rst_n      ),

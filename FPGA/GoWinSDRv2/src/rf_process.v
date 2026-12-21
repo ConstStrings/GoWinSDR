@@ -4,8 +4,14 @@
     // 1: insert a carrier when the TX byte FIFO is empty.
     // 0: transmit only queued data (burst mode).
     parameter                           IDLE_CARRIER_ENABLE = 1'b1,
-    // 1: bypass the RRC output and feed DQPSK I/Q directly to the DAC FIFO.
-    parameter                           RRC_BYPASS_ENABLE = 1'b1
+    // 0: 4-sps TX zero-stuffed RRC + RX matched RRC; 1: rectangular bypass.
+    parameter                           RRC_BYPASS_ENABLE = 1'b0,
+    parameter                           TIMING_TRACK_ENABLE = 1'b1,
+    parameter                           DIFFERENTIAL_IQ_ENABLE = 1'b1,
+    // Enable the Type-II carrier loop by default; 0 bypasses it.
+    parameter                           COSTAS_ENABLE = 1'b1,
+    // Training before a burst lets timing settle before the sync word.
+    parameter integer                   TX_TRAINING_SYMBOLS = 128
 )(
     input                               sys_clk                    ,
     input                               rst_n                      ,
@@ -37,7 +43,7 @@
 );
 
 // ============================================================
-// TX Path: Byte-clock CDC FIFO -> Byte Hold -> DQPSK Encoder -> RRC Filter -> FIFO -> DAC
+// TX Path: Byte CDC FIFO -> DQPSK -> Symbol FIFO -> zero stuffing/RRC -> DAC
 //
 // Flow control / backpressure:
 //   ETH FIFO empty  -> encoder enters carrier mode (intentional idle)
@@ -82,6 +88,7 @@ wire       tx_byte_fifo_empty;
 wire       tx_byte_fifo_full;
 reg        tx_byte_fifo_rd_en;
 reg        tx_byte_fifo_fetch;
+reg        tx_byte_fifo_read_wait;
 
 assign tx_data_ready = !tx_byte_fifo_full;
 
@@ -113,12 +120,37 @@ wire               tx_data_valid_dqpsk;
 // carrier insertion even before the byte is loaded into tx_byte_hold.
 wire tx_data_pending;
 wire allow_carrier;
+reg tx_burst_active;
+reg [15:0] training_left;
+reg [7:0] training_prbs;
+wire training_active = (training_left != 0);
 
 assign tx_data_pending = tx_byte_held || tx_byte_prefetch_valid ||
-                          tx_byte_fifo_fetch || !tx_byte_fifo_empty;
+                          tx_byte_fifo_fetch || tx_byte_fifo_read_wait || !tx_byte_fifo_empty;
 assign allow_carrier   = IDLE_CARRIER_ENABLE && !tx_data_pending &&
-                         dac_fifo_low && !stall_pipeline;
-assign qpsk_byte_done  = tx_byte_held && qpsk_ready;
+                         !training_active && dac_fifo_low && !stall_pipeline;
+assign qpsk_byte_done  = tx_byte_held && !training_active && qpsk_ready;
+
+always @(posedge bb_symbol_clk or negedge rst_n) begin
+    if (!rst_n) begin
+        tx_burst_active <= 1'b0;
+        training_left <= 0;
+        training_prbs <= 8'hA7;
+    end else if (!tx_burst_active && tx_data_pending) begin
+        tx_burst_active <= 1'b1;
+        training_left <= TX_TRAINING_SYMBOLS;
+        training_prbs <= 8'hA7;
+    end else if (training_active) begin
+        if (!stall_pipeline) begin
+            training_left <= training_left - 1'b1;
+            if(qpsk_ready)
+                training_prbs <= {training_prbs[6:0],
+                    training_prbs[7]^training_prbs[5]^training_prbs[4]^training_prbs[3]};
+        end
+    end else if (!tx_data_pending) begin
+        tx_burst_active <= 1'b0;
+    end
+end
 
 always @(posedge bb_symbol_clk or negedge rst_n) begin
     if (!rst_n) begin
@@ -128,8 +160,11 @@ always @(posedge bb_symbol_clk or negedge rst_n) begin
         tx_byte_prefetch_valid <= 1'b0;
         tx_byte_fifo_rd_en     <= 1'b0;
         tx_byte_fifo_fetch     <= 1'b0;
+        tx_byte_fifo_read_wait <= 1'b0;
     end else begin
         tx_byte_fifo_rd_en <= 1'b0;
+        tx_byte_fifo_fetch <= tx_byte_fifo_read_wait;
+        tx_byte_fifo_read_wait <= 1'b0;
 
         if (tx_byte_fifo_fetch) begin
             // Complete a FIFO read.  A byte arriving on the final symbol
@@ -153,27 +188,33 @@ always @(posedge bb_symbol_clk or negedge rst_n) begin
         end
 
         // Keep one byte queued while the current byte is being modulated.
-        if (!tx_byte_fifo_fetch && !tx_byte_prefetch_valid &&
+        if (!tx_byte_fifo_fetch && !tx_byte_fifo_read_wait && !tx_byte_prefetch_valid &&
             !tx_byte_fifo_empty) begin
             tx_byte_fifo_rd_en <= 1'b1;
-            tx_byte_fifo_fetch <= 1'b1;
+            // Registered RdEn is accepted on the NEXT edge; registered Q
+            // can only be consumed one further edge later (FWFT=false).
+            tx_byte_fifo_read_wait <= 1'b1;
         end
     end
 end
 
-assign tx_data_valid_dqpsk = tx_byte_held;
+assign tx_data_valid_dqpsk = tx_byte_held || training_active;
 
 rf_dqpsk_encoder #(
     .SAMPLE_RATE (SAMPLE_RATE),
-    .SYMBOL_RATE (SYMBOL_RATE)
+    .SYMBOL_RATE (SYMBOL_RATE),
+    .IDLE_PRBS_ENABLE(!RRC_BYPASS_ENABLE)
 ) u_rf_dqpsk_encoder (
     .bb_symbol_clk (bb_symbol_clk),
     .rst_n         (rst_n),
-    .tx_data_in    (tx_byte_hold),
+    // Repeated 01 dibits become a narrow tone after pulse shaping and give
+    // timing recovery little useful training. Use byte-held PRBS with RRC.
+    .tx_data_in    (training_active ? (RRC_BYPASS_ENABLE ? 8'h55 : training_prbs) : tx_byte_hold),
     .tx_data_valid (tx_data_valid_dqpsk),
     .qpsk_ready    (qpsk_ready),
     .tx_fifo_ready (1'b1),
     .stall         (stall_pipeline),
+    .carrier_valid (allow_carrier),
     .qpsk_i_out    (qpsk_i_out),
     .qpsk_q_out    (qpsk_q_out)
 );
@@ -182,46 +223,21 @@ rf_dqpsk_encoder #(
 // Valid in: data has priority; carrier is inserted only during true idle and
 // while the DAC FIFO remains below its low-watermark threshold.
 wire fir_valid_in;
-assign fir_valid_in = (tx_data_valid_dqpsk || allow_carrier) && !stall_pipeline;
+// Encoder constellation and output registers delay I/Q by two clocks.
+// Delay valid identically, including the final two symbols of a burst.
+reg [1:0] encoder_valid_pipe;
+always @(posedge bb_symbol_clk or negedge rst_n) begin
+    if (!rst_n) encoder_valid_pipe <= 2'b00;
+    else encoder_valid_pipe <= {encoder_valid_pipe[0],
+                               (tx_data_valid_dqpsk || allow_carrier) && !stall_pipeline};
+end
+assign fir_valid_in = encoder_valid_pipe[1];
 
-wire signed [26:0] fir_data_tx_i;
-wire               fir_valid_tx_i;
-wire signed [26:0] fir_data_tx_q;
-wire               fir_valid_tx_q;
-
-RRC_FIR_Filter_Top RRC_FIR_Filter_TX_i(
-    .clk         (bb_symbol_clk),
-    .rstn        (rst_n),
-    .fir_rfi_o   (),
-    .fir_valid_i (fir_valid_in),
-    .fir_sync_i  (1'b1),
-    .fir_data_i  (qpsk_i_out),
-    .fir_valid_o (fir_valid_tx_i),
-    .fir_sync_o  (),
-    .fir_data_o  (fir_data_tx_i)
-);
-
-RRC_FIR_Filter_Top RRC_FIR_Filter_TX_q(
-    .clk         (bb_symbol_clk),
-    .rstn        (rst_n),
-    .fir_rfi_o   (),
-    .fir_valid_i (fir_valid_in),
-    .fir_sync_i  (1'b1),
-    .fir_data_i  (qpsk_q_out),
-    .fir_valid_o (fir_valid_tx_q),
-    .fir_sync_o  (),
-    .fir_data_o  (fir_data_tx_q)
-);
-
-// --- Select RRC output or direct DQPSK I/Q for the DAC FIFO ---
-wire signed [11:0] dac_i_12b;
-wire signed [11:0] dac_q_12b;
-wire               tx_sample_valid;
-
-assign dac_i_12b       = RRC_BYPASS_ENABLE ? qpsk_i_out : fir_data_tx_i[23:12];
-assign dac_q_12b       = RRC_BYPASS_ENABLE ? qpsk_q_out : fir_data_tx_q[23:12];
-assign tx_sample_valid = RRC_BYPASS_ENABLE ? fir_valid_in :
-                         (fir_valid_tx_i && fir_valid_tx_q);
+// Cross clock domains as SYMBOLS, before pulse shaping.
+// The sample-domain FIR below consumes one symbol followed by three zeros.
+wire signed [11:0] dac_i_12b = qpsk_i_out;
+wire signed [11:0] dac_q_12b = qpsk_q_out;
+wire tx_sample_valid = fir_valid_in;
 
 // --- RF TX FIFOs (symbol rate -> sample rate crossing) ---
 wire        fifo_wr_en;
@@ -234,10 +250,17 @@ wire        fifo_q_empty;
 wire        fifo_i_full;
 wire        fifo_q_full;
 
-assign fifo_wr_en = tx_sample_valid && !stall_pipeline;
+// Almost-full stops NEW symbols. In-flight output registers must drain.
+assign fifo_wr_en = tx_sample_valid && !fifo_i_full && !fifo_q_full;
 
 // Read side: FIFO words are QPSK symbols.  A symbol is held for BB_SYMBOL_DIV sample_clk periods. 
 localparam integer BB_SYMBOL_DIV = SAMPLE_RATE / SYMBOL_RATE;
+// synthesis translate_off
+initial begin
+    if(!RRC_BYPASS_ENABLE && (SAMPLE_RATE != 4*SYMBOL_RATE))
+        $fatal(1,"RRC coefficients require exactly four samples per symbol");
+end
+// synthesis translate_on
 localparam [1:0] DAC_TX_IDLE      = 2'd0;
 localparam [1:0] DAC_TX_READ_WAIT = 2'd1;
 localparam [1:0] DAC_TX_LOAD      = 2'd2;
@@ -325,9 +348,26 @@ end
 
 // The FIFO output holds its previous word while Empty=1.  Do not resend
 // that stale I/Q word during an idle interval; drive the DAC input to zero.
-assign dac_data_out_i1 = dac_valid_reg ? dac_i_reg : 12'd0;
-assign dac_data_out_q1 = dac_valid_reg ? dac_q_reg : 12'd0;
-assign dac_out_valid   = dac_valid_reg;
+wire tx_rrc_clipped_i, tx_rrc_clipped_q;
+generate if(!RRC_BYPASS_ENABLE) begin : g_tx_rrc
+    // A LOAD consumes the registered FIFO word ONCE. Repeating that word
+    // four times before filtering would add an unwanted boxcar response.
+    wire impulse_valid = (dac_tx_state == DAC_TX_LOAD);
+    wire vi,vq;
+    rf_rrc_filter fir_i(.clk(sample_clk),.rst_n(rst_n),
+        .valid_in(impulse_valid),.data_in(fifo_i_dout),
+        .data_out(dac_data_out_i1),.valid_out(vi),.clipped(tx_rrc_clipped_i));
+    rf_rrc_filter fir_q(.clk(sample_clk),.rst_n(rst_n),
+        .valid_in(impulse_valid),.data_in(fifo_q_dout),
+        .data_out(dac_data_out_q1),.valid_out(vq),.clipped(tx_rrc_clipped_q));
+    assign dac_out_valid = vi && vq;
+end else begin : g_tx_rectangular
+    assign dac_data_out_i1 = dac_valid_reg ? dac_i_reg : 12'd0;
+    assign dac_data_out_q1 = dac_valid_reg ? dac_q_reg : 12'd0;
+    assign dac_out_valid = dac_valid_reg;
+    assign tx_rrc_clipped_i=0;
+    assign tx_rrc_clipped_q=0;
+end endgenerate
 
 fifo_rf fifo_rf_tx_i(
     .Data         (dac_i_12b),
@@ -359,37 +399,60 @@ fifo_rf fifo_rf_tx_q(
 // RX Path: ADC -> Costas -> Gardner timing recovery -> DQPSK decoder
 // ============================================================
 
-// RRC is bypassed on RX during bring-up; Costas operates directly on ADC I/Q.
+// Matched filter uses the same symmetric RRC at the ADC sample rate.
 wire [11:0] rrc_out_i_adc;
 wire [11:0] rrc_out_q_adc;
-assign rrc_out_i_adc = adc_data_in_i1;
-assign rrc_out_q_adc = adc_data_in_q1;
+wire rrc_rx_valid, rx_rrc_clipped_i, rx_rrc_clipped_q;
+generate if(!RRC_BYPASS_ENABLE) begin : g_rx_rrc
+    wire vi,vq;
+    rf_rrc_filter fir_i(.clk(sample_clk),.rst_n(rst_n),
+        .valid_in(adc_in_valid),.data_in(adc_data_in_i1),
+        .data_out(rrc_out_i_adc),.valid_out(vi),.clipped(rx_rrc_clipped_i));
+    rf_rrc_filter fir_q(.clk(sample_clk),.rst_n(rst_n),
+        .valid_in(adc_in_valid),.data_in(adc_data_in_q1),
+        .data_out(rrc_out_q_adc),.valid_out(vq),.clipped(rx_rrc_clipped_q));
+    assign rrc_rx_valid=vi && vq;
+end else begin : g_rx_no_rrc
+    assign rrc_out_i_adc = adc_data_in_i1;
+    assign rrc_out_q_adc = adc_data_in_q1;
+    assign rrc_rx_valid = adc_in_valid;
+    assign rx_rrc_clipped_i=0;
+    assign rx_rrc_clipped_q=0;
+end endgenerate
 
 wire signed [11:0] costas_out_i_dbg;
 wire signed [11:0] costas_out_q_dbg;
 
-assign costas_out_i_dbg = rrc_out_i_adc;
-assign costas_out_q_dbg = rrc_out_q_adc;
-
-// costas costas_u0 (
-//     .rst_n      (rst_n        ),
-//     .sample_clk (sample_clk   ),
-//     .sample_i1  (rrc_out_i_adc),
-//     .sample_q1  (rrc_out_q_adc),
-//     .data_out_i (costas_out_i_dbg ),
-//     .data_out_q (costas_out_q_dbg )
-// );
+wire [31:0] costas_phase_dbg;
+wire signed [31:0] costas_frequency_dbg;
+wire signed [13:0] costas_error_dbg;
+generate if(COSTAS_ENABLE) begin : g_costas
+    costas costas_u0 (
+        .rst_n(rst_n), .sample_clk(sample_clk), .sample_valid(rrc_rx_valid),
+        .sample_i1(rrc_out_i_adc), .sample_q1(rrc_out_q_adc),
+        .data_out_i(costas_out_i_dbg), .data_out_q(costas_out_q_dbg),
+        .data_valid(), .phase_dbg(costas_phase_dbg),
+        .frequency_dbg(costas_frequency_dbg), .error_dbg(costas_error_dbg)
+    );
+end else begin : g_no_costas
+    assign costas_out_i_dbg = rrc_out_i_adc;
+    assign costas_out_q_dbg = rrc_out_q_adc;
+    assign costas_phase_dbg = 0;
+    assign costas_frequency_dbg = 0;
+    assign costas_error_dbg = 0;
+end endgenerate
 
 // // Gardner Timing Synchronization
 (* keep = "true" *) wire gardner_sync_I;
 (* keep = "true" *) wire gardner_sync_Q;
 (* keep = "true" *) wire gardner_sync_flag;
+wire signed [19:0] gardner_sample_i, gardner_sample_q;
 
 gardner_sync #(
     .SAMPLE_RATE          (SAMPLE_RATE),
     .SYMBOL_RATE          (SYMBOL_RATE),
-    // TX/RX 均由本机 AD9361 同一采样时钟驱动，固定在自动计算的标称步进。
-    .TIMING_TRACK_ENABLE  (1'b0)
+    // Shared clocks remove rate offset, not propagation/filter phase delay.
+    .TIMING_TRACK_ENABLE  (TIMING_TRACK_ENABLE)
 ) gardner_sync_u0 (
     .clk(sample_clk),
     .rst_n(rst_n),
@@ -397,6 +460,8 @@ gardner_sync #(
     .data_in_Q(costas_out_q_dbg),
     .sync_out_I(gardner_sync_I),
     .sync_out_Q(gardner_sync_Q),
+    .sync_sample_I(gardner_sample_i),
+    .sync_sample_Q(gardner_sample_q),
     .sync_flag(gardner_sync_flag)
 );
 
@@ -406,10 +471,21 @@ wire signed [11:0] dqpsk_rx_q;
 wire [7:0]         dqpsk_rx_data;
 wire               dqpsk_rx_data_valid;
 
-assign dqpsk_rx_i = gardner_sync_I ? 12'sd1 : -12'sd1;
-assign dqpsk_rx_q = gardner_sync_Q ? 12'sd1 : -12'sd1;
+// Preserve amplitude for differential phase detection. Hard slicing before
+// differentiation loses phase information near I/Q axes. The interpolator
+// has three fractional bits; saturate rather than wrap on overshoot.
+function signed [11:0] sample_to_adc_width;
+    input signed [19:0] sample_value;
+    begin
+        if (sample_value > 20'sd16376) sample_to_adc_width = 12'sd2047;
+        else if (sample_value < -20'sd16384) sample_to_adc_width = -12'sd2048;
+        else sample_to_adc_width = sample_value[14:3];
+    end
+endfunction
+assign dqpsk_rx_i = sample_to_adc_width(gardner_sample_i);
+assign dqpsk_rx_q = sample_to_adc_width(gardner_sample_q);
 
-rf_dqpsk_decoder u_rf_dqpsk_decoder (
+rf_dqpsk_decoder #(.DIFFERENTIAL_IQ_ENABLE(DIFFERENTIAL_IQ_ENABLE)) u_rf_dqpsk_decoder (
     .bb_symbol_clk (sample_clk),
     .rst_n         (rst_n),
     .symbol_sync   (1'b0),

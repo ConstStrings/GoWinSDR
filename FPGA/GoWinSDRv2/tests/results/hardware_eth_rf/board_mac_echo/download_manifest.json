@@ -1,0 +1,20 @@
+{
+  "bitstream": "C:\\Users\\Const\\Documents\\Codex\\2026-08-28\\new-chat\\work\\board_mac_echo\\impl\\pnr\\project.fs",
+  "sha256": "ad9a6d8ad53628f46cd64c96fabed5bffae749eabb033e4db15d9fee16afae57",
+  "command": [
+    "D:\\Program\\Gowin\\Gowin_V1.9.12.01_x64\\Programmer\\bin\\programmer_cli.exe",
+    "--device",
+    "GW5AT-60B",
+    "--operation_index",
+    "2",
+    "--cable-index",
+    "4",
+    "--channel",
+    "0",
+    "--frequency",
+    "2.5MHz",
+    "--fsFile",
+    "C:\\Users\\Const\\Documents\\Codex\\2026-08-28\\new-chat\\work\\board_mac_echo\\impl\\pnr\\project.fs"
+  ],
+  "returncode": 0
+}

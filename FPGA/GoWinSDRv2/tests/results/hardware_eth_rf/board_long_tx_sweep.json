@@ -1,0 +1,35 @@
+{
+  "seconds": 73.0943557999999,
+  "received": 36162,
+  "first_sequence": 80361,
+  "last_sequence": 772466,
+  "sequence_gaps": 655944,
+  "bad_samples": [],
+  "mib_s": 0.6945067893626278,
+  "steps": {
+    "24": {
+      "received": 34,
+      "gaps_before": 25995,
+      "first_t": 0.39436550000391435,
+      "last_t": 69.61025840000366
+    },
+    "0": {
+      "received": 21473,
+      "gaps_before": 601662,
+      "first_t": 61.07745419999992,
+      "last_t": 63.22441880000406
+    },
+    "8": {
+      "received": 10422,
+      "gaps_before": 11043,
+      "first_t": 63.224443999999494,
+      "last_t": 65.37090680000256
+    },
+    "16": {
+      "received": 4233,
+      "gaps_before": 17244,
+      "first_t": 65.37232380000205,
+      "last_t": 67.51881229999708
+    }
+  }
+}

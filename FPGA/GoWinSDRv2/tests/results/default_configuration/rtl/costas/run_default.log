@@ -1,0 +1,35 @@
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/regression/xsim_script.tcl
+# xsim {regression} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+CARRIER amp=128 phase=0 cfo=0 estimate=0.118637 rms_deg=0.158034
+CARRIER amp=128 phase=45 cfo=0 estimate=-1.139507 rms_deg=0.158712
+CARRIER amp=128 phase=75 cfo=1000 estimate=1000.083919 rms_deg=0.222720
+CARRIER amp=128 phase=-75 cfo=-1000 estimate=-1000.120470 rms_deg=0.228727
+CARRIER amp=128 phase=30 cfo=10000 estimate=9999.958877 rms_deg=0.241413
+CARRIER amp=128 phase=-30 cfo=-10000 estimate=-9999.965821 rms_deg=0.242691
+CARRIER amp=128 phase=15 cfo=30000 estimate=30000.081709 rms_deg=0.245371
+CARRIER amp=512 phase=0 cfo=0 estimate=0.116257 rms_deg=0.040025
+CARRIER amp=512 phase=45 cfo=0 estimate=-0.686813 rms_deg=0.039731
+CARRIER amp=512 phase=75 cfo=1000 estimate=1000.020663 rms_deg=0.113860
+CARRIER amp=512 phase=-75 cfo=-1000 estimate=-999.988411 rms_deg=0.115155
+CARRIER amp=512 phase=30 cfo=10000 estimate=9999.951515 rms_deg=0.109860
+CARRIER amp=512 phase=-30 cfo=-10000 estimate=-9999.939909 rms_deg=0.110426
+CARRIER amp=512 phase=15 cfo=30000 estimate=30000.000408 rms_deg=0.175292
+CARRIER amp=1200 phase=0 cfo=0 estimate=0.115597 rms_deg=0.016802
+CARRIER amp=1200 phase=45 cfo=0 estimate=-0.335590 rms_deg=0.023124
+CARRIER amp=1200 phase=75 cfo=1000 estimate=999.997464 rms_deg=0.104666
+CARRIER amp=1200 phase=-75 cfo=-1000 estimate=-999.985870 rms_deg=0.104487
+CARRIER amp=1200 phase=30 cfo=10000 estimate=9999.893840 rms_deg=0.098698
+CARRIER amp=1200 phase=-30 cfo=-10000 estimate=-9999.969563 rms_deg=0.098625
+CARRIER amp=1200 phase=15 cfo=30000 estimate=30000.000076 rms_deg=0.167583
+PASS Costas LUT, 49 detector corners, mixer, anti-windup, reset/valid and 21 carrier cases
+$finish called at time : 6301140 ns : File "C:/Users/Const/Documents/Codex/2026-08-28/new-chat/work/default_full_regressions/costas/tb_costas.sv" Line 108
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Dec 21 11:16:58 2026...

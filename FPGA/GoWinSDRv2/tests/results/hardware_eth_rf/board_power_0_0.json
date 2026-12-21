@@ -1,0 +1,78 @@
+{
+  "bytes": 1048576,
+  "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+  "received": [
+    {
+      "t": 1.1374783999999636,
+      "name": "board_test_payload.bin",
+      "bytes": 1048576,
+      "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+    }
+  ],
+  "hash_match": true,
+  "timed_out": false,
+  "elapsed": 1.1432328000009875,
+  "end_to_end_mbit_s": 7.337620124258816,
+  "retransmissions": 2,
+  "credit_timeouts": 0,
+  "credits_received": 5751,
+  "application_crc_errors": 0,
+  "finished": [
+    {
+      "ok": true,
+      "message": "接收完成",
+      "t": 1.1369833999997354
+    },
+    {
+      "ok": true,
+      "message": "发送完成",
+      "t": 1.1398492000007536
+    }
+  ],
+  "logs": [
+    {
+      "t": 0.028865799999039154,
+      "message": "文件接收已启用"
+    },
+    {
+      "t": 0.0005087000026833266,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin (1048576 字节)"
+    },
+    {
+      "t": 0.0005654999986290932,
+      "message": "-> [UDP发送 文件头] (SEQ=233294614)"
+    },
+    {
+      "t": 0.0009663000018917955,
+      "message": "[UDP 文件] (SEQ=233294614) 开始接收: board_test_payload.bin (1048576 字节)"
+    },
+    {
+      "t": 0.0012152999988757074,
+      "message": "-> [UDP发送 文件头] 完成"
+    },
+    {
+      "t": 0.0014586000033887103,
+      "message": "-> [UDP SR 发送] 文件数据 (从 SEQ=233294615 开始)..."
+    },
+    {
+      "t": 1.1368459000004805,
+      "message": "[UDP 文件] 接收完毕: board_test_payload.bin"
+    },
+    {
+      "t": 1.1396581000008155,
+      "message": "-> [UDP SR 流] (Prefix 0x02) 发送完成；重传尝试 2 次，CRED 超时 0 次。"
+    },
+    {
+      "t": 1.139893999999913,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin 完成, 耗时: 1.14 秒, 速度: 7.02 Mbps (1048576 字节)"
+    },
+    {
+      "t": 1.6456806999995024,
+      "message": "UDP 监听已停止"
+    }
+  ],
+  "forced_final_ack_drops": 0,
+  "final_ack_recovered_after_completion": false,
+  "source_file": "board_power_0_0.json",
+  "raw_result_sha256": "97212867c495003548e6db140604004070b4ccbe27fc7056a08bf8d761acf86e"
+}

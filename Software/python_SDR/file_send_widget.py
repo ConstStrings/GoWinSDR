@@ -103,7 +103,7 @@ class FileSendWidget(QWidget):
         info_layout.addStretch()
 
         # 实时速率
-        self.lbl_speed = QLabel("速率: -- MB/s")
+        self.lbl_speed = QLabel("速率: -- Mbps")
         self.lbl_speed.setStyleSheet("color: #0066cc; font-weight: bold;")
         info_layout.addWidget(self.lbl_speed)
 
@@ -197,7 +197,7 @@ class FileSendWidget(QWidget):
         self.progress_group.setVisible(True)
         self.progress_bar.setValue(0)
         self.lbl_progress_info.setText("正在发送...")
-        self.lbl_speed.setText("速率: -- MB/s")
+        self.lbl_speed.setText("速率: -- Mbps")
         self.lbl_time_remaining.setText("预计剩余: 计算中...")
         self.btn_send.setEnabled(False)
 
@@ -260,6 +260,6 @@ class FileSendWidget(QWidget):
         self.progress_bar.setValue(0)
         self.lbl_progress_info.setText("准备发送...")
         self.lbl_progress_info.setStyleSheet("color: #555;")
-        self.lbl_speed.setText("速率: -- MB/s")
+        self.lbl_speed.setText("速率: -- Mbps")
         self.lbl_time_remaining.setText("预计剩余: --")
     # === 结束新增 ===

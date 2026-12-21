@@ -53,6 +53,28 @@ wire [14:0] data_in_Q = {data_in_Q_12[11:0],3'b000};
     wire [32:0] mult_result_f1_1_Q      ;  //f1参与的第一个乘法器结果，计算Q路数据
     wire [32:0] mult_result_f1_2_Q      ;  //f1参与的第二个乘法器结果，计算Q路数据
     wire [32:0] mult_result_f2_1_Q      ;  //f2参与的第一个乘法器结果，计算Q路数据
+
+    // Each Gowin multiplier has two registered stages. Align f2*mu and
+    // f3 with the four-cycle f1*mu*mu path; the second multiply must use
+    // the SAME mu as the first. Mixing samples corrupts symbol decisions.
+    reg [15:0] uk_d1, uk_d2;
+    reg [32:0] f2_i_d1, f2_i_d2, f2_q_d1, f2_q_d2;
+    reg [16:0] f3_i_d1, f3_i_d2, f3_i_d3, f3_i_d4;
+    reg [16:0] f3_q_d1, f3_q_d2, f3_q_d3, f3_q_d4;
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            uk_d1<=0; uk_d2<=0;
+            f2_i_d1<=0; f2_i_d2<=0; f2_q_d1<=0; f2_q_d2<=0;
+            f3_i_d1<=0; f3_i_d2<=0; f3_i_d3<=0; f3_i_d4<=0;
+            f3_q_d1<=0; f3_q_d2<=0; f3_q_d3<=0; f3_q_d4<=0;
+        end else begin
+            uk_d1<=uk; uk_d2<=uk_d1;
+            f2_i_d1<=mult_result_f2_1_I; f2_i_d2<=f2_i_d1;
+            f2_q_d1<=mult_result_f2_1_Q; f2_q_d2<=f2_q_d1;
+            f3_i_d1<=f3_I; f3_i_d2<=f3_i_d1; f3_i_d3<=f3_i_d2; f3_i_d4<=f3_i_d3;
+            f3_q_d1<=f3_Q; f3_q_d2<=f3_q_d1; f3_q_d3<=f3_q_d2; f3_q_d4<=f3_q_d3;
+        end
+    end
     
     
     //对输入数据以及中间变量进行打拍
@@ -109,7 +131,7 @@ wire [14:0] data_in_Q = {data_in_Q_12[11:0],3'b000};
     Gowin_MULT_1716  mult_interploate_f1_2_I(
         .dout(mult_result_f1_2_I),  // output [32:0] dout
         .a(mult_result_f1_1_I[31:15]), // input [16:0] a
-        .b(uk),                     // input [15:0] b
+        .b(uk_d2),                  // same mu, delayed by first multiplier
         .clk(clk),                  // input clk
         .ce(1'b1),                  // input ce
         .reset(~rst_n)              // input reset
@@ -146,7 +168,7 @@ wire [14:0] data_in_Q = {data_in_Q_12[11:0],3'b000};
     Gowin_MULT_1716  mult_interploate_f1_2_Q(
         .dout(mult_result_f1_2_Q),  // output [32:0] dout
         .a(mult_result_f1_1_Q[31:15]), // input [16:0] a
-        .b(uk),                     // input [15:0] b
+        .b(uk_d2),                  // same mu, delayed by first multiplier
         .clk(clk),                  // input clk
         .ce(1'b1),                  // input ce
         .reset(~rst_n)              // input reset
@@ -170,8 +192,8 @@ wire [14:0] data_in_Q = {data_in_Q_12[11:0],3'b000};
             I_y_temp <= 20'b0;
             Q_y_temp <= 20'b0;
         end else begin
-            I_y_temp <= {{2{mult_result_f1_2_I[32]}}, mult_result_f1_2_I[32:15]} + {{2{mult_result_f2_1_I[32]}}, mult_result_f2_1_I[32:15]} + {{3{f3_I[16]}}, f3_I};
-            Q_y_temp <= {{2{mult_result_f1_2_Q[32]}}, mult_result_f1_2_Q[32:15]} + {{2{mult_result_f2_1_Q[32]}}, mult_result_f2_1_Q[32:15]} + {{3{f3_Q[16]}}, f3_Q};
+            I_y_temp <= {{2{mult_result_f1_2_I[32]}}, mult_result_f1_2_I[32:15]} + {{2{f2_i_d2[32]}}, f2_i_d2[32:15]} + {{3{f3_i_d4[16]}}, f3_i_d4};
+            Q_y_temp <= {{2{mult_result_f1_2_Q[32]}}, mult_result_f1_2_Q[32:15]} + {{2{f2_q_d2[32]}}, f2_q_d2[32:15]} + {{3{f3_q_d4[16]}}, f3_q_d4};
         end
     end
     
@@ -183,4 +205,4 @@ wire [14:0] data_in_Q = {data_in_Q_12[11:0],3'b000};
 
 
 
-endmodule 
+endmodule

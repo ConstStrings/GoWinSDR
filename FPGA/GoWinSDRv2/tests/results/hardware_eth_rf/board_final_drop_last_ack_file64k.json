@@ -1,0 +1,90 @@
+{
+  "bytes": 65536,
+  "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7",
+  "received": [
+    {
+      "t": 0.11501979999593459,
+      "name": "board_test_payload.bin",
+      "bytes": 65536,
+      "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7"
+    }
+  ],
+  "hash_match": true,
+  "timed_out": false,
+  "elapsed": 0.1717140999971889,
+  "end_to_end_mbit_s": 3.0532612057401405,
+  "retransmissions": 7,
+  "credit_timeouts": 0,
+  "credits_received": 965,
+  "application_crc_errors": 3,
+  "finished": [
+    {
+      "ok": true,
+      "message": "接收完成",
+      "t": 0.11499660000117728
+    },
+    {
+      "ok": true,
+      "message": "发送完成",
+      "t": 0.17089319999649888
+    }
+  ],
+  "logs": [
+    {
+      "t": 0.02419959999679122,
+      "message": "文件接收已启用"
+    },
+    {
+      "t": 0.0005187999995541759,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin (65536 字节)"
+    },
+    {
+      "t": 0.0005802000014227815,
+      "message": "-> [UDP发送 文件头] (SEQ=451598329)"
+    },
+    {
+      "t": 0.0010477999967406504,
+      "message": "[UDP 文件] (SEQ=451598329) 开始接收: board_test_payload.bin (65536 字节)"
+    },
+    {
+      "t": 0.0014918999950168654,
+      "message": "-> [UDP发送 文件头] 完成"
+    },
+    {
+      "t": 0.001712799996312242,
+      "message": "-> [UDP SR 发送] 文件数据 (从 SEQ=451598330 开始)..."
+    },
+    {
+      "t": 0.03046899999753805,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.03883569999743486,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.04083410000021104,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.11498120000032941,
+      "message": "[UDP 文件] 接收完毕: board_test_payload.bin"
+    },
+    {
+      "t": 0.17068869999638991,
+      "message": "-> [UDP SR 流] (Prefix 0x02) 发送完成；重传尝试 7 次，CRED 超时 0 次。"
+    },
+    {
+      "t": 0.17093210000166437,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin 完成, 耗时: 0.17 秒, 速度: 2.94 Mbps (65536 字节)"
+    },
+    {
+      "t": 0.6772951999955694,
+      "message": "UDP 监听已停止"
+    }
+  ],
+  "forced_final_ack_drops": 1,
+  "final_ack_recovered_after_completion": true,
+  "source_file": "board_final_drop_last_ack_file64k.json",
+  "raw_result_sha256": "23bd1f2111630481a365a7bd874311bb3f52b4d642690f94092946f0b0f5d925"
+}

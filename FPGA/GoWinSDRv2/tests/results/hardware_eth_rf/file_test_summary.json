@@ -1,0 +1,1165 @@
+[
+  {
+    "bytes": 65536,
+    "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7",
+    "received": [
+      {
+        "t": 0.3912918000060017,
+        "name": "board_test_payload.bin",
+        "bytes": 65536,
+        "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.39344510000228183,
+    "end_to_end_mbit_s": 1.3325569437691798,
+    "retransmissions": 36,
+    "credit_timeouts": 0,
+    "credits_received": 1264,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.3912525000050664
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.39188560000184225
+      }
+    ],
+    "source_file": "board_final_att20_file64k.json",
+    "raw_result_sha256": "d5cdad28f4ff263d80dae504a8665a65ff90f360363e67c8b3e8fbc80c3e58a5"
+  },
+  {
+    "bytes": 65536,
+    "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7",
+    "received": [
+      {
+        "t": 0.21884819999831961,
+        "name": "board_test_payload.bin",
+        "bytes": 65536,
+        "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.22482409999793163,
+    "end_to_end_mbit_s": 2.331991988424833,
+    "retransmissions": 22,
+    "credit_timeouts": 0,
+    "credits_received": 1062,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.21878280000237282
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.2193829999960144
+      }
+    ],
+    "source_file": "board_final_att10_file64k.json",
+    "raw_result_sha256": "bd963ccb30ce41b8961cbbebad6e63c637cd8631cc3d2aeda90198cde2ddec9f"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 4.274928899998486,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 4.279782499994326,
+    "end_to_end_mbit_s": 1.9600547457753101,
+    "retransmissions": 627,
+    "credit_timeouts": 0,
+    "credits_received": 10688,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 4.274672699997609
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 4.276004399995145
+      }
+    ],
+    "source_file": "board_final_att0_file1m.json",
+    "raw_result_sha256": "ac337414fc488eae2967a6110e2217194ac1a794909f366b2612a416aa120fda"
+  },
+  {
+    "bytes": 65536,
+    "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7",
+    "received": [
+      {
+        "t": 0.11501979999593459,
+        "name": "board_test_payload.bin",
+        "bytes": 65536,
+        "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.1717140999971889,
+    "end_to_end_mbit_s": 3.0532612057401405,
+    "retransmissions": 7,
+    "credit_timeouts": 0,
+    "credits_received": 965,
+    "application_crc_errors": 3,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.11499660000117728
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.17089319999649888
+      }
+    ],
+    "forced_final_ack_drops": 1,
+    "final_ack_recovered_after_completion": true,
+    "source_file": "board_final_drop_last_ack_file64k.json",
+    "raw_result_sha256": "23bd1f2111630481a365a7bd874311bb3f52b4d642690f94092946f0b0f5d925"
+  },
+  {
+    "bytes": 262144,
+    "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+    "received": [
+      {
+        "t": 0.620170700000017,
+        "name": "board_test_payload.bin",
+        "bytes": 262144,
+        "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.6220297000036226,
+    "end_to_end_mbit_s": 3.3714660248341626,
+    "retransmissions": 54,
+    "credit_timeouts": 0,
+    "credits_received": 2317,
+    "application_crc_errors": 30,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.6200632000036421
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.6207584000003408
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_rf_freq2410_att10_file256k.json",
+    "raw_result_sha256": "d6ca9a33c27c6a7b6716e6c9fb184c3c1ec998b6d029f0866a9c184d3c1a6933"
+  },
+  {
+    "bytes": 262144,
+    "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+    "received": [],
+    "hash_match": false,
+    "timed_out": false,
+    "elapsed": 0.13730450000002747,
+    "end_to_end_mbit_s": null,
+    "retransmissions": 0,
+    "credit_timeouts": 0,
+    "credits_received": 668,
+    "application_crc_errors": 2,
+    "finished": [
+      {
+        "ok": false,
+        "message": "文件头发送失败",
+        "t": 0.13251879999734228
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_rf_freq2450_att10_file256k.json",
+    "raw_result_sha256": "cc5578a2c27e3377d726448d30541b304bb5ec464c74a9e625d65141c062b55c"
+  },
+  {
+    "bytes": 262144,
+    "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+    "received": [],
+    "hash_match": false,
+    "timed_out": false,
+    "elapsed": 0.14053299999795854,
+    "end_to_end_mbit_s": null,
+    "retransmissions": 0,
+    "credit_timeouts": 0,
+    "credits_received": 671,
+    "application_crc_errors": 2,
+    "finished": [
+      {
+        "ok": false,
+        "message": "文件头发送失败",
+        "t": 0.13499189999856753
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_rf_freq2470_att10_file256k.json",
+    "raw_result_sha256": "a4ee1d365605da0145bff8dc9c4e266bb60670cc35d108867e516d8c17a6eb79"
+  },
+  {
+    "bytes": 65536,
+    "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7",
+    "received": [],
+    "hash_match": false,
+    "timed_out": false,
+    "elapsed": 0.1372756999990088,
+    "end_to_end_mbit_s": null,
+    "retransmissions": 0,
+    "credit_timeouts": 0,
+    "credits_received": 666,
+    "application_crc_errors": 4,
+    "finished": [
+      {
+        "ok": false,
+        "message": "文件头发送失败",
+        "t": 0.13446709999698214
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_rf2470_settled_file64k.json",
+    "raw_result_sha256": "39c1f7e047eacace3e91691a53da4adcfcbfbd07cdfaf55c254fc54a29a029de"
+  },
+  {
+    "bytes": 65536,
+    "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7",
+    "received": [
+      {
+        "t": 0.058470299998589326,
+        "name": "board_test_payload.bin",
+        "bytes": 65536,
+        "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.062440900001092814,
+    "end_to_end_mbit_s": 8.396547775429633,
+    "retransmissions": 0,
+    "credit_timeouts": 0,
+    "credits_received": 829,
+    "application_crc_errors": 0,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.0584069999968051
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.058968899997125845
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_rf2470_reloaded_file64k.json",
+    "raw_result_sha256": "adc15eaaaca12a74a6c66551bd95bc9f16ee6d92d27d217f8e58e20dfcdba050"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 3.02087699999538,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 3.024041299999226,
+    "end_to_end_mbit_s": 2.773972696736036,
+    "retransmissions": 387,
+    "credit_timeouts": 0,
+    "credits_received": 8763,
+    "application_crc_errors": 223,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 3.0205625999951735
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 3.022366899996996
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "radio_reset_requested": false,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_frame10_2470_file1m.json",
+    "raw_result_sha256": "bc0ab6734070576129145903a6906e3e3ca5ce987e2545551d2f63e5fddfb03b"
+  },
+  {
+    "bytes": 262144,
+    "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+    "received": [
+      {
+        "t": 1.2524816000004648,
+        "name": "board_test_payload.bin",
+        "bytes": 262144,
+        "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 1.2584170999980415,
+    "end_to_end_mbit_s": 1.6664999228024349,
+    "retransmissions": 170,
+    "credit_timeouts": 0,
+    "credits_received": 3283,
+    "application_crc_errors": 115,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 1.2523866999981692
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 1.253245899999456
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "radio_reset_requested": false,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_frame10_2450_file256k.json",
+    "raw_result_sha256": "7682684aed578840335903abbea02c234d6d7af9c7aab9a3aeca14d0e3703de4"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [],
+    "hash_match": false,
+    "timed_out": false,
+    "elapsed": 0.5197636000011698,
+    "end_to_end_mbit_s": null,
+    "retransmissions": 65,
+    "credit_timeouts": 0,
+    "credits_received": 1290,
+    "application_crc_errors": 59,
+    "finished": [
+      {
+        "ok": false,
+        "message": "数据发送失败",
+        "t": 0.5183087000041269
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "radio_reset_requested": false,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_bypass_2450_file1m.json",
+    "raw_result_sha256": "8e9fdd1c93fb6c308e946a63cf12fcbf8bbd45a998c38237ac02d1b2c59e0279"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 1.963000200004899,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 1.9673270999992383,
+    "end_to_end_mbit_s": 4.263962002050015,
+    "retransmissions": 20,
+    "credit_timeouts": 0,
+    "credits_received": 6627,
+    "application_crc_errors": 14,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 1.9626825000013923
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 1.9649821999992128
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "radio_reset_requested": false,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_bypass_2470_file1m.json",
+    "raw_result_sha256": "22d3487424235a62c842d6c9fb36114658603ed6dcd54b6d50b06b0bfa84119d"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 1.7827318999989075,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 1.786624300002586,
+    "end_to_end_mbit_s": 4.695227754367752,
+    "retransmissions": 69,
+    "credit_timeouts": 0,
+    "credits_received": 6553,
+    "application_crc_errors": 36,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 1.7823654000021634
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 1.7843651000002865
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "radio_reset_requested": false,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_full_2470_file1m.json",
+    "raw_result_sha256": "2a5f9d03f9bef48a069d45bb58c4e8cd2ef2a3a8e9a695f1d831bdabb6dcea72"
+  },
+  {
+    "bytes": 262144,
+    "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+    "received": [
+      {
+        "t": 0.9228663000030792,
+        "name": "board_test_payload.bin",
+        "bytes": 262144,
+        "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.9245844000033685,
+    "end_to_end_mbit_s": 2.2682104521689523,
+    "retransmissions": 73,
+    "credit_timeouts": 0,
+    "credits_received": 2689,
+    "application_crc_errors": 39,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.922780300003069
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.9235375999996904
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "radio_reset_requested": false,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_full_rxfreq_plus10k_file256k.json",
+    "raw_result_sha256": "03c7ed431805c04e6a8a40b20fe66c15186982e741c7d4ff85f622186068a44a"
+  },
+  {
+    "bytes": 262144,
+    "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+    "received": [
+      {
+        "t": 0.7217645999990054,
+        "name": "board_test_payload.bin",
+        "bytes": 262144,
+        "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.7231766000040807,
+    "end_to_end_mbit_s": 2.8999168391070262,
+    "retransmissions": 57,
+    "credit_timeouts": 0,
+    "credits_received": 2413,
+    "application_crc_errors": 33,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.7216659000041545
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.723024400002032
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "radio_reset_requested": false,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_full_rxfreq_minus10k_file256k.json",
+    "raw_result_sha256": "aea30ae93a2880fc2f412aa8dd38976514259d51227d6f614c110c63339da20a"
+  },
+  {
+    "bytes": 65537,
+    "sha256": "ff126add55d194a1d5fa6c6bad8b9580e5bb5aaf41bf9ffa04c17953cad8fdbf",
+    "received": [
+      {
+        "t": 0.11287029999948572,
+        "name": "board_test_payload.bin",
+        "bytes": 65537,
+        "sha256": "ff126add55d194a1d5fa6c6bad8b9580e5bb5aaf41bf9ffa04c17953cad8fdbf"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.17346910000196658,
+    "end_to_end_mbit_s": 3.0224172489167014,
+    "retransmissions": 2,
+    "credit_timeouts": 0,
+    "credits_received": 963,
+    "application_crc_errors": 1,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.11280599999736296
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.16907530000025872
+      }
+    ],
+    "forced_final_ack_drops": 1,
+    "radio_reset_requested": false,
+    "final_ack_recovered_after_completion": true,
+    "source_file": "board_full_2470_odd_finalack.json",
+    "raw_result_sha256": "2d26d4bdf4f0388fc5e026723bbf522185274762d54fb40c3fb73635d4ff2cab"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 3.327337999995507,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 3.334199199998693,
+    "end_to_end_mbit_s": 2.51592886231971,
+    "retransmissions": 256,
+    "credit_timeouts": 0,
+    "credits_received": 8633,
+    "application_crc_errors": 179,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 3.3270071000006283
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 3.3287908999991487
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_clock16_full_file1m.json",
+    "raw_result_sha256": "bdc9f70a8efd1a5f1325d8e45ba5ff3176ea563d583479454f595daa8813daa9"
+  },
+  {
+    "bytes": 65537,
+    "sha256": "ff126add55d194a1d5fa6c6bad8b9580e5bb5aaf41bf9ffa04c17953cad8fdbf",
+    "received": [
+      {
+        "t": 0.4630018999960157,
+        "name": "board_test_payload.bin",
+        "bytes": 65537,
+        "sha256": "ff126add55d194a1d5fa6c6bad8b9580e5bb5aaf41bf9ffa04c17953cad8fdbf"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.4668848999936017,
+    "end_to_end_mbit_s": 1.1229662814265038,
+    "retransmissions": 39,
+    "credit_timeouts": 0,
+    "credits_received": 1354,
+    "application_crc_errors": 26,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.46294679999846267
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.46430149999650894
+      }
+    ],
+    "forced_final_ack_drops": 1,
+    "final_ack_recovered_after_completion": true,
+    "source_file": "board_clock16_full_odd_ack.json",
+    "raw_result_sha256": "bd426e8c686abc4d130664878635d14efcd41735dc3ea3eb89fa4929c32abc02"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 2.3776163999937125,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 2.3843318999934127,
+    "end_to_end_mbit_s": 3.5182216033024494,
+    "retransmissions": 232,
+    "credit_timeouts": 0,
+    "credits_received": 7645,
+    "application_crc_errors": 124,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 2.3772020999967935
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 2.379679599995143
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_clock16_att0_file1m.json",
+    "raw_result_sha256": "63f743f3441a71d6752d59b9a7856c08a978e69bbf369dbeb223a9feb478c1ea"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 1.1374783999999636,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 1.1432328000009875,
+    "end_to_end_mbit_s": 7.337620124258816,
+    "retransmissions": 2,
+    "credit_timeouts": 0,
+    "credits_received": 5751,
+    "application_crc_errors": 0,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 1.1369833999997354
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 1.1398492000007536
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_power_0_0.json",
+    "raw_result_sha256": "97212867c495003548e6db140604004070b4ccbe27fc7056a08bf8d761acf86e"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 1.526068999999552,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 1.529263999997056,
+    "end_to_end_mbit_s": 5.485389049906457,
+    "retransmissions": 69,
+    "credit_timeouts": 0,
+    "credits_received": 6338,
+    "application_crc_errors": 31,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 1.5256996999960393
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 1.5280349999957252
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_power_0_1.json",
+    "raw_result_sha256": "d5f325d7a6af4984850ab5a582fbef2716babd5eca7f6a61d06606c08aefecce"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [],
+    "hash_match": false,
+    "timed_out": false,
+    "elapsed": 5.1328481000018655,
+    "end_to_end_mbit_s": null,
+    "retransmissions": 336,
+    "credit_timeouts": 0,
+    "credits_received": 10309,
+    "application_crc_errors": 224,
+    "finished": [
+      {
+        "ok": false,
+        "message": "数据发送失败",
+        "t": 5.1316703999982565
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_power_10000_0.json",
+    "raw_result_sha256": "fd9bacc2a3b23c51ef74414a7b72a9d9c90070217782852a5c5641ea8bb2efc8"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 6.115216099999088,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 6.177750200004084,
+    "end_to_end_mbit_s": 1.357874263027737,
+    "retransmissions": 550,
+    "credit_timeouts": 0,
+    "credits_received": 12311,
+    "application_crc_errors": 337,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 6.114857200002007
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 6.172919100004947
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_power_10000_1.json",
+    "raw_result_sha256": "1fb3263ebf8602302ed4a5f8cb340818f377369626039036da8c8e8ed53d1d74"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 4.822613900003489,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 4.829921100004867,
+    "end_to_end_mbit_s": 1.7368002139810415,
+    "retransmissions": 359,
+    "credit_timeouts": 0,
+    "credits_received": 10385,
+    "application_crc_errors": 236,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 4.822220900001412
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 4.82449859999906
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_power_20000_0.json",
+    "raw_result_sha256": "c1d04861e33d92dff643e1c437c872df42089e393077b3ee3cbe851004b966bf"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 3.4396940999940853,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 3.444100199994864,
+    "end_to_end_mbit_s": 2.4356457457342584,
+    "retransmissions": 183,
+    "credit_timeouts": 0,
+    "credits_received": 8544,
+    "application_crc_errors": 124,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 3.4391866000005393
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 3.4420350000000326
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_power_20000_1.json",
+    "raw_result_sha256": "c546f613eb6261b1f4bb17d9ce3aecdeb2cdc6bb64d07725adfb8f9f08320b02"
+  },
+  {
+    "bytes": 262144,
+    "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+    "received": [
+      {
+        "t": 1.5538058999999862,
+        "name": "board_test_payload.bin",
+        "bytes": 262144,
+        "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 1.5601300000000151,
+    "end_to_end_mbit_s": 1.3442161871125993,
+    "retransmissions": 230,
+    "credit_timeouts": 0,
+    "credits_received": 3783,
+    "application_crc_errors": 144,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 1.5536879
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 1.5546890999999619
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_postpower_oldcol11_file256k.json",
+    "raw_result_sha256": "8b93e714accc98ff34aa647feb471abe38f7bc128f86acd17c86c74fd65a3d8b"
+  },
+  {
+    "bytes": 262144,
+    "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+    "received": [
+      {
+        "t": 0.1433170999999902,
+        "name": "board_test_payload.bin",
+        "bytes": 262144,
+        "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.14446729999997387,
+    "end_to_end_mbit_s": 14.516447666706439,
+    "retransmissions": 0,
+    "credit_timeouts": 0,
+    "credits_received": 1756,
+    "application_crc_errors": 0,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.14323509999996986
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.14432929999998123
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_fixed_ddr_file256k.json",
+    "raw_result_sha256": "c0d3c2344871693907a01cbe0a97d4aacdb45ae8a2952f9f57e1c6436436abce"
+  },
+  {
+    "bytes": 1048576,
+    "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+    "received": [
+      {
+        "t": 0.6131943999999976,
+        "name": "board_test_payload.bin",
+        "bytes": 1048576,
+        "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.6166309999999839,
+    "end_to_end_mbit_s": 13.603934930290917,
+    "retransmissions": 1,
+    "credit_timeouts": 0,
+    "credits_received": 5474,
+    "application_crc_errors": 1,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.6128423999999768
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.615092699999991
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_fixed_ddr_file1m.json",
+    "raw_result_sha256": "222d9ecf281e542ea5c2cf3b084385770e361edbb12c8980e3ef5e8f23d38300"
+  },
+  {
+    "bytes": 41943040,
+    "sha256": "19abcb6e0d9a733148bb492d2a666e87e28eb4b9651180688a4f109500001286",
+    "received": [
+      {
+        "t": 24.313913800000023,
+        "name": "board_test_payload.bin",
+        "bytes": 41943040,
+        "sha256": "19abcb6e0d9a733148bb492d2a666e87e28eb4b9651180688a4f109500001286"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 24.35413600000004,
+    "end_to_end_mbit_s": 13.777713978438795,
+    "retransmissions": 52,
+    "credit_timeouts": 0,
+    "credits_received": 202426,
+    "application_crc_errors": 24,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 24.303179200000045
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 24.349907099999996
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_fixed_ddr_file40m.json",
+    "raw_result_sha256": "9df5e912e4e73aef85e7afbb45d559e0b32cbfcdffbacfa9ffd840a679ee64b7"
+  },
+  {
+    "bytes": 65537,
+    "sha256": "ff126add55d194a1d5fa6c6bad8b9580e5bb5aaf41bf9ffa04c17953cad8fdbf",
+    "received": [
+      {
+        "t": 0.03679640000007112,
+        "name": "board_test_payload.bin",
+        "bytes": 65537,
+        "sha256": "ff126add55d194a1d5fa6c6bad8b9580e5bb5aaf41bf9ffa04c17953cad8fdbf"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.09758199999998851,
+    "end_to_end_mbit_s": 5.372876145191344,
+    "retransmissions": 1,
+    "credit_timeouts": 0,
+    "credits_received": 903,
+    "application_crc_errors": 0,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.03675480000003972
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.09208399999999983
+      }
+    ],
+    "forced_final_ack_drops": 1,
+    "final_ack_recovered_after_completion": true,
+    "source_file": "board_fixed_ddr_odd_ack.json",
+    "raw_result_sha256": "ab9c72b2aa045baea20b856c407e06cff5848a5ce21eac04be84ce8a63d039b9"
+  },
+  {
+    "bytes": 262144,
+    "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+    "received": [
+      {
+        "t": 0.14293759999986833,
+        "name": "board_test_payload.bin",
+        "bytes": 262144,
+        "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.1454458999999133,
+    "end_to_end_mbit_s": 14.418777016067486,
+    "retransmissions": 0,
+    "credit_timeouts": 0,
+    "credits_received": 1784,
+    "application_crc_errors": 0,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.1428545999999642
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.1439608999999109
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_fixed_ddr_freq2410.json",
+    "raw_result_sha256": "bf075eb28edcd2463908b1ae4379e2c7fb5cf1c31a43352a64e8f07b3b7ce597"
+  },
+  {
+    "bytes": 262144,
+    "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+    "received": [
+      {
+        "t": 0.14303879999988567,
+        "name": "board_test_payload.bin",
+        "bytes": 262144,
+        "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.14449819999981628,
+    "end_to_end_mbit_s": 14.513343418829207,
+    "retransmissions": 0,
+    "credit_timeouts": 0,
+    "credits_received": 1785,
+    "application_crc_errors": 0,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.14295739999988655
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.1437661999998454
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_fixed_ddr_freq2450.json",
+    "raw_result_sha256": "71678a82b0d1f1871f1c7aca09d2a533bb3a5e25c7ff66f2ce0a7f0c8a2678c9"
+  },
+  {
+    "bytes": 262144,
+    "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef",
+    "received": [
+      {
+        "t": 0.14312050000012277,
+        "name": "board_test_payload.bin",
+        "bytes": 262144,
+        "sha256": "2d8bcd1b0cf88592e978bc8e08526efa5347eab051c14f694c8a319a2922c2ef"
+      }
+    ],
+    "hash_match": true,
+    "timed_out": false,
+    "elapsed": 0.143939600000067,
+    "end_to_end_mbit_s": 14.569666721312437,
+    "retransmissions": 0,
+    "credit_timeouts": 0,
+    "credits_received": 1766,
+    "application_crc_errors": 0,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 0.1430518000001939
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 0.1437246000000414
+      }
+    ],
+    "forced_final_ack_drops": 0,
+    "final_ack_recovered_after_completion": false,
+    "source_file": "board_fixed_ddr_freq2470.json",
+    "raw_result_sha256": "f38a986ec80598f017c67139901825cdad554f98571956c7bc4484ed9d12db79"
+  }
+]

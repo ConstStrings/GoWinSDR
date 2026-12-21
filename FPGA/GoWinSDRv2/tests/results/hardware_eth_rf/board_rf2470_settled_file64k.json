@@ -1,0 +1,98 @@
+{
+  "bytes": 65536,
+  "sha256": "8a9047e143b129928c92dbb25d48123f2c36fc4876fd37d9c28222aad29d4cc7",
+  "received": [],
+  "hash_match": false,
+  "timed_out": false,
+  "elapsed": 0.1372756999990088,
+  "end_to_end_mbit_s": null,
+  "retransmissions": 0,
+  "credit_timeouts": 0,
+  "credits_received": 666,
+  "application_crc_errors": 4,
+  "finished": [
+    {
+      "ok": false,
+      "message": "文件头发送失败",
+      "t": 0.13446709999698214
+    }
+  ],
+  "logs": [
+    {
+      "t": 0.024784300003375392,
+      "message": "文件接收已启用"
+    },
+    {
+      "t": 0.0005885999999009073,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin (65536 字节)"
+    },
+    {
+      "t": 0.0006388999972841702,
+      "message": "-> [UDP发送 文件头] (SEQ=561148526)"
+    },
+    {
+      "t": 0.02518699999927776,
+      "message": "[UDP 重试] 包 561148526 (Prefix 0x0f) 未收到 ACK (1/8)"
+    },
+    {
+      "t": 0.025716299998748582,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.04024629999912577,
+      "message": "[UDP 重试] 包 561148526 (Prefix 0x0f) 未收到 ACK (2/8)"
+    },
+    {
+      "t": 0.05581220000021858,
+      "message": "[UDP 重试] 包 561148526 (Prefix 0x0f) 未收到 ACK (3/8)"
+    },
+    {
+      "t": 0.07186169999476988,
+      "message": "[UDP 重试] 包 561148526 (Prefix 0x0f) 未收到 ACK (4/8)"
+    },
+    {
+      "t": 0.07221709999430459,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.08734289999847533,
+      "message": "[UDP 重试] 包 561148526 (Prefix 0x0f) 未收到 ACK (5/8)"
+    },
+    {
+      "t": 0.08767229999648407,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.10340239999641199,
+      "message": "[UDP 重试] 包 561148526 (Prefix 0x0f) 未收到 ACK (6/8)"
+    },
+    {
+      "t": 0.10367269999551354,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.11893289999716217,
+      "message": "[UDP 重试] 包 561148526 (Prefix 0x0f) 未收到 ACK (7/8)"
+    },
+    {
+      "t": 0.1343840999979875,
+      "message": "[UDP 重试] 包 561148526 (Prefix 0x0f) 未收到 ACK (8/8)"
+    },
+    {
+      "t": 0.1344435999999405,
+      "message": "包 561148526 (Prefix 0x0f) 发送失败 8 次,已放弃"
+    },
+    {
+      "t": 0.13445510000019567,
+      "message": "文件头发送失败,未收到 ACK"
+    },
+    {
+      "t": 0.6423040999943623,
+      "message": "UDP 监听已停止"
+    }
+  ],
+  "forced_final_ack_drops": 0,
+  "final_ack_recovered_after_completion": false,
+  "source_file": "board_rf2470_settled_file64k.json",
+  "raw_result_sha256": "39c1f7e047eacace3e91691a53da4adcfcbfbd07cdfaf55c254fc54a29a029de"
+}

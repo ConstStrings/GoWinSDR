@@ -1,0 +1,46 @@
+{
+  "built_at_utc": "2026-12-21T08:38:10.792975+00:00",
+  "executable": "GoWinSDR.exe",
+  "size_bytes": 89622619,
+  "sha256": "8adc7bcae1e70e0f7f8052d5942cb3a5853b48a21d33ce5b473e65967f3fe9ce",
+  "python": "3.13.12",
+  "packages": {
+    "pyinstaller": "6.21.0",
+    "PyQt6": "6.11.0",
+    "numpy": "2.4.4",
+    "pyserial": "3.5",
+    "sounddevice": "0.5.6",
+    "opencv-python": "4.13.0.90"
+  },
+  "spec": "Software/python_SDR/main.spec",
+  "spec_sha256": "7c9e18b74c20c6f557fa2aa66e92cf97a9264c2d3aa8c39ea494dc2c68e4b7da",
+  "entry_source_sha256": "313bc23b3f27380609f19ad3fa15fded0d24c97c4c355f860f0a6eb00b8999e4",
+  "embedded_modules_match_source": true,
+  "source_sha256": {
+    "Software/python_SDR/ad9363_config.py": "bab1cd4a8bc7d9cc84df142efb7cd5bc7e2339c3ca566139479c3babe1e90e0a",
+    "Software/python_SDR/audio_stream_worker.py": "d64b598819cfdda6096ea07de99f6cd602cbd0f66a563658be69b3a521c56482",
+    "Software/python_SDR/audio_worker.py": "1252ac9790cb48e43c4c09959da653254ef71c01fb26b0cf5a0e999233271398",
+    "Software/python_SDR/camera_worker.py": "ffccafc715a7281edf461e93bf1a641491e6b8e7a5644a4f1e04da867bf5c084",
+    "Software/python_SDR/config_widget.py": "4b76fedb63278b5638c47630903b4e67e65996555f08deff340cb23db05a350b",
+    "Software/python_SDR/ethernet_widget.py": "ed517fac090b64aedc9b57760e39816a25de424c0d91ce99adaa3b2d6d17c6f4",
+    "Software/python_SDR/ethernet_worker.py": "7ff56ef57c524ff783a3051ef46f28e01d3332203b9e376598d8dc3de97b0afc",
+    "Software/python_SDR/file_receive_widget.py": "70aade786417e05583749442740ef292b22be9c4afc9326ee429b18380dbbe11",
+    "Software/python_SDR/file_send_widget.py": "0350dea530f20531b8cb72a49f31e8c77e09a981f81e0ec615202a0e6172faa7",
+    "Software/python_SDR/iot_widget.py": "a86a46e7e553a2f7fd384bcaee1c8bcf76c8f078d37e8b66cc3e3028eea3be97",
+    "Software/python_SDR/log_widget.py": "b714d9567b0dd116a920b0e284c3a56d39f9e1c93851341223aa83998cc2a52d",
+    "Software/python_SDR/main_window.py": "f8d8b2c060c0b1464f684535baade565a3a73ec9559a83123af41f378f733b61",
+    "Software/python_SDR/params_widget.py": "9355a4cd71064379c67033058d642949ff35aaa15deb928e2f3185157cb92168",
+    "Software/python_SDR/realtime_audio_widget.py": "8aac87df6d2ff0019f4c4b1260f3aa7e9effc32f06de0f3986bd81aa90becf7e",
+    "Software/python_SDR/realtime_video_widget.py": "4678083e50b1565bac08fa2bbfd0c1067959a28bdef87aa8fecd57f29fbd5ccf",
+    "Software/python_SDR/serial_worker.py": "aef422e7e9083e91dd087b36ac7b2e26a8c2d9fcb4e5c2d13f7e3996434e4c44",
+    "Software/python_SDR/temperature_fan_widget.py": "3ef26bf909208dfc56f6d44bf7aa5bcb1bc5c08eab556ef27f85b1f2b4820a87",
+    "Software/python_SDR/text_audio_widget.py": "c88fefb6f99532cb3e1c64230972e2f23e3b308d0633b8e541dd446c2483c13c",
+    "Software/python_SDR/video_widget.py": "01f248b9cb10d45c19191bef372add08672fb1bacf3bd66c22163d9fbaa5a1c2",
+    "Software/python_SDR/waveform_widget.py": "dd4ccad0d0b333a53d40ae5f9ff12f6587ce3a4e887cb8f395284e933aa7daca"
+  },
+  "verification": [
+    "13 host tests passed: 11 protocol/display and 2 mocked audio tests",
+    "Embedded local modules verified against source",
+    "Updated audio GUI capture supplied by user: TX/RX waveforms and playback enabled; audible playback not confirmed. File/video captures precede audio callback update."
+  ]
+}

@@ -1,0 +1,129 @@
+[
+  {
+    "hash_match": true,
+    "elapsed": 1.1432328000009875,
+    "end_to_end_mbit_s": 7.337620124258816,
+    "retransmissions": 2,
+    "credit_timeouts": 0,
+    "application_crc_errors": 0,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 1.1369833999997354
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 1.1398492000007536
+      }
+    ],
+    "attenuation_mdB": 0,
+    "repeat": 0
+  },
+  {
+    "hash_match": true,
+    "elapsed": 1.529263999997056,
+    "end_to_end_mbit_s": 5.485389049906457,
+    "retransmissions": 69,
+    "credit_timeouts": 0,
+    "application_crc_errors": 31,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 1.5256996999960393
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 1.5280349999957252
+      }
+    ],
+    "attenuation_mdB": 0,
+    "repeat": 1
+  },
+  {
+    "hash_match": false,
+    "elapsed": 5.1328481000018655,
+    "end_to_end_mbit_s": null,
+    "retransmissions": 336,
+    "credit_timeouts": 0,
+    "application_crc_errors": 224,
+    "finished": [
+      {
+        "ok": false,
+        "message": "数据发送失败",
+        "t": 5.1316703999982565
+      }
+    ],
+    "attenuation_mdB": 10000,
+    "repeat": 0
+  },
+  {
+    "hash_match": true,
+    "elapsed": 6.177750200004084,
+    "end_to_end_mbit_s": 1.357874263027737,
+    "retransmissions": 550,
+    "credit_timeouts": 0,
+    "application_crc_errors": 337,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 6.114857200002007
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 6.172919100004947
+      }
+    ],
+    "attenuation_mdB": 10000,
+    "repeat": 1
+  },
+  {
+    "hash_match": true,
+    "elapsed": 4.829921100004867,
+    "end_to_end_mbit_s": 1.7368002139810415,
+    "retransmissions": 359,
+    "credit_timeouts": 0,
+    "application_crc_errors": 236,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 4.822220900001412
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 4.82449859999906
+      }
+    ],
+    "attenuation_mdB": 20000,
+    "repeat": 0
+  },
+  {
+    "hash_match": true,
+    "elapsed": 3.444100199994864,
+    "end_to_end_mbit_s": 2.4356457457342584,
+    "retransmissions": 183,
+    "credit_timeouts": 0,
+    "application_crc_errors": 124,
+    "finished": [
+      {
+        "ok": true,
+        "message": "接收完成",
+        "t": 3.4391866000005393
+      },
+      {
+        "ok": true,
+        "message": "发送完成",
+        "t": 3.4420350000000326
+      }
+    ],
+    "attenuation_mdB": 20000,
+    "repeat": 1
+  }
+]

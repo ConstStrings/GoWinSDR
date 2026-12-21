@@ -1,0 +1,78 @@
+{
+  "bytes": 65537,
+  "sha256": "ff126add55d194a1d5fa6c6bad8b9580e5bb5aaf41bf9ffa04c17953cad8fdbf",
+  "received": [
+    {
+      "t": 0.03679640000007112,
+      "name": "board_test_payload.bin",
+      "bytes": 65537,
+      "sha256": "ff126add55d194a1d5fa6c6bad8b9580e5bb5aaf41bf9ffa04c17953cad8fdbf"
+    }
+  ],
+  "hash_match": true,
+  "timed_out": false,
+  "elapsed": 0.09758199999998851,
+  "end_to_end_mbit_s": 5.372876145191344,
+  "retransmissions": 1,
+  "credit_timeouts": 0,
+  "credits_received": 903,
+  "application_crc_errors": 0,
+  "finished": [
+    {
+      "ok": true,
+      "message": "接收完成",
+      "t": 0.03675480000003972
+    },
+    {
+      "ok": true,
+      "message": "发送完成",
+      "t": 0.09208399999999983
+    }
+  ],
+  "logs": [
+    {
+      "t": 0.013227400000005218,
+      "message": "文件接收已启用"
+    },
+    {
+      "t": 0.00031420000004800386,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin (65537 字节)"
+    },
+    {
+      "t": 0.0003484000000071319,
+      "message": "-> [UDP发送 文件头] (SEQ=557801745)"
+    },
+    {
+      "t": 0.0005745000000842992,
+      "message": "[UDP 文件] (SEQ=557801745) 开始接收: board_test_payload.bin (65537 字节)"
+    },
+    {
+      "t": 0.0007546000000502318,
+      "message": "-> [UDP发送 文件头] 完成"
+    },
+    {
+      "t": 0.0009165000000166401,
+      "message": "-> [UDP SR 发送] 文件数据 (从 SEQ=557801746 开始)..."
+    },
+    {
+      "t": 0.03672010000002501,
+      "message": "[UDP 文件] 接收完毕: board_test_payload.bin"
+    },
+    {
+      "t": 0.0919407000000092,
+      "message": "-> [UDP SR 流] (Prefix 0x02) 发送完成；重传尝试 1 次，CRED 超时 0 次。"
+    },
+    {
+      "t": 0.09211030000005849,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin 完成, 耗时: 0.09 秒, 速度: 5.45 Mbps (65537 字节)"
+    },
+    {
+      "t": 0.6036464000000024,
+      "message": "UDP 监听已停止"
+    }
+  ],
+  "forced_final_ack_drops": 1,
+  "final_ack_recovered_after_completion": true,
+  "source_file": "board_fixed_ddr_odd_ack.json",
+  "raw_result_sha256": "ab9c72b2aa045baea20b856c407e06cff5848a5ce21eac04be84ce8a63d039b9"
+}

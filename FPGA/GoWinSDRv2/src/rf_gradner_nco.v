@@ -1,5 +1,7 @@
 //NCO模块，产生strobe信号和小数间隔
-module nco
+module nco #(
+    parameter [15:0] WN_NOMINAL = 16'h4000
+)
 (
     input wire          clk         ,
     input wire          rst_n       ,
@@ -11,6 +13,9 @@ module nco
     reg [16:0]   nco_reg_eta        ;  //nco寄存器η
     wire         eta_overflow       ;  //nco寄存器η溢出标志
     wire[16:0]   eta_temp           ;  //nco寄存器η的中间计算数据，可能出现负值，出现负值需要进行mod1操作来更新nco寄存器η
+    // Nominal-step reciprocal approximation; keep mu in signed multiplier's
+    // positive Q1.15 range even when tracking temporarily raises wn > 0.5.
+    wire [31:0] mu_nominal = ({15'd0,nco_reg_eta} << 15) / WN_NOMINAL;
 
     always @ (posedge clk or negedge rst_n) begin
         if(rst_n == 1'b0) begin
@@ -25,7 +30,7 @@ module nco
             
             //计算小数间隔
             //μk≈2η(mk) 
-            uk <= {nco_reg_eta[15:0],1'b0};  
+            uk <= (mu_nominal >= 32'd32768) ? 16'h7fff : mu_nominal[15:0];
         end else begin
             strobe_flag <= 1'b0;
             nco_reg_eta <= eta_temp;  //nco寄存器每个时钟周期递减wn
@@ -33,7 +38,7 @@ module nco
         end
     end
     
-    assign eta_temp = nco_reg_eta - {wn[15],wn};
+    assign eta_temp = nco_reg_eta - {1'b0,wn};
     assign eta_overflow = eta_temp[16];  //符号位为1代表出现负值，nco溢出
     
 

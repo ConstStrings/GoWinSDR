@@ -1,0 +1,9 @@
+{
+  "sent": 30000,
+  "received_identical": 30000,
+  "timeouts": 0,
+  "bad_samples": [],
+  "elapsed": 5.308303999998316,
+  "bytes_verified": 18982500,
+  "mib_s": 3.410340235070822
+}

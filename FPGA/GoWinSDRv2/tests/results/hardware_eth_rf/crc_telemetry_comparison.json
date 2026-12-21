@@ -1,0 +1,12 @@
+{
+  "before": {
+    "adjacent_pairs": 2997,
+    "full_frame_crc_low16_matches": 0,
+    "suffix13_crc_low16_matches": 2991
+  },
+  "after": {
+    "adjacent_pairs": 9998,
+    "full_frame_crc_low16_matches": 9979,
+    "suffix13_crc_low16_matches": 0
+  }
+}

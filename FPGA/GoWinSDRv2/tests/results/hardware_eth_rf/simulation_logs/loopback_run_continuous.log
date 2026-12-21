@@ -1,0 +1,14 @@
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/regression/xsim_script.tcl
+# xsim {regression} -testplusarg continuous -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS RF loopback: 3 frames / 3099 payload bytes phase=0
+$finish called at time : 562720 ns : File "C:/Users/Const/Documents/Codex/2026-08-28/new-chat/work/board_ddr_fixed_regressions_v2/loopback/tb_rf_loopback.sv" Line 53
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Dec 21 10:26:11 2026...

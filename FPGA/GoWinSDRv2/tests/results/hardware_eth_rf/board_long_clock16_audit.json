@@ -1,0 +1,9 @@
+{
+  "seconds": 30.000118399999337,
+  "received": 299985,
+  "first_sequence": 116072,
+  "last_sequence": 416056,
+  "sequence_gaps": 0,
+  "bad_samples": [],
+  "mib_s": 14.037328632546432
+}

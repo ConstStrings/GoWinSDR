@@ -48,6 +48,7 @@
         <File path="src/rf_pll/rf_pll.v" type="file.verilog" enable="1"/>
         <File path="src/rf_pll/rf_pll_mod.v" type="file.verilog" enable="1"/>
         <File path="src/rf_process.v" type="file.verilog" enable="1"/>
+        <File path="src/rf_rrc_filter.v" type="file.verilog" enable="1"/>
         <File path="src/top_sdr.v" type="file.verilog" enable="1"/>
         <File path="src/sdr_base.cst" type="file.cst" enable="1"/>
         <File path="src/sdr.sdc" type="file.sdc" enable="1"/>

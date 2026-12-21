@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="640" viewBox="0 0 1400 640">
+  <rect width="1400" height="640" fill="white"/>
+  <g font-family="Microsoft YaHei" fill="#182333" text-anchor="middle">
+    <text x="700" y="38" font-size="25" font-weight="600">GoWinSDRv2 · 接口侧正视 / Interface-side view</text>
+    <rect x="42" y="76" width="1316" height="430" rx="44" fill="#e6e9ed" stroke="#344154" stroke-width="3"/>
+    <g fill="white" stroke="#344154" stroke-width="2">
+      <circle cx="98" cy="132" r="25"/><circle cx="1302" cy="132" r="25"/>
+      <circle cx="98" cy="450" r="25"/><circle cx="1302" cy="450" r="25"/>
+      <rect x="264" y="148" width="270" height="226"/>
+      <rect x="577" y="355" width="51" height="17"/>
+      <rect x="657" y="355" width="51" height="17"/>
+      <rect x="737" y="355" width="51" height="17"/>
+      <rect x="817" y="355" width="51" height="17"/>
+      <rect x="910" y="315" width="155" height="58" rx="20"/>
+      <path d="M742 160 Q725 160 725 177 V245 Q725 263 742 263 H790 L765 160 Z"/>
+      <path d="M781 160 H868 L894 263 H807 Z"/>
+      <path d="M885 160 H972 L998 263 H911 Z"/>
+      <path d="M989 160 H1035 Q1052 160 1052 177 V245 Q1052 263 1035 263 H1015 Z"/>
+    </g>
+    <g font-size="19" font-weight="600">
+      <text x="399" y="414">RJ45</text>
+      <text x="602" y="414">POWER</text><text x="682" y="414">STATUS</text>
+      <text x="762" y="414">RX</text><text x="842" y="414">TX</text>
+      <text x="987" y="414">Type-C</text>
+    </g>
+    <g stroke="#52657c" stroke-width="1.5">
+      <path d="M602 376 V390"/><path d="M682 376 V390"/>
+      <path d="M762 376 V390"/><path d="M842 376 V390"/>
+    </g>
+    <text x="399" y="445" font-size="17">千兆以太网 / UDP 数据</text>
+    <text x="987" y="445" font-size="17">JTAG + UART</text>
+    <text x="889" y="130" font-size="17">散热孔 / Ventilation</text>
+    <text x="700" y="553" font-size="19">面板四个灯窗依次为 POWER、STATUS、RX、TX；ACT 为 RTL 中的独立以太网活动信号。</text>
+    <text x="700" y="589" font-size="17" fill="#536375">功能位置示意，非加工尺寸图；RF/SMA 接口未在本图标注。</text>
+    <text x="700" y="618" font-size="15" fill="#536375">Functional layout only, not a manufacturing drawing. RF/SMA connectors are not shown.</text>
+  </g>
+</svg>

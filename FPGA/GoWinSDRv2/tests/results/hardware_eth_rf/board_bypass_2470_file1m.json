@@ -1,0 +1,135 @@
+{
+  "bytes": 1048576,
+  "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee",
+  "received": [
+    {
+      "t": 1.963000200004899,
+      "name": "board_test_payload.bin",
+      "bytes": 1048576,
+      "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee"
+    }
+  ],
+  "hash_match": true,
+  "timed_out": false,
+  "elapsed": 1.9673270999992383,
+  "end_to_end_mbit_s": 4.263962002050015,
+  "retransmissions": 20,
+  "credit_timeouts": 0,
+  "credits_received": 6627,
+  "application_crc_errors": 14,
+  "finished": [
+    {
+      "ok": true,
+      "message": "接收完成",
+      "t": 1.9626825000013923
+    },
+    {
+      "ok": true,
+      "message": "发送完成",
+      "t": 1.9649821999992128
+    }
+  ],
+  "logs": [
+    {
+      "t": 0.025756800001545344,
+      "message": "文件接收已启用"
+    },
+    {
+      "t": 0.0006282000031205826,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin (1048576 字节)"
+    },
+    {
+      "t": 0.0007138000000850298,
+      "message": "-> [UDP发送 文件头] (SEQ=317052134)"
+    },
+    {
+      "t": 0.0027999000012641773,
+      "message": "[UDP 文件] (SEQ=317052134) 开始接收: board_test_payload.bin (1048576 字节)"
+    },
+    {
+      "t": 0.003250800000387244,
+      "message": "-> [UDP发送 文件头] 完成"
+    },
+    {
+      "t": 0.003769900002225768,
+      "message": "-> [UDP SR 发送] 文件数据 (从 SEQ=317052135 开始)..."
+    },
+    {
+      "t": 0.005167000002984423,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.09747369999968214,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.10239250000449829,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.2251994000034756,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.28675859999930253,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.36029940000298666,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.43488570000045,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.580940500003635,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.5895343000011053,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.7701941000050283,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 0.9389735000004293,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 1.416091700004472,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 1.8949868000054266,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 1.8974175000039395,
+      "message": "[UDP 错误] 收到 CRC 校验失败的包,已丢弃"
+    },
+    {
+      "t": 1.9626344999996945,
+      "message": "[UDP 文件] 接收完毕: board_test_payload.bin"
+    },
+    {
+      "t": 1.964742500000284,
+      "message": "-> [UDP SR 流] (Prefix 0x02) 发送完成；重传尝试 20 次，CRED 超时 0 次。"
+    },
+    {
+      "t": 1.9650137000062387,
+      "message": "-> [UDP发送 文件]: board_test_payload.bin 完成, 耗时: 1.96 秒, 速度: 4.07 Mbps (1048576 字节)"
+    },
+    {
+      "t": 2.4718283000038355,
+      "message": "UDP 监听已停止"
+    }
+  ],
+  "forced_final_ack_drops": 0,
+  "radio_reset_requested": false,
+  "final_ack_recovered_after_completion": false,
+  "source_file": "board_bypass_2470_file1m.json",
+  "raw_result_sha256": "22d3487424235a62c842d6c9fb36114658603ed6dcd54b6d50b06b0bfa84119d"
+}
