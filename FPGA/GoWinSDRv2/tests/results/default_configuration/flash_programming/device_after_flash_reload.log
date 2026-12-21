@@ -1,0 +1,9 @@
+ Target Cable: USB Debugger A/0/None/null@2.5MHz
+ Target Device: GW5AT-60B(0x0001481B)
+ Operation "Read Device Codes" for device#1...
+ ID Code is: 0x0001481B
+ User Code is: 0x00002F36
+ Status Code is: 0x70026020
+ Finished.
+ Cost 0.1 second(s)
+  

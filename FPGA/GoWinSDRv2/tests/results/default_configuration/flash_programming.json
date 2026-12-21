@@ -1,0 +1,62 @@
+{
+  "recorded_at_utc": "2026-12-21T11:45:31.402219+00:00",
+  "programmer": "Gowin Programmer V1.9.12.01",
+  "device": "GW5AT-60B",
+  "device_id": "0x0001481B",
+  "cable_index": 4,
+  "channel": 0,
+  "flash_id_detected": "0xEF4017",
+  "bitstream": "FPGA/GoWinSDRv2/bitstream/GoWinSDRv2.fs",
+  "bitstream_sha256": "5c5506772133fb9b4d58c788d03067a6f1ae97bdea7431fb718468a683954019",
+  "operation_index": 54,
+  "operation": "exFlash Erase,Program,Verify Arora V",
+  "program_and_readback_verify_passed": true,
+  "reloaded_from_flash": true,
+  "reload_operation_index": 1,
+  "user_code_before": "0x0000FA1F",
+  "user_code_after_flash_reload": "0x00002F36",
+  "status_after_flash_reload": "0x70026020",
+  "physical_power_cycle_tested": false,
+  "stm32_firmware_programmed": false,
+  "post_reload_radio_settings": {
+    "lo_mhz": 2470,
+    "sample_rate_hz": 30720000,
+    "tx1_attenuation_mdb": 10000,
+    "rx1_gc_mode": 2,
+    "settings_are_runtime_only": true
+  },
+  "post_reload_file_test": {
+    "bytes": 1048576,
+    "completed": false,
+    "received_files": 0,
+    "nic_interface_index": 11,
+    "nic_status_at_check": "Disconnected",
+    "note": "No CRED or file ACK received; host wired adapter reported disconnected. Payload loopback could not be validated."
+  },
+  "logs": {
+    "program_verify.log": {
+      "path": "FPGA/GoWinSDRv2/tests/results/default_configuration/flash_programming/program_verify.log",
+      "sha256": "f42ca7c4a1d039169fca70d119fd13bcb72e8a64bded47a102d75c89f5cf0bb3"
+    },
+    "reload_from_flash.log": {
+      "path": "FPGA/GoWinSDRv2/tests/results/default_configuration/flash_programming/reload_from_flash.log",
+      "sha256": "14cfb0ad58d78faac4a72b13b9552ffd275c6cfb6641969135f9d04f0d4281b8"
+    },
+    "device_after_flash_reload.log": {
+      "path": "FPGA/GoWinSDRv2/tests/results/default_configuration/flash_programming/device_after_flash_reload.log",
+      "sha256": "b304ec1206dabd639b132a50b68af1ddb0128fb1cca19fef63d75cf7453cedca"
+    },
+    "radio_parameters.log": {
+      "path": "FPGA/GoWinSDRv2/tests/results/default_configuration/flash_programming/radio_parameters.log",
+      "sha256": "79bce0a5f7fa24f2f6b45de635a1beed6627975442dd6d93260096b6db033dc1"
+    },
+    "radio_test_setup.log": {
+      "path": "FPGA/GoWinSDRv2/tests/results/default_configuration/flash_programming/radio_test_setup.log",
+      "sha256": "b5d2585edf9b5ad79626cc3829e6ef4d1263bfeca884a3555e23783f10daf8de"
+    },
+    "file_1m_after_flash.log": {
+      "path": "FPGA/GoWinSDRv2/tests/results/default_configuration/flash_programming/file_1m_after_flash.log",
+      "sha256": "a58917f888ac50075fa03c909dc1d1fb89d8baf315ff314b534dfcd7781df39c"
+    }
+  }
+}

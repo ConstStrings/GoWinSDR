@@ -106,6 +106,7 @@
   "device": "GW5AT-LV60PG484AC1/I0",
   "tool": "Gowin V1.9.12.01",
   "user_code": "0x00002F36",
-  "hardware_programming": "SRAM",
-  "timing_signoff": "pending board-level CDC/reset/external-IO review"
+  "hardware_programming": "external Flash",
+  "timing_signoff": "pending board-level CDC/reset/external-IO review",
+  "hardware_programming_record": "FPGA/GoWinSDRv2/tests/results/default_configuration/flash_programming.json"
 }

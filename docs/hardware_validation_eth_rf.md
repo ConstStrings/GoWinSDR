@@ -6,7 +6,7 @@
 
 GW5AT-LV60、RTL8211F-CG，Tang Mega 60K 板载 x16 DDR3。TX/RX 各接天线，用户确认间距约 1 cm。主要测试为 2470 MHz、30.72 MHz 采样、7.68 Msymbol/s、TX 衰减 10 dB、RX 慢速 AGC，启用 RRC、Gardner 和 Costas。
 
-PC 有线接口为192.168.3.3/24，板卡为192.168.3.2:32768，并配置到板卡的有线 /32 路由。系统重启后已恢复临时网络。最终业务测试关闭 Wireshark，不打开 Npcap 句柄。STM32 固件及外部 Flash 未烧写。
+PC 有线接口为192.168.3.3/24，板卡为192.168.3.2:32768，并配置到板卡的有线 /32 路由。系统重启后已恢复临时网络。最终业务测试关闭 Wireshark，不打开 Npcap 句柄。上述历史测试未烧写 STM32 固件及外部 Flash。
 
 ## 故障及修改
 
@@ -73,4 +73,4 @@ python tests/check_implementation.py --gowin-shell D:/Program/Gowin/Gowin_V1.9.1
 
 最终位流 User Code 为0x00002F36，对应board_ddr_col10_a14。布局布线报告RF域Fmax 50.325 MHz，Ethernet RX/TX为126.133/127.115 MHz；仍有跨域复位告警及需板级核对的外部约束，不能称为完整时序签核。
 
-板上恢复为TX/RX 2470 MHz、TX衰减10 dB、慢速AGC。下载为SRAM临时配置，断电恢复Flash旧位流。本文历史业务测试使用 Python 源码；当前 Windows EXE 及源码哈希见 `Software/exe/build_manifest.json`。
+板上恢复为TX/RX 2470 MHz、TX衰减10 dB、慢速AGC。本文历史测试采用 SRAM 临时下载；当前位流已固化到外部 Flash，见[固化记录](../FPGA/GoWinSDRv2/tests/results/default_configuration/flash_programming.json)。本文历史业务测试使用 Python 源码；当前 Windows EXE 及源码哈希见 `Software/exe/build_manifest.json`。

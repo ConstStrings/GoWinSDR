@@ -5,7 +5,7 @@
 使用 GW5AT-LV60 核心板、RTL8211F-CG 和 AD936x，默认启用 TX/RX RRC、Gardner 定时恢复、Costas 载波恢复及复数差分判决。采样率为 30.72 MSPS，符号率为 7.68 Mbaud。RRC 为 25 抽头、4 点/符号、滚降系数 0.25。
 
 - [FPGA 位流](../FPGA/GoWinSDRv2/bitstream/GoWinSDRv2.fs)由当前源码默认参数构建，没有额外覆盖启用参数；工具为 Gowin V1.9.12.01。
-- [位流构建清单](../FPGA/GoWinSDRv2/bitstream/build_manifest.json)记录源码与位流 SHA256；User Code 为 `0x00002F36`。上板使用 SRAM 下载，未写入 Flash；断电后需重新下载此位流。
+- [位流构建清单](../FPGA/GoWinSDRv2/bitstream/build_manifest.json)记录源码与位流 SHA256；User Code 为 `0x00002F36`。当前位流已固化到外部 Flash，并通过读回校验及 JTAG 触发的 Flash 重载，重载后用户码为 `0x00002F36`；尚未执行物理断电重启验证。详见[固化记录](../FPGA/GoWinSDRv2/tests/results/default_configuration/flash_programming.json)。本次重载后 PC 有线网卡显示未连接，文件回环未完成。
 - [上位机 EXE](../Software/exe/GoWinSDR.exe)及其[构建清单](../Software/exe/build_manifest.json)记录依赖、源码哈希与打包模块一致性。截图中的文件、视频业务使用音频重启修正前的 EXE；当前 EXE 的音频回调已修正，用户已补充新的音频运行截图；截图显示收发波形及播放开启状态。
 
 默认配置 RTL 回归共 16 项运行通过，包括 RRC、Costas、差分判决、插值、额度反馈、DDR 队列、RF 回环、DDR 到 RF 回环及 Ethernet 帧处理。各次运行日志见[记录目录](../FPGA/GoWinSDRv2/tests/results/default_configuration/rtl)。9 组带噪声、频偏和采样偏差的联合测试见[基带联合验证](baseband_validation.md)。上位机共 13 项回归通过：11 项协议/显示刷新测试，2 项模拟音频设备测试。

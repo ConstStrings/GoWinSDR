@@ -1,0 +1,43 @@
+COMMAND tx1_attenuation=10000
+ad9361_set_tx_atten : attenuation 10000 mdB tx1=1 tx2=0
+tx1_attenuation=10000
+COMMAND tx_lo_freq=2470
+ad9361_rfpll_int_round_rate: Rate 1235000000 Hz
+ad9361_rfpll_int_set_rate: TX Rate 1235000000 Hz Parent Rate 80000000 Hz
+ad9361_fastlock_prepare: TX Profile 0: Un-Prepare
+ad9361_rfpll_vco_init : vco_freq 9880000000 : ref_clk 80000000 : range 2
+ad9361_rfpll_vco_init : freq 9827 MHz : index 10
+ad9361_fastlock_prepare: RX Profile 0: Un-Prepare
+ad9361_rfpll_vco_init : vco_freq 9600000000 : ref_clk 80000000 : range 2
+ad9361_rfpll_vco_init : freq 9445 MHz : index 12
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+tx_lo_freq=2470
+COMMAND rx_lo_freq=2470
+ad9361_rfpll_int_round_rate: Rate 1235000000 Hz
+ad9361_rfpll_int_round_rate: Rate 1235000000 Hz
+ad9361_rfpll_int_set_rate: RX Rate 1235000000 Hz Parent Rate 80000000 Hz
+ad9361_fastlock_prepare: RX Profile 0: Un-Prepare
+ad9361_rfpll_vco_init : vco_freq 9880000000 : ref_clk 80000000 : range 2
+ad9361_rfpll_vco_init : freq 9827 MHz : index 10
+ad9361_rfpll_vco_init : vco_freq 9880000000 : ref_clk 80000000 : range 2
+ad9361_rfpll_vco_init : freq 9827 MHz : index 10
+ad9361_load_gt: frequency 2470000000
+ad9361_load_gt: frequency 2470000000 (band 1)
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+rx_lo_freq=2470
+COMMAND tx_lo_freq?
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+tx_lo_freq=2470
+COMMAND rx_lo_freq?
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+rx_lo_freq=2470
+COMMAND tx1_attenuation?
+tx1_attenuation=10000

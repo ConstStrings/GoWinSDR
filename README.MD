@@ -453,6 +453,8 @@ flowchart LR
 
 ![成品展示 3](./Image/struct_front.jpg)
 
+![成品展示 4](./Image/shell3.jpg)
+
 ![成品展示 4](./Image/shell2.jpg)![成品展示5](./Image/shell1.jpg)
 
 ## 已知限制与后续工作

@@ -449,6 +449,8 @@ See the [current default-configuration record](./docs/default_configuration_vali
 
 ![Enclosure front](./Image/struct_front.jpg)
 
+![Enclosure view 4](./Image/shell3.jpg)
+
 ![Enclosure view 4](./Image/shell2.jpg)
 
 ![Enclosure view 5](./Image/shell1.jpg)

@@ -1,0 +1,14 @@
+COMMAND tx_lo_freq?
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+tx_lo_freq=2400
+COMMAND rx_lo_freq?
+ad9361_rfpll_int_recalc_rate: Parent Rate 80000000 Hz
+rx_lo_freq=2400
+COMMAND tx_samp_freq?
+tx_samp_freq=30720000
+COMMAND rx_samp_freq?
+rx_samp_freq=30720000
+COMMAND tx1_attenuation?
+tx1_attenuation=0
+COMMAND rx1_gc_mode?
+rx1_gc_mode=2

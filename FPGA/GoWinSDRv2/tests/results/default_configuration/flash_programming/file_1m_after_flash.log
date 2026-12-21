@@ -1,0 +1,22 @@
+文件接收已启用
+-> [UDP发送 文件]: board_test_payload.bin (1048576 字节)
+-> [UDP发送 文件头] (SEQ=197057280)
+[UDP 重试] 包 197057280 (Prefix 0x0f) 未收到 ACK (1/8)
+[流控警告] CRED 超时；发送一个恢复探测包，等待新的额度
+[UDP 重试] 包 197057280 (Prefix 0x0f) 未收到 ACK (2/8)
+[流控警告] CRED 超时；发送一个恢复探测包，等待新的额度
+[UDP 重试] 包 197057280 (Prefix 0x0f) 未收到 ACK (3/8)
+[流控警告] CRED 超时；发送一个恢复探测包，等待新的额度
+[UDP 重试] 包 197057280 (Prefix 0x0f) 未收到 ACK (4/8)
+[流控警告] CRED 超时；发送一个恢复探测包，等待新的额度
+[UDP 重试] 包 197057280 (Prefix 0x0f) 未收到 ACK (5/8)
+[流控警告] CRED 超时；发送一个恢复探测包，等待新的额度
+[UDP 重试] 包 197057280 (Prefix 0x0f) 未收到 ACK (6/8)
+[流控警告] CRED 超时；发送一个恢复探测包，等待新的额度
+[UDP 重试] 包 197057280 (Prefix 0x0f) 未收到 ACK (7/8)
+[流控警告] CRED 超时；发送一个恢复探测包，等待新的额度
+[UDP 重试] 包 197057280 (Prefix 0x0f) 未收到 ACK (8/8)
+包 197057280 (Prefix 0x0f) 发送失败 8 次,已放弃
+文件头发送失败,未收到 ACK
+UDP 监听已停止
+RESULT {"bytes": 1048576, "sha256": "a8e336834211c8bf0c73f9a3d58789b7e3e4426733b99eba1c581e708316f7ee", "received": [], "hash_match": false, "timed_out": false, "elapsed": 1.5594700000001467, "end_to_end_mbit_s": null, "retransmissions": 0, "credit_timeouts": 7, "credits_received": 0, "application_crc_errors": 0, "finished": [{"ok": false, "message": "\u6587\u4ef6\u5934\u53d1\u9001\u5931\u8d25", "t": 1.556569699998363}], "forced_final_ack_drops": 0, "final_ack_recovered_after_completion": false}
