@@ -2,51 +2,51 @@
  "Device" : "GW5AT-60B",
  "Files" : [
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/crc.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/crc.v",
    "Type" : "verilog"
   },
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/ddr3_memory_interface/ddr3_memory_interface.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/ddr3_memory_interface/ddr3_memory_interface.v",
    "Type" : "verilog"
   },
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/eth_transceiver.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/eth_transceiver.v",
    "Type" : "verilog"
   },
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/fifo_ddr.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/fifo_ddr.v",
    "Type" : "verilog"
   },
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/fifo_top/fifo_top.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/fifo_top/fifo_top.v",
    "Type" : "verilog"
   },
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/gowin_ddr/GMII2RGMII.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/gowin_ddr/GMII2RGMII.v",
    "Type" : "verilog"
   },
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/gowin_pll/gowin_pll.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/gowin_pll/gowin_pll.v",
    "Type" : "verilog"
   },
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/gowin_pll/gowin_pll_mod.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/gowin_pll/gowin_pll_mod.v",
    "Type" : "verilog"
   },
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/gowin_pll_eth/gowin_pll_eth.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/gowin_pll_eth/gowin_pll_eth.v",
    "Type" : "verilog"
   },
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/gowin_pll_eth/gowin_pll_eth_mod.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/gowin_pll_eth/gowin_pll_eth_mod.v",
    "Type" : "verilog"
   },
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/pll_init.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/pll_init.v",
    "Type" : "verilog"
   },
   {
-   "Path" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/src/top.v",
+   "Path" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/src/top.v",
    "Type" : "verilog"
   }
  ],
@@ -54,7 +54,7 @@
 
  ],
  "LoopLimit" : 2000,
- "ResultFile" : "D:/Code/git/GoWinSDR/FPGA/Submodule/DDR_FIFO/impl/temp/rtl_parser.result",
+ "ResultFile" : "D:/Code/Project/GoWinSDRv1/FPGA/Submodule/DDR_FIFO/impl/temp/rtl_parser.result",
  "Top" : "eth_ddr3_loopback_top",
  "VerilogStd" : "verilog_2001",
  "VhdlStd" : "vhdl_93"

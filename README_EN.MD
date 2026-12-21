@@ -1,8 +1,20 @@
 # GoWinSDR
 
-**Last edited by ConstString on 2026-03-16*
+**Last edited by ConstString on 2026-12-21*
 
 **Click to Read Chinese Version: https://github.com/ConstStrings/GoWinSDR/blob/master/README.MD**
+
+## Important Notice — Upgrade to v2
+
+**GoWinSDRv2 has been released. We strongly recommend using v2: switch to the `v2` branch.**
+
+| Area | Main improvements in v2 over v1 |
+| --- | --- |
+| Hardware | Improved RF and Ethernet layout; added a 40-pin expansion interface, a temperature-compensated clock, and support for an onboard Debugger. |
+| Networking and buffering | Added ARP replies, a DDR3 complete-frame queue, and CRED credit-based flow control to coordinate Ethernet input with RF transmission. |
+| Digital baseband | Refined DQPSK transmission and reception, RRC pulse shaping and matched filtering, Gardner timing recovery, and Costas carrier recovery. |
+| Host application | Improved file-transfer throughput and reliability. |
+| Mechanical design | Added an aluminum enclosure and cooling assembly, including PCB supports, connector panels, and a fan bracket. |
 
 ## Project Overview
 

@@ -1,8 +1,20 @@
 # GoWinSDR
 
-**最后由ConstString于2026-03-16编辑**
+**最后由ConstString于2026-12-21编辑**
 
 **Click to Read English Version：https://github.com/ConstStrings/GoWinSDR/blob/master/README_EN.MD**
+
+## 重要提示-版本迁移！！！
+
+**GoWinSDRv2版本已发布，强烈建议使用V2版本：切换分支至v2**
+
+|            | v2 相比 v1 的主要升级                                        |
+| ---------- | ------------------------------------------------------------ |
+| 硬件       | 优化射频与以太网布局，增加 40-pin 扩展接口、温补时钟及板载 Debugger 支持。 |
+| 网络与缓存 | 增加 ARP 应答、DDR3 完整帧队列和 CRED 额度流控，协调以太网输入与射频发送。 |
+| 数字基带   | 完善 DQPSK 收发、RRC 成形与匹配滤波、Gardner 定时恢复和 Costas 载波恢复。 |
+| 上位机     | 优化文件传输速率与可靠性                                     |
+| 结构设计   | 设计铝合金外壳及散热结构：增加 PCB 支撑件、接口挡板及风扇支架 |
 
 ## 工程简介
 
